@@ -57,7 +57,7 @@
     "python": "class Solution:\n    def sortColors(self, nums: list[int]):\n        return None\n",
     "go": "package main\n\nfunc sortColors(nums []int) {\n}\n",
     "java": "class Solution {\n    public void sortColors(int[] nums) {\n    }\n}\n",
-    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void sortColors(vector<int> nums) {\n    }\n};\n"
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    void sortColors(vector<int>& nums) {\n    }\n};\n"
   },
   "test_cases": [
     {

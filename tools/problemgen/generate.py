@@ -736,8 +736,9 @@ def cpp_type_block(params: list[dict[str, str]]) -> list[str]:
     return lines
 
 
-def cpp_template(signature: dict, methods: list[dict], shape: str) -> str:
+def cpp_template(signature: dict, methods: list[dict], shape: str, output_params: list[str] | None = None) -> str:
     params = template_type_params(signature, methods)
+    output_set = set(output_params or [])
     lines = cpp_type_block(params)
     if shape in ("operations", "codec"):
         class_name = signature["class_name"]
@@ -760,7 +761,10 @@ def cpp_template(signature: dict, methods: list[dict], shape: str) -> str:
             lines.append("    }")
         lines.append("};")
         return "\n".join(lines) + "\n"
-    rendered = ", ".join(f"{CPP_TYPES[p['type']]} {p['name']}" for p in signature["parameters"])
+    rendered = ", ".join(
+        f"{CPP_TYPES[p['type']]}{'&' if p['name'] in output_set else ''} {p['name']}"
+        for p in signature["parameters"]
+    )
     returns = signature.get("returns", "void")
     lines.append("class Solution {")
     lines.append("public:")
@@ -778,7 +782,7 @@ def build_templates(signature: dict, methods: list[dict], shape: str) -> dict[st
         "python": py_template(signature, methods, shape),
         "go": go_template(signature, methods, shape),
         "java": java_template(signature, methods, shape),
-        "cpp": cpp_template(signature, methods, shape),
+        "cpp": cpp_template(signature, methods, shape, signature.get("output_params")),
     }
 
 

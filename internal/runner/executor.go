@@ -303,11 +303,11 @@ func buildPhaseCommands(language string, rt Runtime, tmpDir, entryFile string) (
 		run.Dir = tmpDir
 		return compile, run
 	case "cpp":
-		binary := "openleet-app"
+		binary := "solver"
 		if runtime.GOOS == "windows" {
 			binary += ".exe"
 		}
-		compile := exec.Command(rt.ExecPath, "-std=c++17", "-O2", "-o", binary, entryFile)
+		compile := exec.Command(rt.ExecPath, "-std=c++17", "-O2", entryFile, "-o", binary)
 		compile.Dir = tmpDir
 		run := exec.Command(filepath.Join(tmpDir, binary))
 		run.Dir = tmpDir

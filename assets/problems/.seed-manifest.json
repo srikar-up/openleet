@@ -398,10 +398,11 @@
     },
     "assets/problems/056_sort_colors/problem.json": {
       "previous": [
+        "17d4d28dc42694a3d7e556e918433885186ce2c7ffa357dc8c18cec0789980a3",
         "2b678e5ec0a73fb86d3034a0b88dd4b6423691b4c5417014ab99b0b3df10da2d",
         "ff8a27584e2ed1b6a711b681c9c3c02061e8b0031218ac3c6ef3aaee4f86bc18"
       ],
-      "sha256": "17d4d28dc42694a3d7e556e918433885186ce2c7ffa357dc8c18cec0789980a3"
+      "sha256": "d556a181ac039f8761aac6c55ab80102eb43c0d4c1df4a35c15a09988ff2b889"
     },
     "assets/problems/057_word_break/description.md": {
       "sha256": "6f6645ce06ea1f0c3a008720213ee1a506d2080ec763f9d02caccda750c7f95c"

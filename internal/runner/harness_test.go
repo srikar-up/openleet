@@ -46,11 +46,23 @@ func TestHarnessUnsupported(t *testing.T) {
 	}
 }
 
-func TestHarnessCppFailsClosedForNow(t *testing.T) {
+func TestHarnessCppGeneratesMultiFile(t *testing.T) {
 	h := NewHarness()
-	prob := &model.Problem{ID: "001"}
-	_, _, err := h.Generate("cpp", prob, "int main() { return 0; }")
-	if err == nil || !strings.Contains(err.Error(), "not enabled") {
-		t.Fatalf("expected explicit C++ fail-closed error, got %v", err)
+	prob := &model.Problem{
+		ID:   "001",
+		Slug: "two_sum",
+		Signature: model.Signature{
+			Function:   "twoSum",
+			Parameters: []model.Parameter{{Name: "nums", Type: "integer[]"}, {Name: "target", Type: "integer"}},
+			Returns:    "integer[]",
+		},
+		TestCases: []model.TestCase{{ID: "tc1", Input: map[string]interface{}{"nums": []int{2, 7}, "target": 9}, Expected: []int{0, 1}}},
+	}
+	files, entry, err := h.Generate("cpp", prob, "class Solution { public: std::vector<int> twoSum(std::vector<int> nums, int target) { return {}; } };")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if entry != "main.cpp" || !strings.Contains(files[entry], "__OPENLEET_RESULT__") {
+		t.Fatalf("unexpected C++ harness output")
 	}
 }

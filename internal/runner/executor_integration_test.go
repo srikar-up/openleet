@@ -300,7 +300,7 @@ func TestGeneratedStartersCompileWithHostToolchains(t *testing.T) {
 		if problem.SchemaVersion == 0 {
 			continue
 		}
-		for _, language := range []string{"python", "go", "java"} {
+		for _, language := range []string{"python", "go", "java", "cpp"} {
 			template := problem.Templates[language]
 			if template == "" {
 				continue
@@ -333,6 +333,8 @@ func TestGeneratedStartersCompileWithHostToolchains(t *testing.T) {
 				cmd = exec.Command(rt.ExecPath, "build", "-o", goBinaryName(), ".")
 			case "java":
 				cmd = exec.Command(rt.ExecPath, "--release", "8", "Main.java", "Solution.java")
+			case "cpp":
+				cmd = exec.Command(rt.ExecPath, "-std=c++17", "-O2", entry, "-o", "solver")
 			}
 			if cmd != nil {
 				cmd.Dir = temp
