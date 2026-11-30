@@ -285,7 +285,7 @@ func stringPtr(s string) *string {
 }
 
 func (m DescriptionModel) scrollLabel() string {
-	total := strings.Count(m.viewport.View(), "\n") + 1
+	total := m.viewport.TotalLineCount()
 	vpHeight := m.viewport.Height
 	yOffset := m.viewport.YOffset
 

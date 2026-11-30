@@ -129,7 +129,7 @@ func main() {
 		appModel,
 		tea.WithAltScreen(),
 		tea.WithMouseCellMotion(),
-		tea.WithFPS(60),
+		tea.WithFPS(30),
 	)
 
 	pump := eventbus.NewPump(p, hub.Subscribe(eventbus.DefaultQueueCapacity), eventbus.PumpOptions{

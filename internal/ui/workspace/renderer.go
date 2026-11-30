@@ -125,51 +125,76 @@ func ComputeLayoutWith(width, height int, opts LayoutOptions) Layout {
 		visibleRails = 2
 	}
 	contentWidth := width - visibleRails
-	if contentWidth < 20 {
-		contentWidth = 20
+	if contentWidth < MinEditorWidth {
+		contentWidth = MinEditorWidth
 	}
 
-	sidebarWidth := 0
+	maxPane := width / 2
+	availableForPanes := contentWidth - MinEditorWidth
+	if availableForPanes < 0 {
+		availableForPanes = 0
+	}
+
+	desiredSidebar := 0
 	if layout.ShowSidebar {
 		if opts.SidebarWidth > 0 {
-			sidebarWidth = opts.SidebarWidth
+			desiredSidebar = opts.SidebarWidth
 		} else {
-			sidebarWidth = contentWidth * SidebarPercent / 100
+			desiredSidebar = contentWidth * SidebarPercent / 100
 		}
 	}
 
 	descriptionWidth := 0
+	sidebarWidth := 0
+	if layout.ShowSidebar {
+		maxSidebar := minInt(maxPane, availableForPanes)
+		if layout.ShowDescription {
+			maxSidebar = minInt(maxSidebar, availableForPanes-MinDescriptionWidth)
+		}
+		if maxSidebar < MinSidebarWidth {
+			layout.ShowSidebar = false
+		} else {
+			sidebarWidth = clampInt(desiredSidebar, MinSidebarWidth, maxSidebar)
+			availableForPanes -= sidebarWidth
+		}
+	}
+
 	if layout.ShowDescription {
+		desiredDescription := 0
 		if opts.DescriptionWidth > 0 {
-			descriptionWidth = opts.DescriptionWidth
+			desiredDescription = opts.DescriptionWidth
 		} else {
 			percent := DescriptionPercent
 			if !layout.ShowRightDivider {
 				percent = 38
 			}
-			descriptionWidth = contentWidth * percent / 100
+			desiredDescription = contentWidth * percent / 100
 		}
-	}
-
-	maxPane := width / 2
-	if layout.ShowSidebar {
-		upper := minInt(maxPane, contentWidth-descriptionWidth-MinEditorWidth)
-		if upper < MinSidebarWidth {
-			upper = MinSidebarWidth
+		maxDescription := minInt(maxPane, availableForPanes)
+		if maxDescription < MinDescriptionWidth {
+			layout.ShowDescription = false
+		} else {
+			descriptionWidth = clampInt(desiredDescription, MinDescriptionWidth, maxDescription)
 		}
-		sidebarWidth = clampInt(sidebarWidth, MinSidebarWidth, upper)
-	}
-	if layout.ShowDescription {
-		upper := minInt(maxPane, contentWidth-sidebarWidth-MinEditorWidth)
-		if upper < MinDescriptionWidth {
-			upper = MinDescriptionWidth
-		}
-		descriptionWidth = clampInt(descriptionWidth, MinDescriptionWidth, upper)
 	}
 
 	layout.DescriptionWidth = descriptionWidth
 	layout.SidebarWidth = sidebarWidth
-	layout.EditorWidth = maxInt(contentWidth-descriptionWidth-sidebarWidth, 0)
+	layout.EditorWidth = contentWidth - descriptionWidth - sidebarWidth
+	if layout.EditorWidth < MinEditorWidth {
+		// Last-resort guard: the editor keeps its minimum width even when a
+		// persisted pane width or a drag asks for more than the canvas has.
+		if layout.ShowSidebar {
+			layout.ShowSidebar = false
+			sidebarWidth = 0
+		} else if layout.ShowDescription {
+			layout.ShowDescription = false
+			descriptionWidth = 0
+		}
+		layout.DescriptionWidth = descriptionWidth
+		layout.SidebarWidth = sidebarWidth
+		layout.EditorWidth = contentWidth - descriptionWidth - sidebarWidth
+	}
 
 	layout.DescriptionX = 0
 	layout.DescriptionHeight = height

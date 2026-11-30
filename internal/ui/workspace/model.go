@@ -994,29 +994,50 @@ func (m *Model) resetRail(edge int) {
 func (m *Model) resizeDivider(edge, x int, layout Layout) tea.Cmd {
 	maxPane := m.width / 2
 	railStart := x - m.dragOffset
+	rails := 1
+	if layout.ShowRightDivider {
+		rails = 2
+	}
+
 	if edge < 0 {
-		if railStart < 20 {
+		if railStart < MinDescriptionWidth {
+			m.descriptionHidden = true
+			m.dragEdge = 0
+			m.dragOffset = 0
+			return m.saveLayoutCmd()
+		}
+		maxDesc := minInt(maxPane, m.width-rails-layout.SidebarWidth-MinEditorWidth)
+		if maxDesc < MinDescriptionWidth {
 			m.descriptionHidden = true
 			m.dragEdge = 0
 			m.dragOffset = 0
 			return m.saveLayoutCmd()
 		}
 		m.descriptionHidden = false
-		m.descWidth = clampInt(railStart, 20, maxPane)
+		m.descWidth = clampInt(railStart, MinDescriptionWidth, maxDesc)
 		return nil
 	}
+
 	if edge > 0 {
 		sidebarWidth := m.width - (railStart + 1)
-		if sidebarWidth < 20 {
+		if sidebarWidth < MinSidebarWidth {
+			m.sidebarHidden = true
+			m.dragEdge = 0
+			m.dragOffset = 0
+			return m.saveLayoutCmd()
+		}
+		maxSidebar := minInt(maxPane, m.width-rails-layout.DescriptionWidth-MinEditorWidth)
+		if maxSidebar < MinSidebarWidth {
 			m.sidebarHidden = true
 			m.dragEdge = 0
 			m.dragOffset = 0
 			return m.saveLayoutCmd()
 		}
 		m.sidebarHidden = false
-		m.sidebarWidth = clampInt(sidebarWidth, 20, maxPane)
+		m.sidebarWidth = clampInt(sidebarWidth, MinSidebarWidth, maxSidebar)
 		return nil
 	}
+
 	return nil
 }
 
