@@ -578,6 +578,15 @@ func (m ConsoleModel) renderTestResults() string {
 
 	// Summary line: green check + bold summary, runtime right-aligned.
 	switch {
+	case res.Status != "" && res.Status != model.StatusSuccess:
+		left := failure.Render("✗ " + executionStatusHeading(res.Status))
+		right := muted.Render(res.Duration.Round(time.Millisecond).String())
+		lines = append(lines, uikit.JoinLeftRight(width, left, right))
+		if res.StdErr != "" {
+			for _, line := range strings.Split(strings.TrimRight(res.StdErr, "\n"), "\n") {
+				lines = append(lines, uikit.FitExact(text.Render(line), width))
+			}
+		}
 	case res.IsSuccessful():
 		left := success.Render(fmt.Sprintf("✔ ALL TESTS PASSED (%d/%d)", res.PassedTests, res.TotalTests))
 		right := muted.Render(res.Duration.Round(time.Millisecond).String())
@@ -706,6 +715,26 @@ func (m ConsoleModel) renderHint() string {
 	lines = append(lines, "", text.Render("Try the smallest failing input by hand, then"))
 	lines = append(lines, text.Render("re-check the branch that produces the wrong value."))
 	return lipgloss.JoinVertical(lipgloss.Left, lines...)
+}
+
+// executionStatusHeading maps the executor status onto a concise console label.
+func executionStatusHeading(status model.ExecutionStatus) string {
+	switch status {
+	case model.StatusRuntimeUnavailable:
+		return "RUNTIME UNAVAILABLE"
+	case model.StatusCompileError:
+		return "COMPILE ERROR"
+	case model.StatusRuntimeError:
+		return "RUNTIME ERROR"
+	case model.StatusTimeout:
+		return "TIME LIMIT EXCEEDED"
+	case model.StatusCanceled:
+		return "CANCELED"
+	case model.StatusInternalError:
+		return "INTERNAL ERROR"
+	default:
+		return "EXECUTION FAILED"
+	}
 }
 
 func parseCustomJSON(raw, label string) (interface{}, error) {

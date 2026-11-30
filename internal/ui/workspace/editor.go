@@ -844,6 +844,8 @@ func normalizeLanguage(lang string) string {
 		return "javascript"
 	case "ts":
 		return "typescript"
+	case "jvm":
+		return "java"
 	default:
 		return l
 	}
@@ -856,6 +858,8 @@ func languageLabel(lang string) string {
 		return "Python"
 	case "go":
 		return "Go"
+	case "java":
+		return "Java"
 	case "cpp":
 		return "C++"
 	case "rust":
@@ -880,6 +884,8 @@ func fileExtension(lang string) string {
 		return "py"
 	case "go", "golang":
 		return "go"
+	case "java":
+		return "java"
 	case "cpp", "c++":
 		return "cpp"
 	case "rust":

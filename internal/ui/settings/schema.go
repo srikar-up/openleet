@@ -127,17 +127,23 @@ func Fields() []Field {
 			Help: "Run the language formatter before saving.", Kind: KindToggle, Default: "on"},
 		{ID: "editor.default_language", Section: SectionEditor, Card: "Display", Label: "Default language",
 			Help: "Starter language for a new problem.", Kind: KindSelect, Default: "python",
-			Options: []Option{{"python", "Python"}, {"go", "Go"}, {"cpp", "C++"}, {"rust", "Rust"}, {"javascript", "JavaScript"}, {"typescript", "TypeScript"}}},
+			Options: []Option{{"python", "Python"}, {"go", "Go"}, {"java", "Java"}, {"cpp", "C++"}, {"rust", "Rust"}, {"javascript", "JavaScript"}, {"typescript", "TypeScript"}}},
 
 		// RUNNER
 		{ID: "runner.timeout", Section: SectionRunner, Card: "Execution", Label: "Timeout (seconds)",
 			Help: "Maximum wall-clock time for one submission.", Kind: KindStepper, Default: "5", Min: 1, Max: 120, Step: 1},
-		{ID: "runner.python_path", Section: SectionRunner, Card: "Interpreters", Label: "Python path",
-			Help: "Executable used for Python submissions.", Kind: KindText, Default: "python", Placeholder: "python3"},
-		{ID: "runner.go_path", Section: SectionRunner, Card: "Interpreters", Label: "Go path",
+		{ID: "runner.python_path", Section: SectionRunner, Card: "Toolchains", Label: "Python path",
+			Help: "Executable used for Python submissions. python3 is tried when no override is set.", Kind: KindText, Default: "python", Placeholder: "python3"},
+		{ID: "runner.go_path", Section: SectionRunner, Card: "Toolchains", Label: "Go path",
 			Help: "Go toolchain executable.", Kind: KindText, Default: "go", Placeholder: "go"},
-		{ID: "runner.detect", Section: SectionRunner, Card: "Interpreters", Label: "Run diagnostics",
-			Help: "Check Python and Go toolchains and report the detected runtime paths.", Kind: KindButton, Default: ""},
+		{ID: "runner.javac_path", Section: SectionRunner, Card: "Toolchains", Label: "Java compiler",
+			Help: "javac executable. Java submissions also require the java launcher.", Kind: KindText, Default: "javac", Placeholder: "javac"},
+		{ID: "runner.java_path", Section: SectionRunner, Card: "Toolchains", Label: "Java launcher",
+			Help: "java executable used to run compiled Java classes.", Kind: KindText, Default: "java", Placeholder: "java"},
+		{ID: "runner.cpp_path", Section: SectionRunner, Card: "Toolchains", Label: "C++ compiler",
+			Help: "g++ or clang++ executable. C++17 is required.", Kind: KindText, Default: "g++", Placeholder: "clang++"},
+		{ID: "runner.detect", Section: SectionRunner, Card: "Toolchains", Label: "Run diagnostics",
+			Help: "Check Python, Go, Java and C++ toolchains and report paths plus missing components.", Kind: KindButton, Default: ""},
 
 		// AI MODELS. ai.providers is authored last so the canvas can order the
 		// Integrations card, Assign models, Generation, and Privacy above the

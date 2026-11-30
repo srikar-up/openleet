@@ -10,6 +10,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/muesli/termenv"
 
+	"openleet/internal/config"
 	"openleet/internal/model"
 	"openleet/internal/ui/commands"
 	"openleet/internal/ui/settings"
@@ -339,5 +340,50 @@ func TestRoadmapInlineCommandBarOwnsKeys(t *testing.T) {
 	}
 	if app.currentView != ViewRoadmap {
 		t.Fatalf("Esc left the roadmap: %v", app.currentView)
+	}
+}
+
+func TestQuickLanguagePathsIncludeJavaAndMissingToolchains(t *testing.T) {
+	cfg := config.DefaultConfig()
+	cfg.Settings = map[string]string{
+		"runner.javac_path": "/definitely/missing/javac",
+		"runner.java_path":  "/definitely/missing/java",
+		"runner.cpp_path":   "/definitely/missing/g++",
+	}
+	m := AppModel{config: cfg}
+	java := m.interpreterPath("java")
+	if !strings.Contains(java, "javac") || !strings.Contains(java, "missing") {
+		t.Fatalf("java path display = %q", java)
+	}
+	cpp := m.interpreterPath("cpp")
+	if !strings.Contains(cpp, "missing") {
+		t.Fatalf("cpp path display = %q", cpp)
+	}
+	if got := quickLanguageLabel("java"); got != "Java" {
+		t.Fatalf("java label = %q", got)
+	}
+}
+
+func TestExecutionNoticeKeepsFailureDetail(t *testing.T) {
+	cases := []struct {
+		result *model.ExecutionResult
+		title  string
+		kind   toast.Kind
+		detail string
+	}{
+		{&model.ExecutionResult{Status: model.StatusRuntimeUnavailable, StdErr: "missing java"}, "Runtime unavailable", toast.Error, "missing java"},
+		{&model.ExecutionResult{Status: model.StatusCompileError, StdErr: "syntax error"}, "Compile error", toast.Error, "syntax error"},
+		{&model.ExecutionResult{Status: model.StatusTimeout, StdErr: "Time Limit Exceeded"}, "Time limit exceeded", toast.Warning, "Time Limit Exceeded"},
+		{&model.ExecutionResult{TotalTests: 2, PassedTests: 1, Status: model.StatusSuccess}, "Run finished with failures", toast.Warning, "1/2 tests passed"},
+		{&model.ExecutionResult{TotalTests: 2, PassedTests: 2, Status: model.StatusSuccess}, "Run complete", toast.Success, "2/2 tests passed"},
+	}
+	for _, test := range cases {
+		title, kind := executionNotice(test.result)
+		if title != test.title || kind != test.kind {
+			t.Fatalf("notice = %q/%v, want %q/%v", title, kind, test.title, test.kind)
+		}
+		if detail := executionDetail(test.result); detail != test.detail {
+			t.Fatalf("detail = %q, want %q", detail, test.detail)
+		}
 	}
 }

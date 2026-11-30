@@ -412,7 +412,7 @@ func (m AppModel) handleThemes(string) (AppModel, tea.Cmd) {
 func (m AppModel) handleLang(string) (AppModel, tea.Cmd) {
 	languages := m.workspace.Languages()
 	if len(languages) == 0 {
-		languages = []string{"python", "go", "cpp", "rust", "javascript", "typescript"}
+		languages = []string{"python", "go", "java", "cpp", "rust", "javascript", "typescript"}
 	}
 	active := m.config.DefaultLanguage
 	if m.currentView == ViewSolve {
@@ -1027,26 +1027,52 @@ func (m *AppModel) setDefaultLanguage(lang string) {
 }
 
 func (m AppModel) interpreterPath(lang string) string {
+	canonical := strings.ToLower(strings.TrimSpace(lang))
+	switch canonical {
+	case "py":
+		canonical = "python"
+	case "golang":
+		canonical = "go"
+	case "c++":
+		canonical = "cpp"
+	}
+	detector := detectorFromConfig(m.config)
+	rt := detector.Detect(canonical)
+	if canonical == "java" {
+		if rt.Available {
+			return "javac " + rt.ExecPath + " · java " + rt.LauncherPath
+		}
+		display := "javac " + settings.Value(m.config, settings.Field{ID: "runner.javac_path", Default: "javac"})
+		if len(rt.Missing) > 0 {
+			display += " · missing " + strings.Join(rt.Missing, ", ")
+		}
+		return display
+	}
+	path := canonical
 	if m.config != nil {
-		switch strings.ToLower(lang) {
+		switch canonical {
 		case "python":
-			return settings.Value(m.config, settings.Field{ID: "runner.python_path", Default: "python"})
+			path = settings.Value(m.config, settings.Field{ID: "runner.python_path", Default: "python"})
 		case "go":
-			return settings.Value(m.config, settings.Field{ID: "runner.go_path", Default: "go"})
+			path = settings.Value(m.config, settings.Field{ID: "runner.go_path", Default: "go"})
+		case "cpp":
+			path = settings.Value(m.config, settings.Field{ID: "runner.cpp_path", Default: "g++"})
 		}
 	}
-	switch strings.ToLower(lang) {
-	case "cpp", "c++":
-		return "g++"
+	switch canonical {
 	case "rust":
-		return "rustc"
+		path = "rustc"
 	case "javascript":
-		return "node"
+		path = "node"
 	case "typescript":
-		return "tsc"
-	default:
-		return lang
+		path = "tsc"
 	}
+	if len(rt.Missing) > 0 {
+		path += " · missing " + strings.Join(rt.Missing, ", ")
+	} else if rt.Available && rt.ExecPath != "" {
+		path = rt.ExecPath
+	}
+	return path
 }
 
 func quickLanguageLabel(lang string) string {
@@ -1055,6 +1081,8 @@ func quickLanguageLabel(lang string) string {
 		return "Python"
 	case "go":
 		return "Go"
+	case "java":
+		return "Java"
 	case "cpp", "c++":
 		return "C++"
 	case "rust":

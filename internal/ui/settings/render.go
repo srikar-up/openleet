@@ -8,6 +8,7 @@ import (
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/charmbracelet/x/ansi"
 
 	"openleet/internal/ui/theme"
 	"openleet/internal/ui/uikit"
@@ -266,10 +267,54 @@ func (m Model) renderSectionFor(id SectionID, fields []Field, width int) string 
 		return m.renderAccount(width)
 	case SectionData:
 		return m.renderData(fields, width)
+	case SectionRunner:
+		return m.renderRunner(fields, width)
 	case SectionAbout:
 		return m.renderAbout(width)
 	}
 	return m.renderFieldCards(fields, width)
+}
+
+// renderRunner keeps the editable toolchain paths together with the latest
+// detector report: language, availability, compiler/interpreter and launcher
+// paths, version and exact missing components.
+func (m Model) renderRunner(fields []Field, width int) string {
+	blocks := []string{m.renderFieldCards(fields, width)}
+	rows := make([]string, 0, len(m.detected)+1)
+	if len(m.detected) == 0 {
+		rows = append(rows, lipgloss.NewStyle().Foreground(m.pal.Muted).Render("Run diagnostics to discover Python, Go, Java and C++."))
+	} else {
+		for _, runtime := range m.detected {
+			status := ""
+			switch {
+			case runtime.Available && runtime.Language == "java":
+				status = "✓ javac " + runtime.ExecPath + " · java " + runtime.LauncherPath + " (" + runtime.Version + ")"
+			case runtime.Available:
+				status = "✓ " + runtime.ExecPath + " (" + runtime.Version + ")"
+			case runtime.Language == "java" && (runtime.ExecPath != "" || runtime.LauncherPath != ""):
+				status = "✗"
+				if runtime.ExecPath != "" {
+					status += " javac " + runtime.ExecPath
+				}
+				if runtime.LauncherPath != "" {
+					status += " · java " + runtime.LauncherPath
+				}
+				if len(runtime.Missing) > 0 {
+					status += " · missing " + strings.Join(runtime.Missing, ", ")
+				}
+			case len(runtime.Missing) > 0:
+				status = "✗ missing " + strings.Join(runtime.Missing, ", ")
+			default:
+				status = "✗ not found"
+			}
+			line := lipgloss.NewStyle().Foreground(m.pal.Text).Render(
+				uikit.FitExact(runtime.Language, 8),
+			) + " " + lipgloss.NewStyle().Foreground(m.pal.Muted).Render(status)
+			rows = append(rows, uikit.Truncate(line, width-4, "…"))
+		}
+	}
+	blocks = append(blocks, m.renderCard("Detected toolchains", rows, width, false))
+	return strings.Join(blocks, "\n\n")
 }
 
 func (m Model) renderSearchResults(width int) string {
@@ -727,8 +772,13 @@ func (m Model) renderStatusBar() string {
 	} else {
 		right = lipgloss.NewStyle().Foreground(m.pal.Success).Render("● saved")
 	}
+	left := " " + strings.TrimSpace(m.status)
+	if strings.TrimSpace(m.status) == "" {
+		left = " "
+	}
+	left = uikit.Truncate(left, max(1, m.width-ansi.StringWidth(right)-2), "…")
 	return lipgloss.NewStyle().Background(m.pal.Background).Render(
-		uikit.JoinLeftRight(m.width, " ", right+" "),
+		uikit.JoinLeftRight(m.width, left, right+" "),
 	)
 }
 

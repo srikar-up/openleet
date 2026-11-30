@@ -133,7 +133,7 @@ func (e *Executor) Execute(ctx context.Context, problem *model.Problem, language
 		result.StdErr = fmt.Sprintf("Failed to initialize sandbox directory: %v", err)
 		return result
 	}
-	defer os.RemoveAll(tmpDir)
+	defer cleanupSandbox(tmpDir)
 
 	for name, content := range files {
 		target := filepath.Join(tmpDir, name)
@@ -384,4 +384,15 @@ func sanitizeOutput(text, tmpDir string) string {
 	text = strings.ReplaceAll(text, tmpDir+string(os.PathSeparator), "")
 	text = strings.ReplaceAll(text, tmpDir, "")
 	return strings.TrimSpace(text)
+}
+
+// cleanupSandbox retries removal because Windows can briefly keep a just-killed
+// child's handles open after the parent exits.
+func cleanupSandbox(path string) {
+	for attempt := 0; attempt < 20; attempt++ {
+		if err := os.RemoveAll(path); err == nil {
+			return
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
 }

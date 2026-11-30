@@ -329,6 +329,59 @@ func detectorFromConfig(cfg *config.Config) *runner.Detector {
 	return detector
 }
 
+// executionNotice maps an execution status onto a toast title and kind.
+func executionNotice(result *model.ExecutionResult) (string, toast.Kind) {
+	if result == nil {
+		return "Run failed", toast.Error
+	}
+	switch result.Status {
+	case model.StatusRuntimeUnavailable:
+		return "Runtime unavailable", toast.Error
+	case model.StatusCompileError:
+		return "Compile error", toast.Error
+	case model.StatusRuntimeError:
+		return "Runtime error", toast.Error
+	case model.StatusTimeout:
+		return "Time limit exceeded", toast.Warning
+	case model.StatusCanceled:
+		return "Run canceled", toast.Warning
+	case model.StatusInternalError:
+		return "Internal runner error", toast.Error
+	}
+	if result.IsSuccessful() {
+		return "Run complete", toast.Success
+	}
+	return "Run finished with failures", toast.Warning
+}
+
+// executionDetail keeps the failure reason visible instead of reporting 0/0.
+func executionDetail(result *model.ExecutionResult) string {
+	if result == nil {
+		return "No execution result."
+	}
+	if result.Status != "" && result.Status != model.StatusSuccess {
+		detail := strings.TrimSpace(result.StdErr)
+		if detail == "" {
+			detail = "status: " + string(result.Status)
+		}
+		if len(detail) > 160 {
+			detail = detail[:160] + "…"
+		}
+		return detail
+	}
+	if !result.IsSuccessful() {
+		detail := strings.TrimSpace(result.StdErr)
+		if detail == "" {
+			detail = fmt.Sprintf("%d/%d tests passed", result.PassedTests, result.TotalTests)
+		}
+		if len(detail) > 160 {
+			detail = detail[:160] + "…"
+		}
+		return detail
+	}
+	return fmt.Sprintf("%d/%d tests passed", result.PassedTests, result.TotalTests)
+}
+
 // requestQuit honours the general.confirm_quit preference. The first quit
 // request arms the prompt and routes it through the notifier; a second request
 // exits.
@@ -1685,7 +1738,7 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case workspace.LanguageSwitchedMsg:
 		m.setDefaultLanguage(msg.Language)
-		if msg.HasBuffer && msg.ProblemID != "" {
+		if msg.Content != "" && msg.ProblemID != "" {
 			var cmd tea.Cmd
 			m.workspace, cmd = m.workspace.Update(workspace.BufferLoadedMsg{
 				ProblemID: msg.ProblemID,
@@ -1751,13 +1804,8 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		case msg.Err != nil:
 			notice = m.notify(toast.Error, "Tests failed", msg.Err.Error(), toast.Options{})
 		case msg.Result != nil:
-			title := "Tests passed"
-			kind := toast.Success
-			if !msg.Result.IsSuccessful() {
-				title = "Tests failed"
-				kind = toast.Warning
-			}
-			notice = m.notify(kind, title, fmt.Sprintf("%d/%d passed", msg.Result.PassedTests, msg.Result.TotalTests), toast.Options{})
+			title, kind := executionNotice(msg.Result)
+			notice = m.notify(kind, title, executionDetail(msg.Result), toast.Options{})
 		}
 		return m, tea.Batch(cmd, publish, notice)
 
@@ -1777,15 +1825,8 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		var notice tea.Cmd
 		if msg.Result != nil {
-			if msg.Result.IsSuccessful() {
-				notice = m.notify(toast.Success, "Run complete", fmt.Sprintf("%d/%d tests passed", msg.Result.PassedTests, msg.Result.TotalTests), toast.Options{})
-			} else {
-				detail := strings.TrimSpace(msg.Result.StdErr)
-				if detail == "" {
-					detail = fmt.Sprintf("%d/%d tests passed", msg.Result.PassedTests, msg.Result.TotalTests)
-				}
-				notice = m.notify(toast.Warning, "Run finished with failures", detail, toast.Options{})
-			}
+			title, kind := executionNotice(msg.Result)
+			notice = m.notify(kind, title, executionDetail(msg.Result), toast.Options{})
 		}
 		return m, tea.Batch(publish, notice)
 

@@ -465,7 +465,7 @@ func (m Model) update(msg tea.Msg) (Model, tea.Cmd) {
 			return m, nil
 		}
 		m.detected = msg.Runtimes
-		m.status = fmt.Sprintf("Detected %d runtimes", len(msg.Runtimes))
+		m.status = fmt.Sprintf("Detected %d toolchains", len(msg.Runtimes))
 		return m, nil
 
 	case SaveMsg:
@@ -898,13 +898,30 @@ func (m Model) activate() (Model, tea.Cmd) {
 	return m, nil
 }
 
+// toolchainDetector applies configured toolchain paths without turning stored
+// schema defaults into authoritative overrides.
+func (m Model) toolchainDetector() *runner.Detector {
+	detector := runner.NewDetector()
+	apply := func(fieldID, defaultValue string, set func(string)) {
+		value := strings.TrimSpace(Value(m.cfg, Field{ID: fieldID, Default: defaultValue}))
+		if value == "" || value == defaultValue {
+			return
+		}
+		set(value)
+	}
+	apply("runner.python_path", "python", func(path string) { detector.SetExecutable("python", path) })
+	apply("runner.go_path", "go", func(path string) { detector.SetExecutable("go", path) })
+	apply("runner.javac_path", "javac", func(path string) { detector.SetExecutable("java", path) })
+	apply("runner.java_path", "java", func(path string) { detector.SetLauncherExecutable("java", path) })
+	apply("runner.cpp_path", "g++", func(path string) { detector.SetExecutable("cpp", path) })
+	return detector
+}
+
 func (m Model) activateButton(field Field) (Model, tea.Cmd) {
 	switch field.ID {
 	case "runner.detect":
 		return m, func() tea.Msg {
-			detector := runner.NewDetector()
-			detector.SetExecutable("python", Value(m.cfg, Field{ID: "runner.python_path", Default: "python"}))
-			detector.SetExecutable("go", Value(m.cfg, Field{ID: "runner.go_path", Default: "go"}))
+			detector := m.toolchainDetector()
 			runtimes := detector.DetectAll()
 			return DetectMsg{Runtimes: runtimes}
 		}

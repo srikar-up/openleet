@@ -1333,6 +1333,11 @@ func (m *Model) SwitchLanguage(lang string) tea.Cmd {
 
 	return func() tea.Msg {
 		msg := LanguageSwitchedMsg{Language: target, ProblemID: problemID}
+		if m.problem != nil && m.problem.Templates != nil {
+			if template, ok := m.problem.Templates[target]; ok && template != "" {
+				msg.Content = template
+			}
+		}
 		if store == nil || problemID == "" {
 			return msg
 		}
@@ -1489,7 +1494,7 @@ func (m Model) Language() string {
 func (m Model) languageOptions() []string {
 	seen := make(map[string]bool)
 	var raw []string
-	raw = append(raw, "python", "go")
+	raw = append(raw, "python", "go", "java", "cpp")
 	if m.problem != nil && m.problem.Templates != nil {
 		for k := range m.problem.Templates {
 			raw = append(raw, k)
@@ -1506,7 +1511,7 @@ func (m Model) languageOptions() []string {
 		}
 	}
 
-	preferred := []string{"python", "go", "cpp", "rust", "javascript", "typescript"}
+	preferred := []string{"python", "go", "java", "cpp", "rust", "javascript", "typescript"}
 	var result []string
 	used := make(map[string]bool)
 	for _, p := range preferred {
