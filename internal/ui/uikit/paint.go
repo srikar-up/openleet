@@ -86,24 +86,10 @@ func PaintBackground(content string, bg lipgloss.AdaptiveColor) string {
 			lastReset = alt
 		}
 		for i := 0; i < len(line); {
-			if line[i] != 0x1b {
-				b.WriteByte(line[i])
-				i++
-				continue
+			seq, next := scanEscape(line, i)
+			if next <= i {
+				next = i + 1
 			}
-			j := i + 1
-			if j < len(line) && line[j] == '[' {
-				j++
-				for j < len(line) && !(line[j] >= 0x40 && line[j] <= 0x7e) {
-					j++
-				}
-				if j < len(line) {
-					j++
-				}
-			} else if j < len(line) {
-				j++
-			}
-			seq := line[i:j]
 			if seqBg := extractBackground(seq); seqBg != "" {
 				lastBg = seqBg
 			}
@@ -117,12 +103,74 @@ func PaintBackground(content string, bg lipgloss.AdaptiveColor) string {
 			} else {
 				b.WriteString(seq)
 			}
-			i = j
+			i = next
 		}
 		b.WriteString(reset)
 		lines[li] = b.String()
 	}
 	return strings.Join(lines, "\n")
+}
+
+// scanEscape returns the next printable byte or terminal control sequence.
+// It understands CSI, OSC, DCS, APC, PM, SOS, and the common three-byte ESC
+// intermediate sequences. Every returned sequence is copied verbatim; only CSI
+// SGR sequences are inspected for a background colour. This is what keeps
+// iTerm2, Kitty, and Sixel graphics from being mangled by the background pass.
+func scanEscape(line string, i int) (string, int) {
+	if i >= len(line) || line[i] != 0x1b {
+		return line[i : i+1], i + 1
+	}
+	if i+1 >= len(line) {
+		return line[i:], len(line)
+	}
+
+	switch line[i+1] {
+	case '[': // CSI
+		j := i + 2
+		for j < len(line) && !(line[j] >= 0x40 && line[j] <= 0x7e) {
+			j++
+		}
+		if j < len(line) {
+			j++
+		}
+		return line[i:j], j
+
+	case ']': // OSC: BEL or ST terminated
+		j := i + 2
+		for j < len(line) {
+			if line[j] == 0x07 {
+				j++
+				break
+			}
+			if line[j] == 0x1b && j+1 < len(line) && line[j+1] == '\\' {
+				j += 2
+				break
+			}
+			j++
+		}
+		return line[i:j], j
+
+	case 'P', '_', '^', 'X': // DCS, APC, PM, SOS: ST terminated
+		j := i + 2
+		for j < len(line) {
+			if line[j] == 0x1b && j+1 < len(line) && line[j+1] == '\\' {
+				j += 2
+				break
+			}
+			j++
+		}
+		return line[i:j], j
+
+	case '(', ')', '*', '+', '-', '.', '/', '#', '%':
+		// ESC + intermediate + final (charset designation, etc.).
+		if i+2 < len(line) {
+			return line[i : i+3], i + 3
+		}
+		return line[i:], len(line)
+
+	default:
+		return line[i : i+2], i + 2
+	}
 }
 
 // extractBackground pulls the background portion out of an SGR sequence.

@@ -2199,12 +2199,11 @@ func (m AppModel) View() string {
 		body := m.renderSolveView(canvas.bodyHeight())
 		output = lipgloss.JoinVertical(lipgloss.Left,
 			m.renderTopBar(), body, m.renderFooterBar())
-		// The chrome bars contain nested foreground resets, so the frame must
-		// repaint its own background after every reset. Without this, a light
-		// palette exposes the host terminal's dark background on the top and
-		// bottom rows.
-		output = uikit.PaintBackground(output, m.palette.Background)
 	}
+	// The chrome bars contain nested foreground resets, so the frame must
+	// repaint its own background after every reset. Without this, a light
+	// palette exposes the host terminal's dark background on the top and
+	// bottom rows. Paint once, after the view has assembled its frame.
 	output = uikit.PaintBackground(output, m.palette.Background)
 
 	// Hover/focus tooltips are transient: a one-row pill spliced over the first
