@@ -102,7 +102,7 @@ func (m AppModel) openCommandPalette() AppModel {
 	)
 	m.quick.paletteOpen = true
 	m.quick.dialogOpen = false
-	return m
+	return m.withModalPause()
 }
 
 func commandGroups(ctx commands.Context) []quickdialog.Group {
@@ -178,6 +178,9 @@ func (m AppModel) executeCommand(cmd commands.Command, argument string) (AppMode
 // handleQuickKey owns the keyboard while the command palette or a quick dialog
 // is open. The screen underneath keeps its focus, scroll, cursor, and buffers.
 func (m AppModel) handleQuickKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+	if m.quick.dialogOpen {
+		return m.updateQuickDialog(msg)
+	}
 	if m.quick.paletteOpen {
 		switch msg.String() {
 		case "esc", "ctrl+p":
@@ -1204,5 +1207,5 @@ func (m AppModel) openHelpDialog() AppModel {
 	m.quick.dialogOpen = true
 	m.quick.paletteOpen = false
 	m.quick.action = ""
-	return m
+	return m.withModalPause()
 }

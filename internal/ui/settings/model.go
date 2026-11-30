@@ -216,6 +216,11 @@ func (m Model) ActiveSection() SectionID {
 // Dirty reports whether unsaved settings exist.
 func (m Model) Dirty() bool { return m.dirty }
 
+// ModalOpen reports whether a Settings-owned modal owns input and paint.
+func (m Model) ModalOpen() bool {
+	return m.confirm != nil || m.auth != nil || m.integration != nil
+}
+
 // OpenSection clears any filter and selects one tab.
 func (m *Model) OpenSection(id SectionID) {
 	m.query = ""

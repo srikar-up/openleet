@@ -2,7 +2,6 @@ package ui
 
 import (
 	"strings"
-	"time"
 
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
@@ -204,18 +203,14 @@ func (m AppModel) openAccountMenu() AppModel {
 	m.topBarHover = topBarTargetAccount
 	m.topBarFocus = topBarTargetAccount
 	m.topBarPressed = topBarTargetNone
-	if m.notifier != nil {
-		m.notifier.SetGlobalPaused(true, time.Now())
-	}
+	m.syncModalPause()
 	return m
 }
 
 func (m AppModel) closeAccountMenu() AppModel {
 	m.accountMenuOpen = false
 	m.accountMenuIndex = 0
-	if m.notifier != nil {
-		m.notifier.SetGlobalPaused(false, time.Now())
-	}
+	m.syncModalPause()
 	return m
 }
 

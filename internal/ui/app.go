@@ -245,7 +245,50 @@ func NewAppModel(cfg *config.Config, storageMgr storage.Manager) AppModel {
 		streams:        newCoachStreams(),
 		coachMgr:       coachMgr,
 		openBrowser:    network.OpenBrowser,
+	}.withModalPause()
+}
+
+// rootModal identifies the single root-level overlay that owns input and paint.
+type rootModal int
+
+const (
+	rootModalNone rootModal = iota
+	rootModalPalette
+	rootModalDialog
+	rootModalAccount
+)
+
+// activeModal applies the root priority account > quick dialog > palette.
+func (m AppModel) activeModal() rootModal {
+	if m.accountMenuOpen {
+		return rootModalAccount
 	}
+	if m.quick.dialogOpen {
+		return rootModalDialog
+	}
+	if m.quick.paletteOpen {
+		return rootModalPalette
+	}
+	return rootModalNone
+}
+
+// hasModal also includes Settings-owned integration/auth/confirm modals.
+func (m AppModel) hasModal() bool {
+	return m.activeModal() != rootModalNone || m.settingsView.ModalOpen()
+}
+
+// syncModalPause keeps toast expiry paused while any modal owns the frame.
+func (m *AppModel) syncModalPause() {
+	if m == nil || m.notifier == nil {
+		return
+	}
+	m.notifier.SetGlobalPaused(m.hasModal(), time.Now())
+}
+
+// withModalPause returns a copy with the notifier pause synchronized.
+func (m AppModel) withModalPause() AppModel {
+	m.syncModalPause()
+	return m
 }
 
 // paletteFromConfig resolves the active palette and applies the user's accent
@@ -456,13 +499,22 @@ func (m *AppModel) applyPalette(name string) {
 	}
 }
 
+// settingsContentHeight matches the two chrome rows stripped in View.
+func (m AppModel) settingsContentHeight() int {
+	height := m.height - 2
+	if height < 1 {
+		height = 1
+	}
+	return height
+}
+
 // openSettings switches to Settings and remembers which screen should receive
 // focus again on Esc.
 func (m AppModel) openSettings(argument string) AppModel {
 	if m.currentView != ViewSettings {
 		m.settingsReturn = m.currentView
 	}
-	m.settingsView.SetSize(m.width, m.height)
+	m.settingsView.SetSize(m.width, m.settingsContentHeight())
 	m.settingsView.SetActiveTheme(m.palette.Name)
 	if strings.TrimSpace(argument) == "" {
 		// Reopening Settings from another screen must land where the user
@@ -1074,7 +1126,7 @@ func copyFile(source, destination string) error {
 // OpenSettingsSection jumps directly to a named Settings category. It is used
 // by the --settings-section capture flag and palette deep links.
 func (m *AppModel) OpenSettingsSection(argument string) {
-	m.settingsView.SetSize(m.width, m.height)
+	m.settingsView.SetSize(m.width, m.settingsContentHeight())
 	m.settingsView.OpenSection(settings.ResolveSection(argument))
 }
 
@@ -1087,7 +1139,7 @@ func (m *AppModel) StartAt(view ViewMode) {
 		m.statsView.SetSize(m.width, m.height)
 		m.refreshLeaderboardView()
 	case ViewSettings:
-		m.settingsView.SetSize(m.width, m.height)
+		m.settingsView.SetSize(m.width, m.settingsContentHeight())
 		m.settingsView.OpenSection(settings.SectionGeneral)
 		if m.account != nil {
 			m.settingsView.SetAccount(m.accountInfo())
@@ -1174,7 +1226,13 @@ func (m AppModel) enterStats() (AppModel, tea.Cmd) {
 }
 
 // Update processes incoming Bubble Tea messages.
-func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+func (m AppModel) Update(msg tea.Msg) (result tea.Model, cmd tea.Cmd) {
+	defer func() {
+		if app, ok := result.(AppModel); ok {
+			app.syncModalPause()
+			result = app
+		}
+	}()
 	switch msg := msg.(type) {
 	case eventbus.BatchMsg:
 		return m.updateBatch(msg)
@@ -1831,19 +1889,33 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Batch(publish, notice)
 
 	case tea.MouseMsg:
-		if m.accountMenuOpen {
-			if handled, next, cmd := m.handleAccountMenuMouse(msg); handled {
-				return next, cmd
-			}
-		}
-		if m.quick.paletteOpen {
+		// Root overlays own all pointer input before chrome, toasts or views.
+		switch m.activeModal() {
+		case rootModalAccount:
+			_, next, cmd := m.handleAccountMenuMouse(msg)
+			return next, cmd
+		case rootModalDialog:
+			var cmd tea.Cmd
+			m.quick.dialog, cmd = m.quick.dialog.Update(msg)
+			return m, cmd
+		case rootModalPalette:
 			var cmd tea.Cmd
 			m.quick.palette, cmd = m.quick.palette.Update(msg)
 			return m, cmd
 		}
-		if m.quick.dialogOpen {
+
+		// Settings-owned modals consume pointer input before the shared chrome.
+		if m.currentView == ViewSettings && m.settingsView.ModalOpen() {
+			adjustedMsg := tea.MouseMsg{
+				X:      msg.X,
+				Y:      msg.Y - 1,
+				Button: msg.Button,
+				Action: msg.Action,
+				Alt:    msg.Alt,
+				Ctrl:   msg.Ctrl,
+			}
 			var cmd tea.Cmd
-			m.quick.dialog, cmd = m.quick.dialog.Update(msg)
+			m.settingsView, cmd = m.settingsView.Update(adjustedMsg)
 			return m, cmd
 		}
 		// The toast host owns pointer input over its cards. Hover pauses the
@@ -2008,16 +2080,25 @@ func (m AppModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.quitToastID = 0
 		}
 
-		// The account dropdown owns the keyboard while it is open.
-		if m.accountMenuOpen {
+		// Root overlays own the keyboard in fixed priority order.
+		switch m.activeModal() {
+		case rootModalAccount:
 			return m.accountMenuKey(msg)
-		}
-
-		// 0. The command palette and quick dialogs overlay the active section.
-		// They own the keyboard while open and never change currentView.
-		if m.quick.paletteOpen || m.quick.dialogOpen {
+		case rootModalDialog, rootModalPalette:
 			return m.handleQuickKey(msg)
 		}
+
+		// Settings-owned modals receive keys before global shortcuts, so the
+		// integration picker can use ctrl+p/ctrl+n. ctrl+c still quits.
+		if m.currentView == ViewSettings && m.settingsView.ModalOpen() {
+			if keyStr == "ctrl+c" {
+				return m.requestQuit()
+			}
+			var cmd tea.Cmd
+			m.settingsView, cmd = m.settingsView.Update(msg)
+			return m, cmd
+		}
+
 		// 0a. The roadmap's inline command bar owns the keyboard while open.
 		if m.currentView == ViewRoadmap && m.mapView.IsCommandMode() {
 			if keyStr == "ctrl+c" {
@@ -2267,19 +2348,18 @@ func (m AppModel) View() string {
 	// body row, so the header never grows a second line.
 	output = m.overlayTopBarTooltip(output)
 
-	// Toasts sit above the screen and below every modal. While a dialog or the
-	// account dropdown owns the frame, the host is hidden and the queue waits.
-	modalOpen := m.quick.paletteOpen || m.quick.dialogOpen || m.accountMenuOpen
+	// Toasts sit above the screen and below every modal. While any root or
+	// Settings-owned modal owns the frame, the host is hidden and the queue waits.
+	modalOpen := m.hasModal()
 	if !modalOpen && m.notifier != nil {
 		output, _ = m.toastHost().Render(output, m.notifier.Visible())
 	}
-	if m.quick.paletteOpen {
+	switch m.activeModal() {
+	case rootModalPalette:
 		output = overlayPanel(output, m.quick.palette.Panel(), canvas.Width, canvas.Height, m.palette)
-	}
-	if m.quick.dialogOpen {
+	case rootModalDialog:
 		output = overlayPanel(output, m.quick.dialog.Panel(), canvas.Width, canvas.Height, m.palette)
-	}
-	if m.accountMenuOpen {
+	case rootModalAccount:
 		output = m.overlayAccountMenu(output)
 	}
 
