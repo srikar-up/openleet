@@ -261,6 +261,33 @@ func TestLightThemeOverlayPaintsDarkScrim(t *testing.T) {
 	}
 }
 
+func TestOverlayPanelPadsShortLinesAndRejectsOversize(t *testing.T) {
+	pal := theme.Resolve("openleet")
+	width, height := 30, 7
+	bg := strings.Repeat(strings.Repeat("w", width)+"\n", height)
+	panel := "LONG PANEL TITLE\nx"
+
+	out := overlayPanel(bg, panel, width, height, pal)
+	rows := strings.Split(out, "\n")
+	if len(rows) != height {
+		t.Fatalf("got %d rows, want %d", len(rows), height)
+	}
+	panelW := len("LONG PANEL TITLE")
+	x := (width - panelW) / 2
+	y := (height - 2) / 2
+	plain := ansi.Strip(rows[y+1])
+	if len(plain) < x+panelW {
+		t.Fatalf("panel row too short: %q", plain)
+	}
+	if strings.Contains(plain[x:x+panelW], "w") {
+		t.Fatalf("short panel line exposed the background: %q", plain)
+	}
+
+	if got := overlayPanel(bg, strings.Repeat("x", width+1), width, height, pal); got != bg {
+		t.Fatal("oversized panel should leave the frame untouched")
+	}
+}
+
 func TestRoadmapQuickActionNavigates(t *testing.T) {
 	app := newRoutingTestApp(t)
 	app.problems = []*model.Problem{quickActionProblem()}

@@ -17,6 +17,7 @@ import (
 	"openleet/internal/ui/settings"
 	"openleet/internal/ui/theme"
 	"openleet/internal/ui/toast"
+	"openleet/internal/ui/uikit"
 )
 
 // quickState owns the transient command palette, one quick dialog, and the
@@ -1115,7 +1116,7 @@ func overlayPanel(bg, panel string, width, height int, pal theme.Palette) string
 		}
 	}
 	panelH := len(panelLines)
-	if panelW <= 0 || panelH <= 0 || panelW > width || panelH > height {
+	if panelW <= 0 || panelH <= 0 || panelW > width-2 || panelH > height-2 {
 		return bg
 	}
 
@@ -1140,7 +1141,8 @@ func overlayPanel(bg, panel string, width, height int, pal theme.Palette) string
 		if i >= y && i < y+panelH {
 			left := ansi.Cut(lines[i], 0, x)
 			right := ansi.Cut(lines[i], x+panelW, width)
-			lines[i] = dim.Render(left) + panelLines[i-y] + dim.Render(right)
+			panelLine := uikit.FitExact(panelLines[i-y], panelW)
+			lines[i] = dim.Render(left) + panelLine + dim.Render(right)
 		} else {
 			lines[i] = dim.Render(lines[i])
 		}
