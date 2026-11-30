@@ -289,7 +289,7 @@ def build_signature(entry: dict, meta: dict) -> tuple[dict, list[dict[str, str]]
                 {"name": "deserialize", "parameters": [param("data", "string")], "returns": "treenode"},
             ],
         }
-        return signature, [], [], "codec"
+        return signature, [], signature["methods"], "codec"
     if slug == "clone_graph":
         signature = {
             "function": "cloneGraph",

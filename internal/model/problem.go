@@ -64,11 +64,12 @@ type Method struct {
 
 // Signature specifies the callable signature of the user solution.
 type Signature struct {
-	Function   string      `json:"function,omitempty"`
-	ClassName  string      `json:"class_name,omitempty"`
-	Parameters []Parameter `json:"parameters,omitempty"`
-	Returns    string      `json:"returns,omitempty"`
-	Methods    []Method    `json:"methods,omitempty"`
+	Function     string      `json:"function,omitempty"`
+	ClassName    string      `json:"class_name,omitempty"`
+	Parameters   []Parameter `json:"parameters,omitempty"`
+	Returns      string      `json:"returns,omitempty"`
+	Methods      []Method    `json:"methods,omitempty"`
+	OutputParams []string    `json:"output_params,omitempty"`
 }
 
 // Example represents a problem example statement.

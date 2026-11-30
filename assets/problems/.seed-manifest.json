@@ -346,9 +346,10 @@
     },
     "assets/problems/049_serialize_and_deserialize_binary_tree/problem.json": {
       "previous": [
-        "a09949aaf5e4b89567e557ea3c567d9af255559b510261ae6e06856c81ce78b8"
+        "a09949aaf5e4b89567e557ea3c567d9af255559b510261ae6e06856c81ce78b8",
+        "e2c22404c518085ad893f9826f7005868c150ff980499b44114330988fd93d82"
       ],
-      "sha256": "e2c22404c518085ad893f9826f7005868c150ff980499b44114330988fd93d82"
+      "sha256": "ab20d52e58b92774a8121f0acdba8dd51aa7ed114d1234830ce2bc4d69f2a30a"
     },
     "assets/problems/050_find_median_from_data_stream/description.md": {
       "sha256": "eb9b7c22956f37d2d3e9095a652f37e9e544a3e05654f71ffedd5dcb7ef09048"

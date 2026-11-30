@@ -66,10 +66,10 @@
     ]
   },
   "templates": {
-    "python": "class Codec:\n    def __init__(self):\n        self.data = {}\n",
-    "go": "package main\n\ntype Codec struct {\n}\n\nfunc Constructor() Codec {\n\treturn Codec{}\n}\n",
-    "java": "class Codec {\n    public Codec() {\n    }\n}\n",
-    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Codec {\npublic:\n    Codec() {\n    }\n};\n"
+    "python": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\nclass Codec:\n    def __init__(self):\n        self.data = {}\n\n    def serialize(self, root: \"TreeNode\") -> str:\n        return \"\"\n\n    def deserialize(self, data: str) -> \"TreeNode\":\n        return None\n",
+    "go": "package main\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\ntype Codec struct {\n}\n\nfunc Constructor() Codec {\n\treturn Codec{}\n}\n\nfunc (this *Codec) serialize(root *TreeNode) string {\n\treturn \"\"\n}\n\nfunc (this *Codec) deserialize(data string) *TreeNode {\n\treturn nil\n}\n",
+    "java": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode() {}\n    TreeNode(int val) { this.val = val; }\n    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }\n}\n\nclass Codec {\n    public Codec() {\n    }\n\n    public String serialize(TreeNode root) {\n        return \"\";\n    }\n\n    public TreeNode deserialize(String data) {\n        return null;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Codec {\npublic:\n    Codec() {\n    }\n\n    string serialize(TreeNode* root) {\n        return \"\";\n    }\n\n    TreeNode* deserialize(string data) {\n        return nullptr;\n    }\n};\n"
   },
   "test_cases": [
     {
