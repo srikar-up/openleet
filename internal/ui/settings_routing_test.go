@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/x/ansi"
 
 	"openleet/internal/config"
 	"openleet/internal/model"
@@ -393,5 +394,43 @@ func TestAccountSignInErrorKeepsFormOpen(t *testing.T) {
 	}
 	if !strings.Contains(app.View(), "SIGN IN") {
 		t.Fatal("failed auth should keep the form visible")
+	}
+}
+
+// TestSettingsRootMouseRowContract proves the app's breadcrumb Y-1 adjustment
+// and Settings-local row hit testing agree on the actual rendered screen row.
+func TestSettingsRootMouseRowContract(t *testing.T) {
+	app := newRoutingTestApp(t)
+	state, _ := app.Update(tea.WindowSizeMsg{Width: 100, Height: 30})
+	app = state.(AppModel)
+	app = app.openSettings("general")
+
+	lines := strings.Split(ansi.Strip(app.View()), "\n")
+	row := -1
+	column := -1
+	for index, line := range lines {
+		label := strings.Index(line, "Confirm on quit")
+		if label < 0 {
+			continue
+		}
+		row = index
+		column = strings.Index(line[label:], "[")
+		if column >= 0 {
+			column += label + 1
+		}
+		break
+	}
+	if row < 0 || column < 0 {
+		t.Fatalf("Confirm on quit row not rendered:\n%s", ansi.Strip(app.View()))
+	}
+	state, _ = app.Update(tea.MouseMsg{
+		X:      column,
+		Y:      row,
+		Action: tea.MouseActionPress,
+		Button: tea.MouseButtonLeft,
+	})
+	app = state.(AppModel)
+	if got := app.config.Settings["general.confirm_quit"]; got != "on" {
+		t.Fatalf("click at screen row %d column %d toggled %q, want on", row, column, got)
 	}
 }

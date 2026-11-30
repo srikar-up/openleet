@@ -91,6 +91,9 @@ type Model struct {
 	selectedSection SectionID
 	focus           Focus
 	selectedField   int // index into the active section's filtered field list
+	sectionOffset   int
+	renderRevision  uint64
+	cache           *sectionRenderCache
 
 	// dirtySections marks the sidebar entries that contain unsaved values.
 	dirtySections map[SectionID]bool
@@ -164,6 +167,7 @@ func New(cfg *config.Config, pal theme.Palette, width, height int) Model {
 		providerStatus:  make(map[string]ProviderTestMsg),
 		keybindings:     DefaultKeybindings(),
 		dirtySections:   make(map[SectionID]bool),
+		cache:           &sectionRenderCache{},
 	}
 	m.originalTheme = cfg.Theme
 	m.selectTheme(cfg.Theme)
@@ -182,10 +186,14 @@ func New(cfg *config.Config, pal theme.Palette, width, height int) Model {
 // Init implements tea.Model.
 func (m Model) Init() tea.Cmd { return nil }
 
-// SetSize updates the viewport.
+// SetSize updates the viewport and invalidates the cache only on real changes.
 func (m *Model) SetSize(width, height int) {
+	if m.width == width && m.height == height {
+		return
+	}
 	m.width = width
 	m.height = height
+	m.renderRevision++
 }
 
 // SetPalette repaints Settings after a live theme preview.
@@ -247,6 +255,7 @@ func (m *Model) setSection(id SectionID) {
 	}
 	if id != m.selectedSection {
 		m.selectedField = 0
+		m.sectionOffset = 0
 		m.providerDetail = false
 	}
 	m.selectedSection = id
@@ -435,6 +444,7 @@ func (m Model) selectedFieldValue() *Field {
 
 // Update processes keyboard, mouse, and async provider/runtime messages.
 func (m Model) Update(msg tea.Msg) (Model, tea.Cmd) {
+	m.renderRevision++
 	return m.update(msg)
 }
 
@@ -728,9 +738,13 @@ func (m Model) updateNormal(msg tea.KeyMsg) (Model, tea.Cmd) {
 		}
 		return m, nil
 	case "j", "down":
-		return m.moveDown(), nil
+		return m.moveDown().ensureSelectionVisible(), nil
 	case "k", "up":
-		return m.moveUp(), nil
+		return m.moveUp().ensureSelectionVisible(), nil
+	case "pgdown":
+		return m.scrollBy(m.contentViewportHeight()), nil
+	case "pgup":
+		return m.scrollBy(-m.contentViewportHeight()), nil
 	case "enter":
 		return m.activate()
 	case " ":
@@ -1110,6 +1124,7 @@ func (m Model) updateSearch(msg tea.KeyMsg) (Model, tea.Cmd) {
 		m.search.Blur()
 		m.search.Reset()
 		m.query = ""
+		m.sectionOffset = 0
 		m.setSection(m.searchSavedSection)
 		m.selectedField = m.searchSavedField
 		if fields := m.currentFields(); len(fields) > 0 {
@@ -1127,6 +1142,7 @@ func (m Model) updateSearch(msg tea.KeyMsg) (Model, tea.Cmd) {
 		m.search.Blur()
 		m.search.Reset()
 		m.query = ""
+		m.sectionOffset = 0
 		m.focus = FocusCanvas
 		if query == "" {
 			return m, nil
@@ -1145,6 +1161,7 @@ func (m Model) updateSearch(msg tea.KeyMsg) (Model, tea.Cmd) {
 	var cmd tea.Cmd
 	m.search, cmd = m.search.Update(msg)
 	m.query = m.search.Value()
+	m.sectionOffset = 0
 	if strings.TrimSpace(m.query) == "" {
 		m.setSection(m.searchSavedSection)
 		m.selectedField = m.searchSavedField
@@ -1209,6 +1226,7 @@ func (m Model) escape() (Model, tea.Cmd) {
 		m.search.Blur()
 		m.search.Reset()
 		m.query = ""
+		m.sectionOffset = 0
 		m.setSection(m.searchSavedSection)
 		m.selectedField = m.searchSavedField
 		if fields := m.currentFields(); len(fields) > 0 && m.selectedField >= len(fields) {
@@ -1397,6 +1415,7 @@ func (m *Model) SetProviderSecret(providerID, key string) error {
 	}
 	delete(m.providerStatus, provider.ID)
 	m.markDirty(SectionAI)
+	m.renderRevision++
 	return nil
 }
 

@@ -233,8 +233,11 @@ func TestSidebarShowsEverySectionAtMinimumSize(t *testing.T) {
 			t.Errorf("section %s is not visible at 100x30", section.ID)
 		}
 	}
-	if _, ok := m.sidebarIndexAt(28); !ok {
+	if _, ok := m.sidebarIndexAt(27); !ok {
 		t.Fatal("last sidebar row should be clickable")
+	}
+	if _, ok := m.sidebarIndexAt(28); ok {
+		t.Fatal("spacer row must not be clickable")
 	}
 	if _, ok := m.sidebarIndexAt(29); ok {
 		t.Fatal("status bar row must not be clickable")
@@ -864,14 +867,18 @@ func TestThemeHitTestMatchesRenderedRows(t *testing.T) {
 func TestProviderHitTestMatchesRenderedRows(t *testing.T) {
 	m := testModel(t, 160, 50)
 	m.OpenSection(SectionAI)
-	originY := m.providerListOriginY()
 	x := m.canvasOriginX() + 4
+	line := m.providerContentStart(m.currentFields())
 	for index := 0; index < len(m.providers); index++ {
-		y := originY + index*providerCardHeight + 3
+		m.sectionOffset = line - m.contentViewportHeight()/2
+		start, _, _ := m.sectionPage()
+		originY := m.canvasContentOriginY() + line - start
+		y := originY + 3
 		got, ok := m.providerAt(x, y)
 		if !ok || got != index {
-			t.Fatalf("providerAt(%d,%d) = %d,%v want %d", x, y, got, ok, index)
+			t.Fatalf("providerAt(%d,%d) = %d,%v want %d top=%d viewport=%d offset=%d", x, y, got, ok, index, m.providerListOriginY(), m.contentViewportHeight(), m.sectionOffset)
 		}
+		line += m.providerCardRows(m.providers[index].ID)
 	}
 }
 

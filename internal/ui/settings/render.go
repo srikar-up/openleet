@@ -238,7 +238,14 @@ func (m Model) renderCanvas(width, height int) string {
 	}
 
 	content := strings.Split(m.sectionContent(), "\n")
-	for _, line := range content {
+	start, end, _ := m.sectionPage()
+	if start > len(content) {
+		start = len(content)
+	}
+	if end > len(content) {
+		end = len(content)
+	}
+	for _, line := range content[start:end] {
 		if len(lines) >= height {
 			break
 		}
@@ -772,10 +779,14 @@ func (m Model) renderStatusBar() string {
 	} else {
 		right = lipgloss.NewStyle().Foreground(m.pal.Success).Render("● saved")
 	}
-	left := " " + strings.TrimSpace(m.status)
-	if strings.TrimSpace(m.status) == "" {
-		left = " "
+	leftText := strings.TrimSpace(m.status)
+	page := m.pageStatus()
+	if leftText == "" {
+		leftText = page
+	} else {
+		leftText += " · " + page
 	}
+	left := " " + leftText
 	left = uikit.Truncate(left, max(1, m.width-ansi.StringWidth(right)-2), "…")
 	return lipgloss.NewStyle().Background(m.pal.Background).Render(
 		uikit.JoinLeftRight(m.width, left, right+" "),
@@ -830,6 +841,12 @@ func (m Model) updateMouse(msg tea.MouseMsg) (Model, tea.Cmd) {
 	if m.confirm != nil {
 		return m, nil
 	}
+	if msg.Button == tea.MouseButtonWheelUp {
+		return m.scrollBy(-3), nil
+	}
+	if msg.Button == tea.MouseButtonWheelDown {
+		return m.scrollBy(3), nil
+	}
 	if msg.Action != tea.MouseActionPress || msg.Button != tea.MouseButtonLeft {
 		return m, nil
 	}
@@ -882,21 +899,29 @@ func (m Model) fieldValueColumnX() int {
 }
 
 func (m Model) sidebarIndexAt(y int) (int, bool) {
-	if y < 1 || y > m.height-2 {
+	bodyHeight := m.height - 1
+	if bodyHeight < 1 {
+		bodyHeight = 1
+	}
+	if y < 0 || y >= bodyHeight {
 		return 0, false
 	}
 	rowHeight := 3
-	if m.height-2 < 38 {
+	if bodyHeight < 38 {
 		rowHeight = 2
 	}
-	// Screen row 0 is the breadcrumb; the sidebar starts at body row 1 with
-	// the search field, then a spacer, then the category blocks.
-	if y < 3 {
+	// Settings mouse rows are View-local: row 0 is the search field, row 1 is
+	// the spacer, then category blocks separated by spacer rows.
+	if y < 2 {
 		return 0, false
 	}
-	index := (y - 3) / (rowHeight + 1)
+	index := (y - 2) / (rowHeight + 1)
 	if index < 0 || index >= len(m.sections) {
 		return 0, false
+	}
+	blockStart := 2 + index*(rowHeight+1)
+	if y >= blockStart+rowHeight {
+		return 0, false // spacer between categories
 	}
 	return index, true
 }
