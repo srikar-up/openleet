@@ -18,12 +18,25 @@ import (
 
 // DescriptionModel handles the left-panel scrollable problem statement viewport.
 type DescriptionModel struct {
-	viewport viewport.Model
+	viewport     viewport.Model
+	problem      *model.Problem
+	theme        WorkspaceTheme
+	themeVersion int
+	width        int
+	height       int
+	focused      bool
+	cache        descriptionCache
+}
+
+// descriptionCache keeps the rendered Glamour output between focus changes and
+// unrelated frames. Glamour renderers are expensive; rebuilding them on every
+// focus/cursor event is what makes the solve screen feel heavy.
+type descriptionCache struct {
 	problem  *model.Problem
-	theme    WorkspaceTheme
 	width    int
-	height   int
-	focused  bool
+	theme    int
+	content  string
+	rendered bool
 }
 
 // NewDescriptionModel constructs an initialized DescriptionModel.
@@ -103,6 +116,7 @@ func (m *DescriptionModel) SetFocused(focused bool) {
 // SetTheme updates the active workspace theme and re-renders the markdown description.
 func (m *DescriptionModel) SetTheme(t WorkspaceTheme) {
 	m.theme = t
+	m.themeVersion++
 	m.rebuildContent()
 }
 
@@ -113,7 +127,16 @@ func (m DescriptionModel) IsFocused() bool {
 
 func (m *DescriptionModel) rebuildContent() {
 	if m.problem == nil {
+		m.cache = descriptionCache{}
 		m.viewport.SetContent("No problem loaded.")
+		return
+	}
+
+	if m.cache.rendered &&
+		m.cache.problem == m.problem &&
+		m.cache.width == m.viewport.Width &&
+		m.cache.theme == m.themeVersion {
+		m.viewport.SetContent(m.cache.content)
 		return
 	}
 
@@ -185,6 +208,13 @@ func (m *DescriptionModel) rebuildContent() {
 
 	content := lipgloss.JoinVertical(lipgloss.Left, sections...)
 	m.viewport.SetContent(content)
+	m.cache = descriptionCache{
+		problem:  m.problem,
+		width:    m.viewport.Width,
+		theme:    m.themeVersion,
+		content:  content,
+		rendered: true,
+	}
 }
 
 func renderMarkdown(raw string, width int, wt WorkspaceTheme) string {
