@@ -88,13 +88,28 @@ for _tc in _test_cases:
     _tc_id = _tc["id"]
     _expected = _tc["expected"]
     _inp = _tc["input"]
+    _is_hidden = bool(_tc.get("is_hidden", False))
     _err = ""
     _actual = None
     _t0 = time.monotonic()
     
     try:
         if isinstance(_inp, dict):
-            _actual = _fn(**_inp)
+            try:
+                _actual = _fn(**_inp)
+            except TypeError:
+                _sig = inspect.signature(_fn)
+                _norm = lambda s: s.lower().replace("_", "").replace("-", "")
+                _mapped = {}
+                _inp_norm = {_norm(k): v for k, v in _inp.items()}
+                for _param_name in _sig.parameters.keys():
+                    _k = _norm(_param_name)
+                    if _k in _inp_norm:
+                        _mapped[_param_name] = _inp_norm[_k]
+                if len(_mapped) == len(_inp):
+                    _actual = _fn(**_mapped)
+                else:
+                    raise
         elif isinstance(_inp, list):
             _actual = _fn(*_inp)
         else:
@@ -112,6 +127,7 @@ for _tc in _test_cases:
         "expected": _expected,
         "error": _err,
         "duration_ms": round(_elapsed_ms, 3),
+        "is_hidden": _is_hidden,
     })
 
 json.dump(_results, sys.stdout)
@@ -152,6 +168,7 @@ type HarnessResult struct {
 	Expected   interface{} ` + "`json:\"expected\"`" + `
 	Error      string      ` + "`json:\"error,omitempty\"`" + `
 	DurationMs float64     ` + "`json:\"duration_ms\"`" + `
+	IsHidden   bool        ` + "`json:\"is_hidden\"`" + `
 }
 
 var rawTestCasesJSON = ` + "`" + string(testCasesJSON) + "`" + `
@@ -195,6 +212,7 @@ func main() {
 			Expected:   tc.Expected,
 			Error:      errMsg,
 			DurationMs: elapsedMs,
+			IsHidden:   tc.IsHidden,
 		})
 	}
 

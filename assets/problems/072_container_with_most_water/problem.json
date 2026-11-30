@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/container-with-most-water/",
+  "id": "072",
+  "slug": "container_with_most_water",
+  "title": "Container With Most Water",
+  "category": "array",
+  "difficulty": "Medium",
+  "description": "You are given an integer array `height` of length `n`. There are `n` vertical lines drawn such that the two endpoints of the `i^th` line are `(i, 0)` and `(i, height[i])`.\n\nFind two lines that together with the x-axis form a container, such that the container contains the most water.\n\nReturn the maximum amount of water a container can store.\n\n**Notice** that you may not slant the container.\n\n**Example 1:**\n\n```\nInput: height = [1,8,6,2,5,4,8,3,7]\nOutput: 49\nExplanation: The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water (blue section) the container can contain is 49.\n```\n\n**Example 2:**\n\n```\nInput: height = [1,1]\nOutput: 1\n```\n\n**Constraints:**\n\n- `n == height.length`\n\n- `2 <= n <= 10^5`\n\n- `0 <= height[i] <= 10^4`\n",
+  "topics": [
+    "array",
+    "two-pointers",
+    "greedy"
+  ],
+  "examples": [
+    {
+      "input": "height = [1,8,6,2,5,4,8,3,7]",
+      "output": "49",
+      "explanation": "The above vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water (blue section) the container can contain is 49."
+    },
+    {
+      "input": "height = [1,1]",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "n == height.length",
+    "2 <= n <= 10^5",
+    "0 <= height[i] <= 10^4"
+  ],
+  "entrypoints": {
+    "python": "Solution.maxArea",
+    "go": "maxArea",
+    "java": "Solution.maxArea",
+    "cpp": "Solution::maxArea"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "maxArea",
+    "parameters": [
+      {
+        "name": "height",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def maxArea(self, height: list[int]) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc maxArea(height []int) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int maxArea(int[] height) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int maxArea(vector<int> height) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "height": [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ]
+      },
+      "expected": 49,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "height": [
+          1,
+          1
+        ]
+      },
+      "expected": 1,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "height": [
+          1,
+          2,
+          1
+        ]
+      },
+      "expected": 2,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "height": [
+          4,
+          3,
+          2,
+          1,
+          4
+        ]
+      },
+      "expected": 16,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "height": [
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      "expected": 4,
+      "is_hidden": true
+    }
+  ]
+}

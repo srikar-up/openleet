@@ -112,6 +112,7 @@ for _scale_name, _cases in _scales_data.items():
         _tc_id = _tc.get("id", "")
         _expected = _tc.get("expected")
         _raw_inp = _tc.get("input")
+        _is_hidden = bool(_tc.get("is_hidden", False))
         _best_ns = -1
         _last_actual = None
         _err = ""
@@ -121,7 +122,21 @@ for _scale_name, _cases in _scales_data.items():
             _t0 = time.perf_counter_ns()
             try:
                 if isinstance(_inp, dict):
-                    _actual = _fn(**_inp)
+                    try:
+                        _actual = _fn(**_inp)
+                    except TypeError:
+                        _sig = inspect.signature(_fn)
+                        _norm = lambda s: s.lower().replace("_", "").replace("-", "")
+                        _mapped = {}
+                        _inp_norm = {_norm(k): v for k, v in _inp.items()}
+                        for _param_name in _sig.parameters.keys():
+                            _k = _norm(_param_name)
+                            if _k in _inp_norm:
+                                _mapped[_param_name] = _inp_norm[_k]
+                        if len(_mapped) == len(_inp):
+                            _actual = _fn(**_mapped)
+                        else:
+                            raise
                 elif isinstance(_inp, list):
                     _actual = _fn(*_inp)
                 else:
@@ -144,6 +159,7 @@ for _scale_name, _cases in _scales_data.items():
                 "expected": _expected,
                 "error": _err,
                 "duration_ns": 0,
+                "is_hidden": _is_hidden,
             })
         else:
             _passed = (_last_actual == _expected)
@@ -154,6 +170,7 @@ for _scale_name, _cases in _scales_data.items():
                 "expected": _expected,
                 "error": "",
                 "duration_ns": _best_ns,
+                "is_hidden": _is_hidden,
             })
     _output["scales"][_scale_name] = {"cases": _case_rows}
 
@@ -285,6 +302,7 @@ type scaleCase struct {
 	ID       string      ` + "`json:\"id\"`" + `
 	Input    interface{} ` + "`json:\"input\"`" + `
 	Expected interface{} ` + "`json:\"expected\"`" + `
+	IsHidden bool        ` + "`json:\"is_hidden\"`" + `
 }
 
 type caseRow struct {
@@ -294,6 +312,7 @@ type caseRow struct {
 	Expected   interface{} ` + "`json:\"expected\"`" + `
 	Error      string      ` + "`json:\"error,omitempty\"`" + `
 	DurationNs int64       ` + "`json:\"duration_ns\"`" + `
+	IsHidden   bool        ` + "`json:\"is_hidden\"`" + `
 }
 
 type scaleRow struct {
@@ -479,6 +498,7 @@ func runCase(fn reflect.Value, tc scaleCase) caseRow {
 			Expected:   tc.Expected,
 			Error:      caseErr,
 			DurationNs: 0,
+			IsHidden:   tc.IsHidden,
 		}
 	}
 
@@ -490,6 +510,7 @@ func runCase(fn reflect.Value, tc scaleCase) caseRow {
 		Expected:   tc.Expected,
 		Error:      "",
 		DurationNs: bestNs,
+		IsHidden:   tc.IsHidden,
 	}
 }
 

@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/rotting-oranges/",
+  "id": "041",
+  "slug": "rotting_oranges",
+  "title": "Rotting Oranges",
+  "category": "graph",
+  "difficulty": "Medium",
+  "description": "You are given an `m x n` `grid` where each cell can have one of three values:\n\n- `0` representing an empty cell,\n\n- `1` representing a fresh orange, or\n\n- `2` representing a rotten orange.\n\nEvery minute, any fresh orange that is **4-directionally adjacent** to a rotten orange becomes rotten.\n\nReturn the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return `-1`.\n\n**Example 1:**\n\n```\nInput: grid = [[2,1,1],[1,1,0],[0,1,1]]\nOutput: 4\n```\n\n**Example 2:**\n\n```\nInput: grid = [[2,1,1],[0,1,1],[1,0,1]]\nOutput: -1\nExplanation: The orange in the bottom left corner (row 2, column 0) is never rotten, because rotting only happens 4-directionally.\n```\n\n**Example 3:**\n\n```\nInput: grid = [[0,2]]\nOutput: 0\nExplanation: Since there are already no fresh oranges at minute 0, the answer is just 0.\n```\n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 10`\n\n- `grid[i][j]` is `0`, `1`, or `2`.\n",
+  "topics": [
+    "array",
+    "breadth-first-search",
+    "matrix"
+  ],
+  "examples": [
+    {
+      "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+      "output": "4",
+      "explanation": ""
+    },
+    {
+      "input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",
+      "output": "-1",
+      "explanation": "The orange in the bottom left corner (row 2, column 0) is never rotten, because rotting only happens 4-directionally."
+    },
+    {
+      "input": "grid = [[0,2]]",
+      "output": "0",
+      "explanation": "Since there are already no fresh oranges at minute 0, the answer is just 0."
+    }
+  ],
+  "constraints": [
+    "m == grid.length",
+    "n == grid[i].length",
+    "1 <= m, n <= 10",
+    "grid[i][j] is 0, 1, or 2."
+  ],
+  "entrypoints": {
+    "python": "Solution.orangesRotting",
+    "go": "orangesRotting",
+    "java": "Solution.orangesRotting",
+    "cpp": "Solution::orangesRotting"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "orangesRotting",
+    "parameters": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def orangesRotting(self, grid: list[list[int]]) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc orangesRotting(grid [][]int) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int orangesRotting(int[][] grid) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int orangesRotting(vector<vector<int>> grid) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "grid": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 4,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "grid": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": -1,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "grid": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": 0,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "grid": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "grid": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": 2,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "grid": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": 0,
+      "is_hidden": true
+    }
+  ]
+}

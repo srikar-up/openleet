@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/basic-calculator/",
+  "id": "065",
+  "slug": "basic_calculator",
+  "title": "Basic Calculator",
+  "category": "dsa",
+  "difficulty": "Hard",
+  "description": "Given a string `s` representing a valid expression, implement a basic calculator to evaluate it, and return the result of the evaluation.\n\n**Note:** You are **not** allowed to use any built-in function which evaluates strings as mathematical expressions, such as `eval()`.\n\n**Example 1:**\n\n```\nInput: s = \"1 + 1\"\nOutput: 2\n```\n\n**Example 2:**\n\n```\nInput: s = \" 2-1 + 2 \"\nOutput: 3\n```\n\n**Example 3:**\n\n```\nInput: s = \"(1+(4+5+2)-3)+(6+8)\"\nOutput: 23\n```\n\n**Constraints:**\n\n- `1 <= s.length <= 3 * 10^5`\n\n- `s` consists of digits, `'+'`, `'-'`, `'('`, `')'`, and `' '`.\n\n- `s` represents a valid expression.\n\n- `'+'` is **not** used as a unary operation (i.e., `\"+1\"` and `\"+(2 + 3)\"` is invalid).\n\n- `'-'` could be used as a unary operation (i.e., `\"-1\"` and `\"-(2 + 3)\"` is valid).\n\n- There will be no two consecutive operators in the input.\n\n- Every number and running calculation will fit in a signed 32-bit integer.\n",
+  "topics": [
+    "math",
+    "string",
+    "stack",
+    "recursion"
+  ],
+  "examples": [
+    {
+      "input": "s = \"1 + 1\"",
+      "output": "2",
+      "explanation": ""
+    },
+    {
+      "input": "s = \" 2-1 + 2 \"",
+      "output": "3",
+      "explanation": ""
+    },
+    {
+      "input": "s = \"(1+(4+5+2)-3)+(6+8)\"",
+      "output": "23",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= s.length <= 3 * 10^5",
+    "s consists of digits, '+', '-', '(', ')', and ' '.",
+    "s represents a valid expression.",
+    "'+' is not used as a unary operation (i.e., \"+1\" and \"+(2 + 3)\" is invalid).",
+    "'-' could be used as a unary operation (i.e., \"-1\" and \"-(2 + 3)\" is valid).",
+    "There will be no two consecutive operators in the input.",
+    "Every number and running calculation will fit in a signed 32-bit integer."
+  ],
+  "entrypoints": {
+    "python": "Solution.calculate",
+    "go": "calculate",
+    "java": "Solution.calculate",
+    "cpp": "Solution::calculate"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "calculate",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "string"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def calculate(self, s: str) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc calculate(s string) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int calculate(String s) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int calculate(string s) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "s": "1 + 1"
+      },
+      "expected": 2,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "s": " 2-1 + 2 "
+      },
+      "expected": 3,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "s": "(1+(4+5+2)-3)+(6+8)"
+      },
+      "expected": 23,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "s": "2-(5-6)"
+      },
+      "expected": 3,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "s": "10 - (2 + 3)"
+      },
+      "expected": 5,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "s": "(7)-(0)+(4)"
+      },
+      "expected": 11,
+      "is_hidden": true
+    }
+  ]
+}

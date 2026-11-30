@@ -30,8 +30,9 @@ func TestSeedCategoriesPresent(t *testing.T) {
 		}
 	}
 
-	// The DSA roadmap keeps the six-card layout from the design.
-	if counts["dsa"] != 6 {
-		t.Fatalf("expected 6 DSA problems, got %d", counts["dsa"])
+	// The DSA roadmap keeps the six-card layout from the design; more DSA
+	// problems may be present because the roadmap pages six cards at a time.
+	if counts["dsa"] < 6 {
+		t.Fatalf("expected at least 6 DSA problems, got %d", counts["dsa"])
 	}
 }

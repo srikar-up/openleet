@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+  "id": "058",
+  "slug": "partition_equal_subset_sum",
+  "title": "Partition Equal Subset Sum",
+  "category": "dp",
+  "difficulty": "Medium",
+  "description": "Given an integer array `nums`, return `true` if you can partition the array into two subsets such that the sum of the elements in both subsets is equal or `false` otherwise.\n\n**Example 1:**\n\n```\nInput: nums = [1,5,11,5]\nOutput: true\nExplanation: The array can be partitioned as [1, 5, 5] and [11].\n```\n\n**Example 2:**\n\n```\nInput: nums = [1,2,3,5]\nOutput: false\nExplanation: The array cannot be partitioned into equal sum subsets.\n```\n\n**Constraints:**\n\n- `1 <= nums.length <= 200`\n\n- `1 <= nums[i] <= 100`\n",
+  "topics": [
+    "array",
+    "dynamic-programming",
+    "knapsack-problem",
+    "0-1-knapsack"
+  ],
+  "examples": [
+    {
+      "input": "nums = [1,5,11,5]",
+      "output": "true",
+      "explanation": "The array can be partitioned as [1, 5, 5] and [11]."
+    },
+    {
+      "input": "nums = [1,2,3,5]",
+      "output": "false",
+      "explanation": "The array cannot be partitioned into equal sum subsets."
+    }
+  ],
+  "constraints": [
+    "1 <= nums.length <= 200",
+    "1 <= nums[i] <= 100"
+  ],
+  "entrypoints": {
+    "python": "Solution.canPartition",
+    "go": "canPartition",
+    "java": "Solution.canPartition",
+    "cpp": "Solution::canPartition"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "canPartition",
+    "parameters": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "bool"
+  },
+  "templates": {
+    "python": "class Solution:\n    def canPartition(self, nums: list[int]) -> bool:\n        return False\n",
+    "go": "package main\n\nfunc canPartition(nums []int) bool {\n\treturn false\n}\n",
+    "java": "class Solution {\n    public boolean canPartition(int[] nums) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canPartition(vector<int> nums) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "nums": [
+          1,
+          5,
+          11,
+          5
+        ]
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "nums": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "nums": [
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      "expected": true,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "nums": [
+          1,
+          2,
+          5
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "nums": [
+          3,
+          3,
+          3
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    }
+  ]
+}

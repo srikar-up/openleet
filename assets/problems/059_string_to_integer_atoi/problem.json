@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/string-to-integer-atoi/",
+  "id": "059",
+  "slug": "string_to_integer_atoi",
+  "title": "String to Integer (atoi)",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Implement the `myAtoi(string s)` function, which converts a string to a 32-bit signed integer.\n\nThe algorithm for `myAtoi(string s)` is as follows:\n\n- **Whitespace**: Ignore any leading whitespace (`\" \"`).\n\n- **Signedness**: Determine the sign by checking if the next character is `'-'` or `'+'`, assuming positivity if neither present.\n\n- **Conversion**: Read the integer by skipping leading zeros until a non-digit character is encountered or the end of the string is reached. If no digits were read, then the result is 0.\n\n- **Rounding**: If the integer is out of the 32-bit signed integer range `[-2^31, 2^31 - 1]`, then round the integer to remain in the range. Specifically, integers less than `-2^31` should be rounded to `-2^31`, and integers greater than `2^31 - 1` should be rounded to `2^31 - 1`.\n\nReturn the integer as the final result.\n\n**Note:**​​​​​​​ You must not use any built-in library function that converts a string to a number (for example, `atoi`, `stoi`, `Integer.parseInt`, `int()`, `parseInt`, `Number()`). Perform the conversion manually.\n\n**Example 1:**\n\n**Input:** s = \"42\"\n\n**Output:** 42\n\n**Explanation:**\n\n```\nThe underlined characters are what is read in and the caret is the current reader position.\nStep 1: \"42\" (no characters read because there is no leading whitespace)\n         ^\nStep 2: \"42\" (no characters read because there is neither a '-' nor '+')\n         ^\nStep 3: \"42\" (\"42\" is read in)\n           ^\n```\n\n**Example 2:**\n\n**Input:** s = \" -042\"\n\n**Output:** -42\n\n**Explanation:**\n\n```\nStep 1: \"   -042\" (leading whitespace is read and ignored)\n            ^\nStep 2: \"   -042\" ('-' is read, so the result should be negative)\n             ^\nStep 3: \"   -042\" (\"042\" is read in, leading zeros ignored in the result)\n               ^\n```\n\n**Example 3:**\n\n**Input:** s = \"1337c0d3\"\n\n**Output:** 1337\n\n**Explanation:**\n\n```\nStep 1: \"1337c0d3\" (no characters read because there is no leading whitespace)\n         ^\nStep 2: \"1337c0d3\" (no characters read because there is neither a '-' nor '+')\n         ^\nStep 3: \"1337c0d3\" (\"1337\" is read in; reading stops because the next character is a non-digit)\n             ^\n```\n\n**Example 4:**\n\n**Input:** s = \"0-1\"\n\n**Output:** 0\n\n**Explanation:**\n\n```\nStep 1: \"0-1\" (no characters read because there is no leading whitespace)\n         ^\nStep 2: \"0-1\" (no characters read because there is neither a '-' nor '+')\n         ^\nStep 3: \"0-1\" (\"0\" is read in; reading stops because the next character is a non-digit)\n          ^\n```\n\n**Example 5:**\n\n**Input:** s = \"words and 987\"\n\n**Output:** 0\n\n**Explanation:**\n\nReading stops at the first non-digit character 'w'.\n\n**Constraints:**\n\n- `0 <= s.length <= 200`\n\n- `s` consists of English letters (lower-case and upper-case), digits (`0 - 9`), `' '`, `'+'`, `'-'`, and `'.'`.\n",
+  "topics": [
+    "string"
+  ],
+  "examples": [
+    {
+      "input": "s = \"42\"",
+      "output": "42",
+      "explanation": "The underlined characters are what is read in and the caret is the current reader position. Step 1: \"42\" (no characters read because there is no leading whitespace)          ^ Step 2: \"42\" (no characters read because there is neither a '-' nor '+')          ^ Step 3: \"42\" (\"42\" is read in)            ^"
+    },
+    {
+      "input": "s = \" -042\"",
+      "output": "-42",
+      "explanation": "Step 1: \"   -042\" (leading whitespace is read and ignored)             ^ Step 2: \"   -042\" ('-' is read, so the result should be negative)              ^ Step 3: \"   -042\" (\"042\" is read in, leading zeros ignored in the result)                ^"
+    },
+    {
+      "input": "s = \"1337c0d3\"",
+      "output": "1337",
+      "explanation": "Step 1: \"1337c0d3\" (no characters read because there is no leading whitespace)          ^ Step 2: \"1337c0d3\" (no characters read because there is neither a '-' nor '+')          ^ Step 3: \"1337c0d3\" (\"1337\" is read in; reading stops because the next character is a non-digit)              ^"
+    },
+    {
+      "input": "s = \"0-1\"",
+      "output": "0",
+      "explanation": "Step 1: \"0-1\" (no characters read because there is no leading whitespace)          ^ Step 2: \"0-1\" (no characters read because there is neither a '-' nor '+')          ^ Step 3: \"0-1\" (\"0\" is read in; reading stops because the next character is a non-digit)           ^"
+    },
+    {
+      "input": "s = \"words and 987\"",
+      "output": "0",
+      "explanation": "Reading stops at the first non-digit character 'w'."
+    }
+  ],
+  "constraints": [
+    "0 <= s.length <= 200",
+    "s consists of English letters (lower-case and upper-case), digits (0 - 9), ' ', '+', '-', and '.'."
+  ],
+  "entrypoints": {
+    "python": "Solution.myAtoi",
+    "go": "myAtoi",
+    "java": "Solution.myAtoi",
+    "cpp": "Solution::myAtoi"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "myAtoi",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "string"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def myAtoi(self, s: str) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc myAtoi(s string) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int myAtoi(String s) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int myAtoi(string s) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "s": "42"
+      },
+      "expected": 42,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "s": "   -042"
+      },
+      "expected": -42,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "s": "1337c0d3"
+      },
+      "expected": 1337,
+      "is_hidden": false
+    },
+    {
+      "id": "tc4",
+      "input": {
+        "s": "0-1"
+      },
+      "expected": 0,
+      "is_hidden": false
+    },
+    {
+      "id": "tc5",
+      "input": {
+        "s": "words and 987"
+      },
+      "expected": 0,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "s": "-91283472332"
+      },
+      "expected": -2147483648,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "s": "  +0 123"
+      },
+      "expected": 0,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "s": "2147483648"
+      },
+      "expected": 2147483647,
+      "is_hidden": true
+    }
+  ]
+}

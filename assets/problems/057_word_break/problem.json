@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/word-break/",
+  "id": "057",
+  "slug": "word_break",
+  "title": "Word Break",
+  "category": "dp",
+  "difficulty": "Medium",
+  "description": "Given a string `s` and a dictionary of strings `wordDict`, return `true` if `s` can be segmented into a space-separated sequence of one or more dictionary words.\n\n**Note** that the same word in the dictionary may be reused multiple times in the segmentation.\n\n**Example 1:**\n\n```\nInput: s = \"leetcode\", wordDict = [\"leet\",\"code\"]\nOutput: true\nExplanation: Return true because \"leetcode\" can be segmented as \"leet code\".\n```\n\n**Example 2:**\n\n```\nInput: s = \"applepenapple\", wordDict = [\"apple\",\"pen\"]\nOutput: true\nExplanation: Return true because \"applepenapple\" can be segmented as \"apple pen apple\".\nNote that you are allowed to reuse a dictionary word.\n```\n\n**Example 3:**\n\n```\nInput: s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]\nOutput: false\n```\n\n**Constraints:**\n\n- `1 <= s.length <= 300`\n\n- `1 <= wordDict.length <= 1000`\n\n- `1 <= wordDict[i].length <= 20`\n\n- `s` and `wordDict[i]` consist of only lowercase English letters.\n\n- All the strings of `wordDict` are **unique**.\n",
+  "topics": [
+    "array",
+    "hash-table",
+    "string",
+    "dynamic-programming",
+    "trie",
+    "memoization",
+    "brute-force-search"
+  ],
+  "examples": [
+    {
+      "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+      "output": "true",
+      "explanation": "Return true because \"leetcode\" can be segmented as \"leet code\"."
+    },
+    {
+      "input": "s = \"applepenapple\", wordDict = [\"apple\",\"pen\"]",
+      "output": "true",
+      "explanation": "Return true because \"applepenapple\" can be segmented as \"apple pen apple\". Note that you are allowed to reuse a dictionary word."
+    },
+    {
+      "input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+      "output": "false",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= s.length <= 300",
+    "1 <= wordDict.length <= 1000",
+    "1 <= wordDict[i].length <= 20",
+    "s and wordDict[i] consist of only lowercase English letters.",
+    "All the strings of wordDict are unique."
+  ],
+  "entrypoints": {
+    "python": "Solution.wordBreak",
+    "go": "wordBreak",
+    "java": "Solution.wordBreak",
+    "cpp": "Solution::wordBreak"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "wordBreak",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "string"
+      },
+      {
+        "name": "wordDict",
+        "type": "string[]"
+      }
+    ],
+    "returns": "bool"
+  },
+  "templates": {
+    "python": "class Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        return False\n",
+    "go": "package main\n\nfunc wordBreak(s string, wordDict []string) bool {\n\treturn false\n}\n",
+    "java": "class Solution {\n    public boolean wordBreak(String s, String[] wordDict) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool wordBreak(string s, vector<string> wordDict) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "s": "leetcode",
+        "wordDict": [
+          "leet",
+          "code"
+        ]
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "s": "applepenapple",
+        "wordDict": [
+          "apple",
+          "pen"
+        ]
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "s": "catsandog",
+        "wordDict": [
+          "cats",
+          "dog",
+          "sand",
+          "and",
+          "cat"
+        ]
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "s": "catsanddog",
+        "wordDict": [
+          "cats",
+          "dog",
+          "sand",
+          "and",
+          "cat"
+        ]
+      },
+      "expected": true,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "s": "a",
+        "wordDict": [
+          "a"
+        ]
+      },
+      "expected": true,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "s": "aaaa",
+        "wordDict": [
+          "aaa"
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "id": "042",
+  "slug": "search_in_rotated_sorted_array",
+  "title": "Search in Rotated Sorted Array",
+  "category": "array",
+  "difficulty": "Medium",
+  "description": "There is an integer array `nums` sorted in ascending order (with **distinct** values).\n\nPrior to being passed to your function, `nums` is **possibly left rotated** at an unknown index `k` (`1 <= k < nums.length`) such that the resulting array is `[nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]]` (**0-indexed**). For example, `[0,1,2,4,5,6,7]` might be left rotated by `3` indices and become `[4,5,6,7,0,1,2]`.\n\nGiven the array `nums` **after** the possible rotation and an integer `target`, return the index of `target` if it is in `nums`, or `-1` if it is not in `nums`.\n\nYou must write an algorithm with `O(log n)` runtime complexity.\n\n**Example 1:**\n\n```\nInput: nums = [4,5,6,7,0,1,2], target = 0\nOutput: 4\n```\n\n**Example 2:**\n\n```\nInput: nums = [4,5,6,7,0,1,2], target = 3\nOutput: -1\n```\n\n**Example 3:**\n\n```\nInput: nums = [1], target = 0\nOutput: -1\n```\n\n**Constraints:**\n\n- `1 <= nums.length <= 5000`\n\n- `-10^4 <= nums[i] <= 10^4`\n\n- All values of `nums` are **unique**.\n\n- `nums` is an ascending array that is possibly rotated.\n\n- `-10^4 <= target <= 10^4`\n",
+  "topics": [
+    "array",
+    "binary-search"
+  ],
+  "examples": [
+    {
+      "input": "nums = [4,5,6,7,0,1,2], target = 0",
+      "output": "4",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [4,5,6,7,0,1,2], target = 3",
+      "output": "-1",
+      "explanation": ""
+    },
+    {
+      "input": "nums = [1], target = 0",
+      "output": "-1",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= nums.length <= 5000",
+    "-10^4 <= nums[i] <= 10^4",
+    "All values of nums are unique.",
+    "nums is an ascending array that is possibly rotated.",
+    "-10^4 <= target <= 10^4"
+  ],
+  "entrypoints": {
+    "python": "Solution.search",
+    "go": "search",
+    "java": "Solution.search",
+    "cpp": "Solution::search"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "search",
+    "parameters": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc search(nums []int, target int) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int search(int[] nums, int target) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int search(vector<int> nums, int target) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "nums": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "target": 0
+      },
+      "expected": 4,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "nums": [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        "target": 3
+      },
+      "expected": -1,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "nums": [
+          1
+        ],
+        "target": 0
+      },
+      "expected": -1,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "nums": [
+          5,
+          1,
+          3
+        ],
+        "target": 5
+      },
+      "expected": 0,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "nums": [
+          3,
+          1
+        ],
+        "target": 1
+      },
+      "expected": 1,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "nums": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          1,
+          2,
+          3
+        ],
+        "target": 8
+      },
+      "expected": 4,
+      "is_hidden": true
+    }
+  ]
+}

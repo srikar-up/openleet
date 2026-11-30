@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/ransom-note/",
+  "id": "029",
+  "slug": "ransom_note",
+  "title": "Ransom Note",
+  "category": "dsa",
+  "difficulty": "Easy",
+  "description": "Given two strings `ransomNote` and `magazine`, return `true` if `ransomNote` can be constructed by using the letters from `magazine` and `false` otherwise.\n\nEach letter in `magazine` can only be used once in `ransomNote`.\n\n**Example 1:**\n\n```\nInput: ransomNote = \"a\", magazine = \"b\"\nOutput: false\n```\n\n**Example 2:**\n\n```\nInput: ransomNote = \"aa\", magazine = \"ab\"\nOutput: false\n```\n\n**Example 3:**\n\n```\nInput: ransomNote = \"aa\", magazine = \"aab\"\nOutput: true\n```\n\n**Constraints:**\n\n- `1 <= ransomNote.length, magazine.length <= 10^5`\n\n- `ransomNote` and `magazine` consist of lowercase English letters.\n",
+  "topics": [
+    "hash-table",
+    "string",
+    "counting"
+  ],
+  "examples": [
+    {
+      "input": "ransomNote = \"a\", magazine = \"b\"",
+      "output": "false",
+      "explanation": ""
+    },
+    {
+      "input": "ransomNote = \"aa\", magazine = \"ab\"",
+      "output": "false",
+      "explanation": ""
+    },
+    {
+      "input": "ransomNote = \"aa\", magazine = \"aab\"",
+      "output": "true",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= ransomNote.length, magazine.length <= 10^5",
+    "ransomNote and magazine consist of lowercase English letters."
+  ],
+  "entrypoints": {
+    "python": "Solution.canConstruct",
+    "go": "canConstruct",
+    "java": "Solution.canConstruct",
+    "cpp": "Solution::canConstruct"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "canConstruct",
+    "parameters": [
+      {
+        "name": "ransomNote",
+        "type": "string"
+      },
+      {
+        "name": "magazine",
+        "type": "string"
+      }
+    ],
+    "returns": "bool"
+  },
+  "templates": {
+    "python": "class Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        return False\n",
+    "go": "package main\n\nfunc canConstruct(ransomNote string, magazine string) bool {\n\treturn false\n}\n",
+    "java": "class Solution {\n    public boolean canConstruct(String ransomNote, String magazine) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool canConstruct(string ransomNote, string magazine) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "ransomNote": "a",
+        "magazine": "b"
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "ransomNote": "aa",
+        "magazine": "ab"
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "ransomNote": "aa",
+        "magazine": "aab"
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "ransomNote": "abc",
+        "magazine": "abc"
+      },
+      "expected": true,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "ransomNote": "abc",
+        "magazine": "ab"
+      },
+      "expected": false,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "ransomNote": "aab",
+        "magazine": "baa"
+      },
+      "expected": true,
+      "is_hidden": true
+    }
+  ]
+}

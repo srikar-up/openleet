@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/word-search/",
+  "id": "074",
+  "slug": "word_search",
+  "title": "Word Search",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Given an `m x n` grid of characters `board` and a string `word`, return `true` if `word` exists in the grid.\n\nThe word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.\n\n**Example 1:**\n\n```\nInput: board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"\nOutput: true\n```\n\n**Example 2:**\n\n```\nInput: board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"SEE\"\nOutput: true\n```\n\n**Example 3:**\n\n```\nInput: board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"\nOutput: false\n```\n\n**Constraints:**\n\n- `m == board.length`\n\n- `n = board[i].length`\n\n- `1 <= m, n <= 6`\n\n- `1 <= word.length <= 15`\n\n- `board` and `word` consists of only lowercase and uppercase English letters.\n\n**Follow up:** Could you use search pruning to make your solution faster with a larger `board`?\n",
+  "topics": [
+    "array",
+    "string",
+    "backtracking",
+    "depth-first-search",
+    "matrix"
+  ],
+  "examples": [
+    {
+      "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+      "output": "true",
+      "explanation": ""
+    },
+    {
+      "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"SEE\"",
+      "output": "true",
+      "explanation": ""
+    },
+    {
+      "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"",
+      "output": "false",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "m == board.length",
+    "n = board[i].length",
+    "1 <= m, n <= 6",
+    "1 <= word.length <= 15",
+    "board and word consists of only lowercase and uppercase English letters."
+  ],
+  "entrypoints": {
+    "python": "Solution.exist",
+    "go": "exist",
+    "java": "Solution.exist",
+    "cpp": "Solution::exist"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "exist",
+    "parameters": [
+      {
+        "name": "board",
+        "type": "char[][]"
+      },
+      {
+        "name": "word",
+        "type": "string"
+      }
+    ],
+    "returns": "bool"
+  },
+  "templates": {
+    "python": "class Solution:\n    def exist(self, board: list[list[str]], word: str) -> bool:\n        return False\n",
+    "go": "package main\n\nfunc exist(board [][]byte, word string) bool {\n\treturn false\n}\n",
+    "java": "class Solution {\n    public boolean exist(char[][] board, String word) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool exist(vector<vector<char>> board, string word) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "board": [
+          [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "S",
+            "F",
+            "C",
+            "S"
+          ],
+          [
+            "A",
+            "D",
+            "E",
+            "E"
+          ]
+        ],
+        "word": "ABCCED"
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "board": [
+          [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "S",
+            "F",
+            "C",
+            "S"
+          ],
+          [
+            "A",
+            "D",
+            "E",
+            "E"
+          ]
+        ],
+        "word": "SEE"
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "board": [
+          [
+            "A",
+            "B",
+            "C",
+            "E"
+          ],
+          [
+            "S",
+            "F",
+            "C",
+            "S"
+          ],
+          [
+            "A",
+            "D",
+            "E",
+            "E"
+          ]
+        ],
+        "word": "ABCB"
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "board": [
+          [
+            "A"
+          ]
+        ],
+        "word": "A"
+      },
+      "expected": true,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "board": [
+          [
+            "A"
+          ]
+        ],
+        "word": "B"
+      },
+      "expected": false,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "board": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "word": "ABDC"
+      },
+      "expected": true,
+      "is_hidden": true
+    }
+  ]
+}

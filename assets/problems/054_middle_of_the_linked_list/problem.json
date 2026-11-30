@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+  "id": "054",
+  "slug": "middle_of_the_linked_list",
+  "title": "Middle of the Linked List",
+  "category": "link_list",
+  "difficulty": "Easy",
+  "description": "Given the `head` of a singly linked list, return the middle node of the linked list.\n\nIf there are two middle nodes, return **the second middle** node.\n\n**Example 1:**\n\n```\nInput: head = [1,2,3,4,5]\nOutput: [3,4,5]\nExplanation: The middle node of the list is node 3.\n```\n\n**Example 2:**\n\n```\nInput: head = [1,2,3,4,5,6]\nOutput: [4,5,6]\nExplanation: Since the list has two middle nodes with values 3 and 4, we return the second one.\n```\n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[1, 100]`.\n\n- `1 <= Node.val <= 100`\n",
+  "topics": [
+    "linked-list",
+    "two-pointers"
+  ],
+  "examples": [
+    {
+      "input": "head = [1,2,3,4,5]",
+      "output": "[3,4,5]",
+      "explanation": "The middle node of the list is node 3."
+    },
+    {
+      "input": "head = [1,2,3,4,5,6]",
+      "output": "[4,5,6]",
+      "explanation": "Since the list has two middle nodes with values 3 and 4, we return the second one."
+    }
+  ],
+  "constraints": [
+    "The number of nodes in the list is in the range [1, 100].",
+    "1 <= Node.val <= 100"
+  ],
+  "entrypoints": {
+    "python": "Solution.middleNode",
+    "go": "middleNode",
+    "java": "Solution.middleNode",
+    "cpp": "Solution::middleNode"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "middleNode",
+    "parameters": [
+      {
+        "name": "head",
+        "type": "listnode"
+      }
+    ],
+    "returns": "listnode"
+  },
+  "templates": {
+    "python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\nclass Solution:\n    def middleNode(self, head: \"ListNode\") -> \"ListNode\":\n        return None\n",
+    "go": "package main\n\ntype ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc middleNode(head *ListNode) *ListNode {\n\treturn nil\n}\n",
+    "java": "class ListNode {\n    int val;\n    ListNode next;\n    ListNode() {}\n    ListNode(int val) { this.val = val; }\n    ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n}\n\nclass Solution {\n    public ListNode middleNode(ListNode head) {\n        return null;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode {\n    int val;\n    ListNode *next;\n    ListNode() : val(0), next(nullptr) {}\n    ListNode(int x) : val(x), next(nullptr) {}\n    ListNode(int x, ListNode *next) : val(x), next(next) {}\n};\n\nclass Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        return nullptr;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": [
+        3,
+        4,
+        5
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "expected": [
+        4,
+        5,
+        6
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "head": [
+          1
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "expected": [
+        3,
+        4
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "head": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "expected": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "is_hidden": true
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+  "id": "068",
+  "slug": "largest_rectangle_in_histogram",
+  "title": "Largest Rectangle in Histogram",
+  "category": "array",
+  "difficulty": "Hard",
+  "description": "Given an array of integers `heights` representing the histogram's bar height where the width of each bar is `1`, return the area of the largest rectangle in the histogram.\n\n**Example 1:**\n\n```\nInput: heights = [2,1,5,6,2,3]\nOutput: 10\nExplanation: The above is a histogram where width of each bar is 1.\nThe largest rectangle is shown in the red area, which has an area = 10 units.\n```\n\n**Example 2:**\n\n```\nInput: heights = [2,4]\nOutput: 4\n```\n\n**Constraints:**\n\n- `1 <= heights.length <= 10^5`\n\n- `0 <= heights[i] <= 10^4`\n",
+  "topics": [
+    "array",
+    "stack",
+    "monotonic-stack",
+    "range-minimum-maximum-query"
+  ],
+  "examples": [
+    {
+      "input": "heights = [2,1,5,6,2,3]",
+      "output": "10",
+      "explanation": "The above is a histogram where width of each bar is 1. The largest rectangle is shown in the red area, which has an area = 10 units."
+    },
+    {
+      "input": "heights = [2,4]",
+      "output": "4",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "0 <= heights[i] <= 10^4"
+  ],
+  "entrypoints": {
+    "python": "Solution.largestRectangleArea",
+    "go": "largestRectangleArea",
+    "java": "Solution.largestRectangleArea",
+    "cpp": "Solution::largestRectangleArea"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "largestRectangleArea",
+    "parameters": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc largestRectangleArea(heights []int) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int largestRectangleArea(vector<int> heights) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "heights": [
+          2,
+          1,
+          5,
+          6,
+          2,
+          3
+        ]
+      },
+      "expected": 10,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "heights": [
+          2,
+          4
+        ]
+      },
+      "expected": 4,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "heights": [
+          2,
+          1,
+          2
+        ]
+      },
+      "expected": 3,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "heights": [
+          1
+        ]
+      },
+      "expected": 1,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "heights": [
+          0,
+          0
+        ]
+      },
+      "expected": 0,
+      "is_hidden": true
+    }
+  ]
+}

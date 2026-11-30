@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+  "id": "027",
+  "slug": "implement_queue_using_stacks",
+  "title": "Implement Queue using Stacks",
+  "category": "dsa",
+  "difficulty": "Easy",
+  "description": "Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (`push`, `peek`, `pop`, and `empty`).\n\nImplement the `MyQueue` class:\n\n- `void push(int x)` Pushes element x to the back of the queue.\n\n- `int pop()` Removes the element from the front of the queue and returns it.\n\n- `int peek()` Returns the element at the front of the queue.\n\n- `boolean empty()` Returns `true` if the queue is empty, `false` otherwise.\n\n**Notes:**\n\n- You must use **only** standard operations of a stack, which means only `push to top`, `peek/pop from top`, `size`, and `is empty` operations are valid.\n\n- Depending on your language, the stack may not be supported natively. You may simulate a stack using a list or deque (double-ended queue) as long as you use only a stack's standard operations.\n\n**Example 1:**\n\n```\nInput\n[\"MyQueue\", \"push\", \"push\", \"peek\", \"pop\", \"empty\"]\n[[], [1], [2], [], [], []]\nOutput\n[null, null, null, 1, 1, false]\n\nExplanation\nMyQueue myQueue = new MyQueue();\nmyQueue.push(1); // queue is: [1]\nmyQueue.push(2); // queue is: [1, 2] (leftmost is front of the queue)\nmyQueue.peek(); // return 1\nmyQueue.pop(); // return 1, queue is [2]\nmyQueue.empty(); // return false\n```\n\n**Constraints:**\n\n- `1 <= x <= 9`\n\n- At most `100` calls will be made to `push`, `pop`, `peek`, and `empty`.\n\n- All the calls to `pop` and `peek` are valid.\n\n**Follow-up:** Can you implement the queue such that each operation is **amortized** `O(1)` time complexity? In other words, performing `n` operations will take overall `O(n)` time even if one of those operations may take longer.\n",
+  "topics": [
+    "stack",
+    "design",
+    "queue"
+  ],
+  "examples": [
+    {
+      "input": "[\"MyQueue\", \"push\", \"push\", \"peek\", \"pop\", \"empty\"]\n[[], [1], [2], [], [], []]",
+      "output": "[null, null, null, 1, 1, false]",
+      "explanation": "[1] myQueue.push(2); // queue is: [1, 2] (leftmost is front of the queue) myQueue.peek(); // return 1 myQueue.pop(); // return 1, queue is [2] myQueue.empty(); // return false"
+    }
+  ],
+  "constraints": [
+    "1 <= x <= 9",
+    "At most 100 calls will be made to push, pop, peek, and empty.",
+    "All the calls to pop and peek are valid."
+  ],
+  "entrypoints": {
+    "python": "MyQueue",
+    "go": "MyQueue",
+    "java": "MyQueue",
+    "cpp": "MyQueue"
+  },
+  "driver": "operations",
+  "compare": "exact",
+  "signature": {
+    "class_name": "MyQueue",
+    "parameters": [],
+    "methods": [
+      {
+        "name": "push",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pop",
+        "parameters": [],
+        "returns": "int"
+      },
+      {
+        "name": "peek",
+        "parameters": [],
+        "returns": "int"
+      },
+      {
+        "name": "empty",
+        "parameters": [],
+        "returns": "bool"
+      }
+    ]
+  },
+  "templates": {
+    "python": "class MyQueue:\n    def __init__(self):\n        self.data = {}\n\n    def push(self, x: int):\n        return None\n\n    def pop(self) -> int:\n        return 0\n\n    def peek(self) -> int:\n        return 0\n\n    def empty(self) -> bool:\n        return False\n",
+    "go": "package main\n\ntype MyQueue struct {\n}\n\nfunc Constructor() MyQueue {\n\treturn MyQueue{}\n}\n\nfunc (this *MyQueue) push(x int) {\n}\n\nfunc (this *MyQueue) pop() int {\n\treturn 0\n}\n\nfunc (this *MyQueue) peek() int {\n\treturn 0\n}\n\nfunc (this *MyQueue) empty() bool {\n\treturn false\n}\n",
+    "java": "class MyQueue {\n    public MyQueue() {\n    }\n\n    public void push(int x) {\n    }\n\n    public int pop() {\n        return 0;\n    }\n\n    public int peek() {\n        return 0;\n    }\n\n    public boolean empty() {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MyQueue {\npublic:\n    MyQueue() {\n    }\n\n    void push(int x) {\n    }\n\n    int pop() {\n        return 0;\n    }\n\n    int peek() {\n        return 0;\n    }\n\n    bool empty() {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "operations": [
+          "MyQueue",
+          "push",
+          "push",
+          "peek",
+          "pop",
+          "empty"
+        ],
+        "arguments": [
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        1,
+        1,
+        false
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "operations": [
+          "MyQueue",
+          "empty"
+        ],
+        "arguments": [
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        true
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "operations": [
+          "MyQueue",
+          "push",
+          "push",
+          "pop",
+          "peek",
+          "empty"
+        ],
+        "arguments": [
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        1,
+        2,
+        false
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "operations": [
+          "MyQueue",
+          "push",
+          "pop",
+          "empty"
+        ],
+        "arguments": [
+          [],
+          [
+            5
+          ],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        5,
+        true
+      ],
+      "is_hidden": true
+    }
+  ]
+}

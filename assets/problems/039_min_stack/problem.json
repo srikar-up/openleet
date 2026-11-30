@@ -1,0 +1,207 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/min-stack/",
+  "id": "039",
+  "slug": "min_stack",
+  "title": "Min Stack",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.\n\nImplement the `MinStack` class:\n\n- `MinStack()` initializes the stack object.\n\n- `void push(int value)` pushes the element `value` onto the stack.\n\n- `void pop()` removes the element on the top of the stack.\n\n- `int top()` gets the top element of the stack.\n\n- `int getMin()` retrieves the minimum element in the stack.\n\nYou must implement a solution with `O(1)` time complexity for each function.\n\n**Example 1:**\n\n```\nInput\n[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]\n[[],[-2],[0],[-3],[],[],[],[]]\n\nOutput\n[null,null,null,null,-3,null,0,-2]\n\nExplanation\nMinStack minStack = new MinStack();\nminStack.push(-2);\nminStack.push(0);\nminStack.push(-3);\nminStack.getMin(); // return -3\nminStack.pop();\nminStack.top();    // return 0\nminStack.getMin(); // return -2\n```\n\n**Constraints:**\n\n- `-2^31 <= val <= 2^31 - 1`\n\n- Methods `pop`, `top` and `getMin` operations will always be called on **non-empty** stacks.\n\n- At most `3 * 10^4` calls will be made to `push`, `pop`, `top`, and `getMin`.\n",
+  "topics": [
+    "stack",
+    "design"
+  ],
+  "examples": [
+    {
+      "input": "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]\n[[],[-2],[0],[-3],[],[],[],[]]",
+      "output": "[null,null,null,null,-3,null,0,-2]",
+      "explanation": "Explanation MinStack minStack = new MinStack(); minStack.push(-2); minStack.push(0); minStack.push(-3); minStack.getMin(); // return -3 minStack.pop(); minStack.top();    // return 0 minStack.getMin(); // return -2"
+    }
+  ],
+  "constraints": [
+    "-2^31 <= val <= 2^31 - 1",
+    "Methods pop, top and getMin operations will always be called on non-empty stacks.",
+    "At most 3 * 10^4 calls will be made to push, pop, top, and getMin."
+  ],
+  "entrypoints": {
+    "python": "MinStack",
+    "go": "MinStack",
+    "java": "MinStack",
+    "cpp": "MinStack"
+  },
+  "driver": "operations",
+  "compare": "exact",
+  "signature": {
+    "class_name": "MinStack",
+    "parameters": [],
+    "methods": [
+      {
+        "name": "push",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pop",
+        "parameters": [],
+        "returns": "void"
+      },
+      {
+        "name": "top",
+        "parameters": [],
+        "returns": "int"
+      },
+      {
+        "name": "getMin",
+        "parameters": [],
+        "returns": "int"
+      }
+    ]
+  },
+  "templates": {
+    "python": "class MinStack:\n    def __init__(self):\n        self.data = {}\n\n    def push(self, value: int):\n        return None\n\n    def pop(self):\n        return None\n\n    def top(self) -> int:\n        return 0\n\n    def getMin(self) -> int:\n        return 0\n",
+    "go": "package main\n\ntype MinStack struct {\n}\n\nfunc Constructor() MinStack {\n\treturn MinStack{}\n}\n\nfunc (this *MinStack) push(value int) {\n}\n\nfunc (this *MinStack) pop() {\n}\n\nfunc (this *MinStack) top() int {\n\treturn 0\n}\n\nfunc (this *MinStack) getMin() int {\n\treturn 0\n}\n",
+    "java": "class MinStack {\n    public MinStack() {\n    }\n\n    public void push(int value) {\n    }\n\n    public void pop() {\n    }\n\n    public int top() {\n        return 0;\n    }\n\n    public int getMin() {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass MinStack {\npublic:\n    MinStack() {\n    }\n\n    void push(int value) {\n    }\n\n    void pop() {\n    }\n\n    int top() {\n        return 0;\n    }\n\n    int getMin() {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "operations": [
+          "MinStack",
+          "push",
+          "push",
+          "push",
+          "getMin",
+          "pop",
+          "top",
+          "getMin"
+        ],
+        "arguments": [
+          [],
+          [
+            -2
+          ],
+          [
+            0
+          ],
+          [
+            -3
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        -3,
+        null,
+        0,
+        -2
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "operations": [
+          "MinStack",
+          "push",
+          "push",
+          "getMin",
+          "pop",
+          "getMin"
+        ],
+        "arguments": [
+          [],
+          [
+            -2
+          ],
+          [
+            0
+          ],
+          [],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        -2,
+        null,
+        -2
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "operations": [
+          "MinStack",
+          "push",
+          "top",
+          "getMin"
+        ],
+        "arguments": [
+          [],
+          [
+            5
+          ],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        5,
+        5
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "operations": [
+          "MinStack",
+          "push",
+          "push",
+          "pop",
+          "getMin"
+        ],
+        "arguments": [
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [],
+          []
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        null,
+        1
+      ],
+      "is_hidden": true
+    }
+  ]
+}

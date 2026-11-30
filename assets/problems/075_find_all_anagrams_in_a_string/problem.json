@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+  "id": "075",
+  "slug": "find_all_anagrams_in_a_string",
+  "title": "Find All Anagrams in a String",
+  "category": "array",
+  "difficulty": "Medium",
+  "description": "Given two strings `s` and `p`, return an array of all the start indices of `p`'s anagrams in `s`. You may return the answer in **any order**.\n\n**Example 1:**\n\n```\nInput: s = \"cbaebabacd\", p = \"abc\"\nOutput: [0,6]\nExplanation:\nThe substring with start index = 0 is \"cba\", which is an anagram of \"abc\".\nThe substring with start index = 6 is \"bac\", which is an anagram of \"abc\".\n```\n\n**Example 2:**\n\n```\nInput: s = \"abab\", p = \"ab\"\nOutput: [0,1,2]\nExplanation:\nThe substring with start index = 0 is \"ab\", which is an anagram of \"ab\".\nThe substring with start index = 1 is \"ba\", which is an anagram of \"ab\".\nThe substring with start index = 2 is \"ab\", which is an anagram of \"ab\".\n```\n\n**Constraints:**\n\n- `1 <= s.length, p.length <= 3 * 10^4`\n\n- `s` and `p` consist of lowercase English letters.\n",
+  "topics": [
+    "hash-table",
+    "string",
+    "sliding-window"
+  ],
+  "examples": [
+    {
+      "input": "s = \"cbaebabacd\", p = \"abc\"",
+      "output": "[0,6]",
+      "explanation": "The substring with start index = 0 is \"cba\", which is an anagram of \"abc\". The substring with start index = 6 is \"bac\", which is an anagram of \"abc\"."
+    },
+    {
+      "input": "s = \"abab\", p = \"ab\"",
+      "output": "[0,1,2]",
+      "explanation": "The substring with start index = 0 is \"ab\", which is an anagram of \"ab\". The substring with start index = 1 is \"ba\", which is an anagram of \"ab\". The substring with start index = 2 is \"ab\", which is an anagram of \"ab\"."
+    }
+  ],
+  "constraints": [
+    "1 <= s.length, p.length <= 3 * 10^4",
+    "s and p consist of lowercase English letters."
+  ],
+  "entrypoints": {
+    "python": "Solution.findAnagrams",
+    "go": "findAnagrams",
+    "java": "Solution.findAnagrams",
+    "cpp": "Solution::findAnagrams"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "findAnagrams",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "string"
+      },
+      {
+        "name": "p",
+        "type": "string"
+      }
+    ],
+    "returns": "int[]"
+  },
+  "templates": {
+    "python": "class Solution:\n    def findAnagrams(self, s: str, p: str) -> list[int]:\n        return []\n",
+    "go": "package main\n\nfunc findAnagrams(s string, p string) []int {\n\treturn nil\n}\n",
+    "java": "class Solution {\n    public int[] findAnagrams(String s, String p) {\n        return new int[]{};\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        return {};\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "s": "cbaebabacd",
+        "p": "abc"
+      },
+      "expected": [
+        0,
+        6
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "s": "abab",
+        "p": "ab"
+      },
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "s": "aa",
+        "p": "bb"
+      },
+      "expected": [],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "s": "abcba",
+        "p": "ab"
+      },
+      "expected": [
+        0,
+        3
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "s": "baa",
+        "p": "aa"
+      },
+      "expected": [
+        1
+      ],
+      "is_hidden": true
+    }
+  ]
+}

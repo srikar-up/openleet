@@ -1,0 +1,228 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/flood-fill/",
+  "id": "021",
+  "slug": "flood_fill",
+  "title": "Flood Fill",
+  "category": "graph",
+  "difficulty": "Easy",
+  "description": "You are given an image represented by an `m x n` grid of integers `image`, where `image[i][j]` represents the pixel value of the image. You are also given three integers `sr`, `sc`, and `color`. Your task is to perform a **flood fill** on the image starting from the pixel `image[sr][sc]`.\n\nTo perform a **flood fill**:\n\n- Begin with the starting pixel and change its color to `color`.\n\n- Perform the same process for each pixel that is **directly adjacent** (pixels that share a side with the original pixel, either horizontally or vertically) and shares the **same color** as the starting pixel.\n\n- Keep **repeating** this process by checking neighboring pixels of the updated pixels and modifying their color if it matches the original color of the starting pixel.\n\n- The process **stops** when there are **no more** adjacent pixels of the original color to update.\n\nReturn the **modified** image after performing the flood fill.\n\n**Example 1:**\n\n**Input:** image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2\n\n**Output:** [[2,2,2],[2,2,0],[2,0,1]]\n\n**Explanation:**\n\nFrom the center of the image with position `(sr, sc) = (1, 1)` (i.e., the red pixel), all pixels connected by a path of the same color as the starting pixel (i.e., the blue pixels) are colored with the new color.\n\nNote the bottom corner is **not** colored 2, because it is not horizontally or vertically connected to the starting pixel.\n\n**Example 2:**\n\n**Input:** image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0\n\n**Output:** [[0,0,0],[0,0,0]]\n\n**Explanation:**\n\nThe starting pixel is already colored with 0, which is the same as the target color. Therefore, no changes are made to the image.\n\n**Constraints:**\n\n- `m == image.length`\n\n- `n == image[i].length`\n\n- `1 <= m, n <= 50`\n\n- `0 <= image[i][j], color < 2^16`\n\n- `0 <= sr < m`\n\n- `0 <= sc < n`\n",
+  "topics": [
+    "array",
+    "depth-first-search",
+    "breadth-first-search",
+    "matrix"
+  ],
+  "examples": [
+    {
+      "input": "image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2",
+      "output": "[[2,2,2],[2,2,0],[2,0,1]]",
+      "explanation": "From the center of the image with position (sr, sc) = (1, 1) (i.e., the red pixel), all pixels connected by a path of the same color as the starting pixel (i.e., the blue pixels) are colored with the new color. Note the bottom corner is not colored 2, because it is not horizontally or vertically connected to the starting pixel."
+    },
+    {
+      "input": "image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0",
+      "output": "[[0,0,0],[0,0,0]]",
+      "explanation": "The starting pixel is already colored with 0, which is the same as the target color. Therefore, no changes are made to the image."
+    }
+  ],
+  "constraints": [
+    "m == image.length",
+    "n == image[i].length",
+    "1 <= m, n <= 50",
+    "0 <= image[i][j], color < 2^16",
+    "0 <= sr < m",
+    "0 <= sc < n"
+  ],
+  "entrypoints": {
+    "python": "Solution.floodFill",
+    "go": "floodFill",
+    "java": "Solution.floodFill",
+    "cpp": "Solution::floodFill"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "floodFill",
+    "parameters": [
+      {
+        "name": "image",
+        "type": "int[][]"
+      },
+      {
+        "name": "sr",
+        "type": "int"
+      },
+      {
+        "name": "sc",
+        "type": "int"
+      },
+      {
+        "name": "color",
+        "type": "int"
+      }
+    ],
+    "returns": "int[][]"
+  },
+  "templates": {
+    "python": "class Solution:\n    def floodFill(self, image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]:\n        return []\n",
+    "go": "package main\n\nfunc floodFill(image [][]int, sr int, sc int, color int) [][]int {\n\treturn nil\n}\n",
+    "java": "class Solution {\n    public int[][] floodFill(int[][] image, int sr, int sc, int color) {\n        return new int[][]{};\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> floodFill(vector<vector<int>> image, int sr, int sc, int color) {\n        return {};\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "image": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "sr": 1,
+        "sc": 1,
+        "color": 2
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "image": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "sr": 0,
+        "sc": 0,
+        "color": 0
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "image": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "sr": 0,
+        "sc": 0,
+        "color": 1
+      },
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "image": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "sr": 1,
+        "sc": 1,
+        "color": 3
+      },
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "image": [
+          [
+            0
+          ]
+        ],
+        "sr": 0,
+        "sc": 0,
+        "color": 0
+      },
+      "expected": [
+        [
+          0
+        ]
+      ],
+      "is_hidden": true
+    }
+  ]
+}

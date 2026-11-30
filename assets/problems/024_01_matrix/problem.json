@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/01-matrix/",
+  "id": "024",
+  "slug": "01_matrix",
+  "title": "01 Matrix",
+  "category": "graph",
+  "difficulty": "Medium",
+  "description": "Given an `m x n` binary matrix `mat`, return the distance of the nearest `0` for each cell.\n\nThe distance between two cells sharing a common edge is `1`.\n\n**Example 1:**\n\n```\nInput: mat = [[0,0,0],[0,1,0],[0,0,0]]\nOutput: [[0,0,0],[0,1,0],[0,0,0]]\n```\n\n**Example 2:**\n\n```\nInput: mat = [[0,0,0],[0,1,0],[1,1,1]]\nOutput: [[0,0,0],[0,1,0],[1,2,1]]\n```\n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n <= 10^4`\n\n- `1 <= m * n <= 10^4`\n\n- `mat[i][j]` is either `0` or `1`.\n\n- There is at least one `0` in `mat`.\n\n**Note:** This question is the same as 1765: https://leetcode.com/problems/map-of-highest-peak/\n",
+  "topics": [
+    "array",
+    "dynamic-programming",
+    "breadth-first-search",
+    "matrix"
+  ],
+  "examples": [
+    {
+      "input": "mat = [[0,0,0],[0,1,0],[0,0,0]]",
+      "output": "[[0,0,0],[0,1,0],[0,0,0]]",
+      "explanation": ""
+    },
+    {
+      "input": "mat = [[0,0,0],[0,1,0],[1,1,1]]",
+      "output": "[[0,0,0],[0,1,0],[1,2,1]]",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "m == mat.length",
+    "n == mat[i].length",
+    "1 <= m, n <= 10^4",
+    "1 <= m * n <= 10^4",
+    "mat[i][j] is either 0 or 1.",
+    "There is at least one 0 in mat."
+  ],
+  "entrypoints": {
+    "python": "Solution.updateMatrix",
+    "go": "updateMatrix",
+    "java": "Solution.updateMatrix",
+    "cpp": "Solution::updateMatrix"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "updateMatrix",
+    "parameters": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[][]"
+  },
+  "templates": {
+    "python": "class Solution:\n    def updateMatrix(self, mat: list[list[int]]) -> list[list[int]]:\n        return []\n",
+    "go": "package main\n\nfunc updateMatrix(mat [][]int) [][]int {\n\treturn nil\n}\n",
+    "java": "class Solution {\n    public int[][] updateMatrix(int[][] mat) {\n        return new int[][]{};\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> updateMatrix(vector<vector<int>> mat) {\n        return {};\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "mat": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "mat": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "mat": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "mat": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "mat": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "is_hidden": true
+    }
+  ]
+}

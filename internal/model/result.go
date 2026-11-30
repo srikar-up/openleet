@@ -10,6 +10,7 @@ type TestResult struct {
 	Expected   interface{}   `json:"expected"`
 	Error      string        `json:"error,omitempty"`
 	Duration   time.Duration `json:"duration"`
+	IsHidden   bool          `json:"is_hidden"`
 }
 
 // ExecutionResult represents the complete run output across all test cases.

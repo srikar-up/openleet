@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/coin-change/",
+  "id": "036",
+  "slug": "coin_change",
+  "title": "Coin Change",
+  "category": "dp",
+  "difficulty": "Medium",
+  "description": "You are given an integer array `coins` representing coins of different denominations and an integer `amount` representing a total amount of money.\n\nReturn the **fewest** number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.\n\nYou may assume that you have an infinite number of each kind of coin.\n\n**Example 1:**\n\n```\nInput: coins = [1,2,5], amount = 11\nOutput: 3\nExplanation: 11 = 5 + 5 + 1\n```\n\n**Example 2:**\n\n```\nInput: coins = [2], amount = 3\nOutput: -1\n```\n\n**Example 3:**\n\n```\nInput: coins = [1], amount = 0\nOutput: 0\n```\n\n**Constraints:**\n\n- `1 <= coins.length <= 12`\n\n- `1 <= coins[i] <= 2^31 - 1`\n\n- `0 <= amount <= 10^4`\n",
+  "topics": [
+    "array",
+    "dynamic-programming",
+    "breadth-first-search",
+    "knapsack-problem",
+    "complete-knapsack"
+  ],
+  "examples": [
+    {
+      "input": "coins = [1,2,5], amount = 11",
+      "output": "3",
+      "explanation": "11 = 5 + 5 + 1"
+    },
+    {
+      "input": "coins = [2], amount = 3",
+      "output": "-1",
+      "explanation": ""
+    },
+    {
+      "input": "coins = [1], amount = 0",
+      "output": "0",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= coins.length <= 12",
+    "1 <= coins[i] <= 2^31 - 1",
+    "0 <= amount <= 10^4"
+  ],
+  "entrypoints": {
+    "python": "Solution.coinChange",
+    "go": "coinChange",
+    "java": "Solution.coinChange",
+    "cpp": "Solution::coinChange"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "coinChange",
+    "parameters": [
+      {
+        "name": "coins",
+        "type": "int[]"
+      },
+      {
+        "name": "amount",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc coinChange(coins []int, amount int) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int coinChange(int[] coins, int amount) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int coinChange(vector<int> coins, int amount) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "coins": [
+          1,
+          2,
+          5
+        ],
+        "amount": 11
+      },
+      "expected": 3,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "coins": [
+          2
+        ],
+        "amount": 3
+      },
+      "expected": -1,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "coins": [
+          1
+        ],
+        "amount": 0
+      },
+      "expected": 0,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "coins": [
+          2,
+          5,
+          10,
+          1
+        ],
+        "amount": 27
+      },
+      "expected": 4,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "coins": [
+          3,
+          7
+        ],
+        "amount": 5
+      },
+      "expected": -1,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "coins": [
+          2,
+          3,
+          7
+        ],
+        "amount": 12
+      },
+      "expected": 3,
+      "is_hidden": true
+    }
+  ]
+}

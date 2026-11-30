@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/combination-sum/",
+  "id": "043",
+  "slug": "combination_sum",
+  "title": "Combination Sum",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Given an array of **distinct** integers `candidates` and a target integer `target`, return a list of all **unique combinations** of `candidates` where the chosen numbers sum to `target`. You may return the combinations in **any order**.\n\nThe **same** number may be chosen from `candidates` an **unlimited number of times**. Two combinations are unique if the frequency of at least one of the chosen numbers is different.\n\nThe test cases are generated such that the number of unique combinations that sum up to `target` is less than `150` combinations for the given input.\n\n**Example 1:**\n\n```\nInput: candidates = [2,3,6,7], target = 7\nOutput: [[2,2,3],[7]]\nExplanation:\n2 and 3 are candidates, and 2 + 2 + 3 = 7. Note that 2 can be used multiple times.\n7 is a candidate, and 7 = 7.\nThese are the only two combinations.\n```\n\n**Example 2:**\n\n```\nInput: candidates = [2,3,5], target = 8\nOutput: [[2,2,2,2],[2,3,3],[3,5]]\n```\n\n**Example 3:**\n\n```\nInput: candidates = [2], target = 1\nOutput: []\n```\n\n**Constraints:**\n\n- `1 <= candidates.length <= 30`\n\n- `2 <= candidates[i] <= 40`\n\n- All elements of `candidates` are **distinct**.\n\n- `1 <= target <= 40`\n",
+  "topics": [
+    "array",
+    "backtracking"
+  ],
+  "examples": [
+    {
+      "input": "candidates = [2,3,6,7], target = 7",
+      "output": "[[2,2,3],[7]]",
+      "explanation": "2 and 3 are candidates, and 2 + 2 + 3 = 7. Note that 2 can be used multiple times. 7 is a candidate, and 7 = 7. These are the only two combinations."
+    },
+    {
+      "input": "candidates = [2,3,5], target = 8",
+      "output": "[[2,2,2,2],[2,3,3],[3,5]]",
+      "explanation": ""
+    },
+    {
+      "input": "candidates = [2], target = 1",
+      "output": "[]",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= candidates.length <= 30",
+    "2 <= candidates[i] <= 40",
+    "All elements of candidates are distinct.",
+    "1 <= target <= 40"
+  ],
+  "entrypoints": {
+    "python": "Solution.combinationSum",
+    "go": "combinationSum",
+    "java": "Solution.combinationSum",
+    "cpp": "Solution::combinationSum"
+  },
+  "driver": "function",
+  "compare": "nested_set",
+  "signature": {
+    "function": "combinationSum",
+    "parameters": [
+      {
+        "name": "candidates",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int[][]"
+  },
+  "templates": {
+    "python": "class Solution:\n    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:\n        return []\n",
+    "go": "package main\n\nfunc combinationSum(candidates []int, target int) [][]int {\n\treturn nil\n}\n",
+    "java": "class Solution {\n    public int[][] combinationSum(int[] candidates, int target) {\n        return new int[][]{};\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<int>> combinationSum(vector<int> candidates, int target) {\n        return {};\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "candidates": [
+          2,
+          3,
+          6,
+          7
+        ],
+        "target": 7
+      },
+      "expected": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "candidates": [
+          2,
+          3,
+          5
+        ],
+        "target": 8
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "candidates": [
+          2
+        ],
+        "target": 1
+      },
+      "expected": [],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "candidates": [
+          2,
+          3
+        ],
+        "target": 6
+      },
+      "expected": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "candidates": [
+          4,
+          6
+        ],
+        "target": 8
+      },
+      "expected": [
+        [
+          4,
+          4
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "candidates": [
+          7,
+          3,
+          2
+        ],
+        "target": 7
+      },
+      "expected": [
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "is_hidden": true
+    }
+  ]
+}

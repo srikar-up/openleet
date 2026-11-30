@@ -1,0 +1,2739 @@
+{
+  "schema_version": 1,
+  "collection": "grind75",
+  "description": "Authoritative catalog for the 62 new Grind75 problems (IDs 018-079). Cached LeetCode questionData supplies the statement, examples and constraints; trusted reference solutions compute expected outputs. Generation is offline and deterministic.",
+  "problems": [
+    {
+      "id": "018",
+      "slug": "valid_palindrome",
+      "leetcode_slug": "valid-palindrome",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "abba"
+          }
+        },
+        {
+          "input": {
+            "s": "0P"
+          }
+        },
+        {
+          "input": {
+            "s": ".,"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019",
+      "slug": "invert_binary_tree",
+      "leetcode_slug": "invert-binary-tree",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "020",
+      "slug": "valid_anagram",
+      "leetcode_slug": "valid-anagram",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "aacc",
+            "t": "ccac"
+          }
+        },
+        {
+          "input": {
+            "s": "a",
+            "t": "a"
+          }
+        },
+        {
+          "input": {
+            "s": "ab",
+            "t": "a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "021",
+      "slug": "flood_fill",
+      "leetcode_slug": "flood-fill",
+      "category": "graph",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "image": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "sr": 0,
+            "sc": 0,
+            "color": 1
+          }
+        },
+        {
+          "input": {
+            "image": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "sr": 1,
+            "sc": 1,
+            "color": 3
+          }
+        },
+        {
+          "input": {
+            "image": [
+              [
+                0
+              ]
+            ],
+            "sr": 0,
+            "sc": 0,
+            "color": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "022",
+      "slug": "lowest_common_ancestor_of_a_binary_search_tree",
+      "leetcode_slug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "category": "dsa",
+      "driver": "tree_lca",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              6,
+              2,
+              8,
+              0,
+              4,
+              7,
+              9,
+              null,
+              null,
+              3,
+              5
+            ],
+            "p": 3,
+            "q": 5
+          }
+        },
+        {
+          "input": {
+            "root": [
+              2,
+              1
+            ],
+            "p": 1,
+            "q": 2
+          }
+        },
+        {
+          "input": {
+            "root": [
+              6,
+              2,
+              8,
+              0,
+              4,
+              7,
+              9,
+              null,
+              null,
+              3,
+              5
+            ],
+            "p": 7,
+            "q": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "023",
+      "slug": "insert_interval",
+      "leetcode_slug": "insert-interval",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "intervals": [
+              [
+                1,
+                5
+              ]
+            ],
+            "newInterval": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "intervals": [],
+            "newInterval": [
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "input": {
+            "intervals": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                12,
+                16
+              ]
+            ],
+            "newInterval": [
+              0,
+              20
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "024",
+      "slug": "01_matrix",
+      "leetcode_slug": "01-matrix",
+      "category": "graph",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "mat": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "mat": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "mat": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "025",
+      "slug": "k_closest_points_to_origin",
+      "leetcode_slug": "k-closest-points-to-origin",
+      "category": "array",
+      "driver": "function",
+      "compare": "set",
+      "hidden_tests": [
+        {
+          "input": {
+            "points": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "k": 1
+          }
+        },
+        {
+          "input": {
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "k": 2
+          }
+        },
+        {
+          "input": {
+            "points": [
+              [
+                5,
+                5
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "k": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "026",
+      "slug": "balanced_binary_tree",
+      "leetcode_slug": "balanced-binary-tree",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              null,
+              2,
+              null,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              2,
+              3,
+              null,
+              null,
+              3,
+              4,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "027",
+      "slug": "implement_queue_using_stacks",
+      "leetcode_slug": "implement-queue-using-stacks",
+      "category": "dsa",
+      "driver": "operations",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "operations": [
+              "MyQueue",
+              "empty"
+            ],
+            "arguments": [
+              [],
+              []
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "MyQueue",
+              "push",
+              "push",
+              "pop",
+              "peek",
+              "empty"
+            ],
+            "arguments": [
+              [],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [],
+              [],
+              []
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "MyQueue",
+              "push",
+              "pop",
+              "empty"
+            ],
+            "arguments": [
+              [],
+              [
+                5
+              ],
+              [],
+              []
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "028",
+      "slug": "first_bad_version",
+      "leetcode_slug": "first-bad-version",
+      "category": "dsa",
+      "driver": "bad_version",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "n": 10,
+            "bad": 10
+          }
+        },
+        {
+          "input": {
+            "n": 7,
+            "bad": 1
+          }
+        },
+        {
+          "input": {
+            "n": 100,
+            "bad": 37
+          }
+        }
+      ]
+    },
+    {
+      "id": "029",
+      "slug": "ransom_note",
+      "leetcode_slug": "ransom-note",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "ransomNote": "abc",
+            "magazine": "abc"
+          }
+        },
+        {
+          "input": {
+            "ransomNote": "abc",
+            "magazine": "ab"
+          }
+        },
+        {
+          "input": {
+            "ransomNote": "aab",
+            "magazine": "baa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "030",
+      "slug": "longest_substring_without_repeating_characters",
+      "leetcode_slug": "longest-substring-without-repeating-characters",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "dvdf"
+          }
+        },
+        {
+          "input": {
+            "s": "abba"
+          }
+        },
+        {
+          "input": {
+            "s": " "
+          }
+        }
+      ]
+    },
+    {
+      "id": "031",
+      "slug": "3sum",
+      "leetcode_slug": "3sum",
+      "category": "array",
+      "driver": "function",
+      "compare": "nested_set",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              -2,
+              0,
+              1,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              0,
+              1,
+              -1
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              1,
+              2,
+              -2,
+              -1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "032",
+      "slug": "binary_tree_level_order_traversal",
+      "leetcode_slug": "binary-tree-level-order-traversal",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3,
+              4,
+              null,
+              null,
+              5
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              null,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "033",
+      "slug": "clone_graph",
+      "leetcode_slug": "clone-graph",
+      "category": "graph",
+      "driver": "graph_clone",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "adjList": [
+              [
+                2
+              ],
+              [
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "adjList": [
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "adjList": [
+              [
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "034",
+      "slug": "evaluate_reverse_polish_notation",
+      "leetcode_slug": "evaluate-reverse-polish-notation",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "tokens": [
+              "3",
+              "-4",
+              "+"
+            ]
+          }
+        },
+        {
+          "input": {
+            "tokens": [
+              "18"
+            ]
+          }
+        },
+        {
+          "input": {
+            "tokens": [
+              "5",
+              "1",
+              "2",
+              "+",
+              "4",
+              "*",
+              "+",
+              "3",
+              "-"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "035",
+      "slug": "implement_trie_prefix_tree",
+      "leetcode_slug": "implement-trie-prefix-tree",
+      "category": "dsa",
+      "driver": "operations",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "operations": [
+              "Trie",
+              "insert",
+              "search",
+              "startsWith"
+            ],
+            "arguments": [
+              [],
+              [
+                "apple"
+              ],
+              [
+                "app"
+              ],
+              [
+                "ap"
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "Trie",
+              "search",
+              "startsWith"
+            ],
+            "arguments": [
+              [],
+              [
+                "a"
+              ],
+              [
+                "a"
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "Trie",
+              "insert",
+              "insert",
+              "search"
+            ],
+            "arguments": [
+              [],
+              [
+                "ab"
+              ],
+              [
+                "abc"
+              ],
+              [
+                "abc"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "036",
+      "slug": "coin_change",
+      "leetcode_slug": "coin-change",
+      "category": "dp",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "coins": [
+              2,
+              5,
+              10,
+              1
+            ],
+            "amount": 27
+          }
+        },
+        {
+          "input": {
+            "coins": [
+              3,
+              7
+            ],
+            "amount": 5
+          }
+        },
+        {
+          "input": {
+            "coins": [
+              2,
+              3,
+              7
+            ],
+            "amount": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "037",
+      "slug": "product_of_array_except_self",
+      "leetcode_slug": "product-of-array-except-self",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "038",
+      "slug": "longest_palindrome",
+      "leetcode_slug": "longest-palindrome",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "aaabbb"
+          }
+        },
+        {
+          "input": {
+            "s": "bb"
+          }
+        },
+        {
+          "input": {
+            "s": "ababab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "039",
+      "slug": "min_stack",
+      "leetcode_slug": "min-stack",
+      "category": "dsa",
+      "driver": "operations",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "operations": [
+              "MinStack",
+              "push",
+              "push",
+              "getMin",
+              "pop",
+              "getMin"
+            ],
+            "arguments": [
+              [],
+              [
+                -2
+              ],
+              [
+                0
+              ],
+              [],
+              [],
+              []
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "MinStack",
+              "push",
+              "top",
+              "getMin"
+            ],
+            "arguments": [
+              [],
+              [
+                5
+              ],
+              [],
+              []
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "MinStack",
+              "push",
+              "push",
+              "pop",
+              "getMin"
+            ],
+            "arguments": [
+              [],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [],
+              []
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "040",
+      "slug": "validate_binary_search_tree",
+      "leetcode_slug": "validate-binary-search-tree",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              5,
+              4,
+              6,
+              null,
+              null,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              2147483647
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "041",
+      "slug": "rotting_oranges",
+      "leetcode_slug": "rotting-oranges",
+      "category": "graph",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "grid": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "grid": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "042",
+      "slug": "search_in_rotated_sorted_array",
+      "leetcode_slug": "search-in-rotated-sorted-array",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              5,
+              1,
+              3
+            ],
+            "target": 5
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              3,
+              1
+            ],
+            "target": 1
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              1,
+              2,
+              3
+            ],
+            "target": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "043",
+      "slug": "combination_sum",
+      "leetcode_slug": "combination-sum",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "nested_set",
+      "hidden_tests": [
+        {
+          "input": {
+            "candidates": [
+              2,
+              3
+            ],
+            "target": 6
+          }
+        },
+        {
+          "input": {
+            "candidates": [
+              4,
+              6
+            ],
+            "target": 8
+          }
+        },
+        {
+          "input": {
+            "candidates": [
+              7,
+              3,
+              2
+            ],
+            "target": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "044",
+      "slug": "permutations",
+      "leetcode_slug": "permutations",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "set",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              0,
+              -1
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "045",
+      "slug": "merge_intervals",
+      "leetcode_slug": "merge-intervals",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "intervals": [
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "intervals": [
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "intervals": [
+              [
+                1,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "046",
+      "slug": "lowest_common_ancestor_of_a_binary_tree",
+      "leetcode_slug": "lowest-common-ancestor-of-a-binary-tree",
+      "category": "dsa",
+      "driver": "tree_lca",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              3,
+              5,
+              1,
+              6,
+              2,
+              0,
+              8,
+              null,
+              null,
+              7,
+              4
+            ],
+            "p": 4,
+            "q": 7
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3
+            ],
+            "p": 2,
+            "q": 3
+          }
+        },
+        {
+          "input": {
+            "root": [
+              3,
+              5,
+              1,
+              6,
+              2,
+              0,
+              8,
+              null,
+              null,
+              7,
+              4
+            ],
+            "p": 6,
+            "q": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "047",
+      "slug": "time_based_key_value_store",
+      "leetcode_slug": "time-based-key-value-store",
+      "category": "dsa",
+      "driver": "operations",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "operations": [
+              "TimeMap",
+              "set",
+              "get",
+              "get"
+            ],
+            "arguments": [
+              [],
+              [
+                "k",
+                "v",
+                1
+              ],
+              [
+                "k",
+                1
+              ],
+              [
+                "k",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "TimeMap",
+              "set",
+              "set",
+              "get"
+            ],
+            "arguments": [
+              [],
+              [
+                "a",
+                "x",
+                1
+              ],
+              [
+                "a",
+                "y",
+                3
+              ],
+              [
+                "a",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "TimeMap",
+              "get"
+            ],
+            "arguments": [
+              [],
+              [
+                "missing",
+                10
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "048",
+      "slug": "minimum_window_substring",
+      "leetcode_slug": "minimum-window-substring",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "aa",
+            "t": "aa"
+          }
+        },
+        {
+          "input": {
+            "s": "a",
+            "t": "b"
+          }
+        },
+        {
+          "input": {
+            "s": "bba",
+            "t": "ab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "049",
+      "slug": "serialize_and_deserialize_binary_tree",
+      "leetcode_slug": "serialize-and-deserialize-binary-tree",
+      "category": "dsa",
+      "driver": "tree_codec",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              null,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "050",
+      "slug": "find_median_from_data_stream",
+      "leetcode_slug": "find-median-from-data-stream",
+      "category": "dsa",
+      "driver": "operations",
+      "compare": "epsilon",
+      "hidden_tests": [
+        {
+          "input": {
+            "operations": [
+              "MedianFinder",
+              "addNum",
+              "addNum",
+              "addNum",
+              "findMedian"
+            ],
+            "arguments": [
+              [],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              []
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "MedianFinder",
+              "addNum",
+              "findMedian"
+            ],
+            "arguments": [
+              [],
+              [
+                5
+              ],
+              []
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "MedianFinder",
+              "addNum",
+              "addNum",
+              "findMedian"
+            ],
+            "arguments": [
+              [],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              []
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "051",
+      "slug": "majority_element",
+      "leetcode_slug": "majority-element",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              6,
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              3,
+              3,
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "052",
+      "slug": "add_binary",
+      "leetcode_slug": "add-binary",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "a": "0",
+            "b": "0"
+          }
+        },
+        {
+          "input": {
+            "a": "1",
+            "b": "111"
+          }
+        },
+        {
+          "input": {
+            "a": "1111",
+            "b": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "053",
+      "slug": "diameter_of_binary_tree",
+      "leetcode_slug": "diameter-of-binary-tree",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "054",
+      "slug": "middle_of_the_linked_list",
+      "leetcode_slug": "middle-of-the-linked-list",
+      "category": "link_list",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "head": [
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "head": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "input": {
+            "head": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "055",
+      "slug": "accounts_merge",
+      "leetcode_slug": "accounts-merge",
+      "category": "graph",
+      "driver": "function",
+      "compare": "account_set",
+      "hidden_tests": [
+        {
+          "input": {
+            "accounts": [
+              [
+                "David",
+                "d@m",
+                "d2@m"
+              ],
+              [
+                "David",
+                "d2@m",
+                "d3@m"
+              ],
+              [
+                "Mary",
+                "m@m"
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "accounts": [
+              [
+                "Alex",
+                "a@m"
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "accounts": [
+              [
+                "A",
+                "x@m"
+              ],
+              [
+                "B",
+                "y@m"
+              ],
+              [
+                "A",
+                "x@m",
+                "z@m"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "056",
+      "slug": "sort_colors",
+      "leetcode_slug": "sort-colors",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              0
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              2,
+              2,
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "057",
+      "slug": "word_break",
+      "leetcode_slug": "word-break",
+      "category": "dp",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "catsanddog",
+            "wordDict": [
+              "cats",
+              "dog",
+              "sand",
+              "and",
+              "cat"
+            ]
+          }
+        },
+        {
+          "input": {
+            "s": "a",
+            "wordDict": [
+              "a"
+            ]
+          }
+        },
+        {
+          "input": {
+            "s": "aaaa",
+            "wordDict": [
+              "aaa"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "058",
+      "slug": "partition_equal_subset_sum",
+      "leetcode_slug": "partition-equal-subset-sum",
+      "category": "dp",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              2,
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              1,
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              3,
+              3,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "059",
+      "slug": "string_to_integer_atoi",
+      "leetcode_slug": "string-to-integer-atoi",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "-91283472332"
+          }
+        },
+        {
+          "input": {
+            "s": "  +0 123"
+          }
+        },
+        {
+          "input": {
+            "s": "2147483648"
+          }
+        }
+      ]
+    },
+    {
+      "id": "060",
+      "slug": "spiral_matrix",
+      "leetcode_slug": "spiral-matrix",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "matrix": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "matrix": [
+              [
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "matrix": [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "061",
+      "slug": "subsets",
+      "leetcode_slug": "subsets",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "nested_set",
+      "hidden_tests": [
+        {
+          "input": {
+            "nums": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              5
+            ]
+          }
+        },
+        {
+          "input": {
+            "nums": [
+              -1,
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "062",
+      "slug": "binary_tree_right_side_view",
+      "leetcode_slug": "binary-tree-right-side-view",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "063",
+      "slug": "longest_palindromic_substring",
+      "leetcode_slug": "longest-palindromic-substring",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "forgeeksskeegfor"
+          }
+        },
+        {
+          "input": {
+            "s": "a"
+          }
+        },
+        {
+          "input": {
+            "s": "aaaa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "064",
+      "slug": "word_ladder",
+      "leetcode_slug": "word-ladder",
+      "category": "graph",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "beginWord": "hit",
+            "endWord": "cog",
+            "wordList": [
+              "hot",
+              "dot",
+              "dog",
+              "lot",
+              "log",
+              "cog",
+              "hog"
+            ]
+          }
+        },
+        {
+          "input": {
+            "beginWord": "a",
+            "endWord": "c",
+            "wordList": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        {
+          "input": {
+            "beginWord": "hot",
+            "endWord": "dog",
+            "wordList": [
+              "hot",
+              "dog"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "065",
+      "slug": "basic_calculator",
+      "leetcode_slug": "basic-calculator",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "2-(5-6)"
+          }
+        },
+        {
+          "input": {
+            "s": "10 - (2 + 3)"
+          }
+        },
+        {
+          "input": {
+            "s": "(7)-(0)+(4)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "066",
+      "slug": "maximum_profit_in_job_scheduling",
+      "leetcode_slug": "maximum-profit-in-job-scheduling",
+      "category": "dp",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "startTime": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "endTime": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "profit": [
+              50,
+              10,
+              20,
+              30
+            ]
+          }
+        },
+        {
+          "input": {
+            "startTime": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "endTime": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "profit": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "startTime": [
+              1,
+              3
+            ],
+            "endTime": [
+              2,
+              4
+            ],
+            "profit": [
+              5,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "067",
+      "slug": "merge_k_sorted_lists",
+      "leetcode_slug": "merge-k-sorted-lists",
+      "category": "link_list",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "lists": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "lists": [
+              [
+                -2,
+                -1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "lists": [
+              [],
+              [
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "068",
+      "slug": "largest_rectangle_in_histogram",
+      "leetcode_slug": "largest-rectangle-in-histogram",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "heights": [
+              2,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "input": {
+            "heights": [
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "heights": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "069",
+      "slug": "maximum_depth_of_binary_tree",
+      "leetcode_slug": "maximum-depth-of-binary-tree",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "root": []
+          }
+        },
+        {
+          "input": {
+            "root": [
+              1,
+              2,
+              null,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "070",
+      "slug": "unique_paths",
+      "leetcode_slug": "unique-paths",
+      "category": "dp",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "m": 3,
+            "n": 3
+          }
+        },
+        {
+          "input": {
+            "m": 1,
+            "n": 1
+          }
+        },
+        {
+          "input": {
+            "m": 7,
+            "n": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "071",
+      "slug": "construct_binary_tree_from_preorder_and_inorder_traversal",
+      "leetcode_slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "preorder": [
+              1,
+              2
+            ],
+            "inorder": [
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "preorder": [
+              1,
+              2,
+              4,
+              3
+            ],
+            "inorder": [
+              4,
+              2,
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "input": {
+            "preorder": [
+              1,
+              2,
+              3
+            ],
+            "inorder": [
+              3,
+              2,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "072",
+      "slug": "container_with_most_water",
+      "leetcode_slug": "container-with-most-water",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "height": [
+              1,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "input": {
+            "height": [
+              4,
+              3,
+              2,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "input": {
+            "height": [
+              1,
+              2,
+              4,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "073",
+      "slug": "letter_combinations_of_a_phone_number",
+      "leetcode_slug": "letter-combinations-of-a-phone-number",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "set",
+      "hidden_tests": [
+        {
+          "input": {
+            "digits": "9"
+          }
+        },
+        {
+          "input": {
+            "digits": ""
+          }
+        },
+        {
+          "input": {
+            "digits": "79"
+          }
+        }
+      ]
+    },
+    {
+      "id": "074",
+      "slug": "word_search",
+      "leetcode_slug": "word-search",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "board": [
+              [
+                "A"
+              ]
+            ],
+            "word": "A"
+          }
+        },
+        {
+          "input": {
+            "board": [
+              [
+                "A"
+              ]
+            ],
+            "word": "B"
+          }
+        },
+        {
+          "input": {
+            "board": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "C",
+                "D"
+              ]
+            ],
+            "word": "ABDC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "075",
+      "slug": "find_all_anagrams_in_a_string",
+      "leetcode_slug": "find-all-anagrams-in-a-string",
+      "category": "array",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "s": "aa",
+            "p": "bb"
+          }
+        },
+        {
+          "input": {
+            "s": "abcba",
+            "p": "ab"
+          }
+        },
+        {
+          "input": {
+            "s": "baa",
+            "p": "aa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "076",
+      "slug": "minimum_height_trees",
+      "leetcode_slug": "minimum-height-trees",
+      "category": "graph",
+      "driver": "function",
+      "compare": "set",
+      "hidden_tests": [
+        {
+          "input": {
+            "n": 1,
+            "edges": []
+          }
+        },
+        {
+          "input": {
+            "n": 3,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "n": 5,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "077",
+      "slug": "task_scheduler",
+      "leetcode_slug": "task-scheduler",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "tasks": [
+              "A",
+              "A",
+              "A"
+            ],
+            "n": 0
+          }
+        },
+        {
+          "input": {
+            "tasks": [
+              "A"
+            ],
+            "n": 1
+          }
+        },
+        {
+          "input": {
+            "tasks": [
+              "A",
+              "A",
+              "B",
+              "C"
+            ],
+            "n": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "078",
+      "slug": "lru_cache",
+      "leetcode_slug": "lru-cache",
+      "category": "dsa",
+      "driver": "operations",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "operations": [
+              "LRUCache",
+              "put",
+              "get",
+              "put",
+              "get",
+              "get"
+            ],
+            "arguments": [
+              [
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "LRUCache",
+              "put",
+              "get"
+            ],
+            "arguments": [
+              [
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "input": {
+            "operations": [
+              "LRUCache",
+              "put",
+              "put",
+              "get",
+              "put",
+              "get"
+            ],
+            "arguments": [
+              [
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                1
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "079",
+      "slug": "kth_smallest_element_in_a_bst",
+      "leetcode_slug": "kth-smallest-element-in-a-bst",
+      "category": "dsa",
+      "driver": "function",
+      "compare": "exact",
+      "hidden_tests": [
+        {
+          "input": {
+            "root": [
+              1,
+              null,
+              2
+            ],
+            "k": 2
+          }
+        },
+        {
+          "input": {
+            "root": [
+              2,
+              1,
+              3
+            ],
+            "k": 2
+          }
+        },
+        {
+          "input": {
+            "root": [
+              5,
+              3,
+              6,
+              2,
+              4,
+              null,
+              null,
+              1
+            ],
+            "k": 6
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/word-ladder/",
+  "id": "064",
+  "slug": "word_ladder",
+  "title": "Word Ladder",
+  "category": "graph",
+  "difficulty": "Hard",
+  "description": "A **transformation sequence** from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s_1 -> s_2 -> ... -> s_k` such that:\n\n- Every adjacent pair of words differs by a single letter.\n\n- Every `s_i` for `1 <= i <= k` is in `wordList`. Note that `beginWord` does not need to be in `wordList`.\n\n- `s_k == endWord`\n\nGiven two words, `beginWord` and `endWord`, and a dictionary `wordList`, return the **number of words** in the **shortest transformation sequence** from `beginWord` to `endWord`, or `0` if no such sequence exists.\n\n**Example 1:**\n\n```\nInput: beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]\nOutput: 5\nExplanation: One shortest transformation sequence is \"hit\" -> \"hot\" -> \"dot\" -> \"dog\" -> cog\", which is 5 words long.\n```\n\n**Example 2:**\n\n```\nInput: beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]\nOutput: 0\nExplanation: The endWord \"cog\" is not in wordList, therefore there is no valid transformation sequence.\n```\n\n**Constraints:**\n\n- `1 <= beginWord.length <= 10`\n\n- `endWord.length == beginWord.length`\n\n- `1 <= wordList.length <= 5000`\n\n- `wordList[i].length == beginWord.length`\n\n- `beginWord`, `endWord`, and `wordList[i]` consist of lowercase English letters.\n\n- `beginWord != endWord`\n\n- All the words in `wordList` are **unique**.\n",
+  "topics": [
+    "hash-table",
+    "string",
+    "breadth-first-search",
+    "bidirectional-search"
+  ],
+  "examples": [
+    {
+      "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+      "output": "5",
+      "explanation": "One shortest transformation sequence is \"hit\" -> \"hot\" -> \"dot\" -> \"dog\" -> cog\", which is 5 words long."
+    },
+    {
+      "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+      "output": "0",
+      "explanation": "The endWord \"cog\" is not in wordList, therefore there is no valid transformation sequence."
+    }
+  ],
+  "constraints": [
+    "1 <= beginWord.length <= 10",
+    "endWord.length == beginWord.length",
+    "1 <= wordList.length <= 5000",
+    "wordList[i].length == beginWord.length",
+    "beginWord, endWord, and wordList[i] consist of lowercase English letters.",
+    "beginWord != endWord",
+    "All the words in wordList are unique."
+  ],
+  "entrypoints": {
+    "python": "Solution.ladderLength",
+    "go": "ladderLength",
+    "java": "Solution.ladderLength",
+    "cpp": "Solution::ladderLength"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "ladderLength",
+    "parameters": [
+      {
+        "name": "beginWord",
+        "type": "string"
+      },
+      {
+        "name": "endWord",
+        "type": "string"
+      },
+      {
+        "name": "wordList",
+        "type": "string[]"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: list[str]) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc ladderLength(beginWord string, endWord string, wordList []string) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int ladderLength(String beginWord, String endWord, String[] wordList) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int ladderLength(string beginWord, string endWord, vector<string> wordList) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log",
+          "cog"
+        ]
+      },
+      "expected": 5,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log"
+        ]
+      },
+      "expected": 0,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "beginWord": "hit",
+        "endWord": "cog",
+        "wordList": [
+          "hot",
+          "dot",
+          "dog",
+          "lot",
+          "log",
+          "cog",
+          "hog"
+        ]
+      },
+      "expected": 4,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "beginWord": "a",
+        "endWord": "c",
+        "wordList": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "expected": 2,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "beginWord": "hot",
+        "endWord": "dog",
+        "wordList": [
+          "hot",
+          "dog"
+        ]
+      },
+      "expected": 0,
+      "is_hidden": true
+    }
+  ]
+}

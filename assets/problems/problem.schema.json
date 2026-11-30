@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openleet.local/problem.schema.json",
   "title": "OpenLeet problem",
-  "description": "One roadmap problem. Place this file at assets/problems/<id>_<slug>/problem.json and an optional statement at assets/problems/<id>_<slug>/description.md.",
+  "description": "One roadmap problem. Place this file at assets/problems/<id>_<slug>/problem.json and an optional statement at assets/problems/<id>_<slug>/description.md. Schema version 1 is the canonical generated format; files without schema_version are legacy seeds and remain loadable.",
   "type": "object",
   "required": [
     "id",
@@ -14,10 +14,25 @@
     "test_cases"
   ],
   "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0 or omitted for legacy seeds; 1 is the canonical generated format."
+    },
+    "collection": {
+      "type": "string",
+      "enum": ["grind75", "extra"],
+      "description": "Roadmap collection. Grind75 problems sort before extras."
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Canonical problem statement URL."
+    },
     "id": {
       "type": "string",
-      "pattern": "^[0-9]{3,}$",
-      "description": "Display ID. Problems are sorted by this value."
+      "pattern": "^[0-9]{1,6}$",
+      "description": "Display ID. Padded and unpadded IDs resolve to the same problem; problems sort numerically inside their collection."
     },
     "slug": {
       "type": "string",
@@ -32,7 +47,7 @@
       "type": "string",
       "enum": ["dsa", "cp", "dp", "array", "link_list", "graph"],
       "default": "dsa",
-      "description": "Roadmap rail. Missing means dsa."
+      "description": "Roadmap rail. Missing means dsa. Separators and case are normalized by the loader."
     },
     "difficulty": {
       "type": "string",
@@ -56,57 +71,167 @@
       "minimum": 0,
       "maximum": 100
     },
+    "examples": {
+      "type": "array",
+      "description": "Structured examples lifted from the source statement.",
+      "items": {
+        "type": "object",
+        "required": ["input", "output"],
+        "properties": {
+          "input": {"type": "string"},
+          "output": {"type": "string"},
+          "explanation": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "description": "Constraint lines from the source statement.",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "entrypoints": {
+      "type": "object",
+      "description": "Language ID to the callable the harness invokes, e.g. Solution.twoSum.",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "driver": {
+      "type": "string",
+      "enum": [
+        "function",
+        "operations",
+        "linked_list_cycle",
+        "tree_lca",
+        "graph_clone",
+        "tree_codec",
+        "bad_version"
+      ],
+      "description": "Closed execution driver. Manual LeetCode drivers use graph_clone, tree_codec or bad_version."
+    },
+    "compare": {
+      "type": "string",
+      "enum": ["exact", "set", "multiset", "nested_set", "account_set", "epsilon"],
+      "description": "Closed comparison strategy applied to the solution result."
+    },
+    "epsilon": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Absolute tolerance used when compare is epsilon."
+    },
+    "signature": {
+      "type": "object",
+      "description": "Typed signature metadata used to generate harnesses.",
+      "properties": {
+        "function": {"type": "string"},
+        "class_name": {"type": "string"},
+        "parameters": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/parameter"}
+        },
+        "returns": {"type": "string"},
+        "methods": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/method"}
+        }
+      },
+      "additionalProperties": false
+    },
     "templates": {
       "type": "object",
       "minProperties": 1,
       "additionalProperties": {"type": "string"},
-      "description": "Starter buffer keyed by language ID, e.g. python and go."
+      "description": "Starter buffer keyed by language ID. Schema version 1 requires python, go, java, and cpp."
     },
     "test_cases": {
       "type": "array",
       "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": ["id", "input", "expected"],
-        "properties": {
-          "id": {"type": "string", "minLength": 1},
-          "input": {
-            "description": "An object is passed as keyword arguments; an array is passed positionally.",
-            "type": ["object", "array", "string", "number", "boolean", "null"]
-          },
-          "expected": {
-            "description": "Value compared to the solution result.",
-            "type": ["object", "array", "string", "number", "boolean", "null"]
-          },
-          "is_hidden": {"type": "boolean", "default": false}
-        },
-        "additionalProperties": false
-      }
+      "items": {"$ref": "#/$defs/fixture"}
     },
     "scale_test_cases": {
       "type": "object",
       "description": "Optional fixtures grouped by scale (e.g. small, medium, large) for algorithmic curve benchmarking.",
       "additionalProperties": {
         "type": "array",
-        "items": {
-          "type": "object",
-          "required": ["id", "input", "expected"],
-          "properties": {
-            "id": {"type": "string", "minLength": 1},
-            "input": {
-              "description": "An object is passed as keyword arguments; an array is passed positionally.",
-              "type": ["object", "array", "string", "number", "boolean", "null"]
-            },
-            "expected": {
-              "description": "Value compared to the solution result.",
-              "type": ["object", "array", "string", "number", "boolean", "null"]
-            },
-            "is_hidden": {"type": "boolean", "default": false}
-          },
-          "additionalProperties": false
+        "items": {"$ref": "#/$defs/fixture"}
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "required": ["schema_version"],
+        "properties": {"schema_version": {"minimum": 1}}
+      },
+      "then": {
+        "required": [
+          "collection",
+          "source_url",
+          "description",
+          "examples",
+          "constraints",
+          "entrypoints",
+          "driver",
+          "compare",
+          "signature"
+        ],
+        "properties": {
+          "templates": {
+            "required": ["python", "go", "java", "cpp"],
+            "properties": {
+              "python": {"type": "string", "minLength": 1},
+              "go": {"type": "string", "minLength": 1},
+              "java": {"type": "string", "minLength": 1},
+              "cpp": {"type": "string", "minLength": 1}
+            }
+          }
         }
       }
     }
-  },
-  "additionalProperties": true
+  ],
+  "$defs": {
+    "parameter": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "method": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "parameters": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/parameter"}
+        },
+        "returns": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "fixture": {
+      "type": "object",
+      "required": ["id", "input", "expected"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "input": {
+          "description": "An object is passed as keyword arguments; an array is passed positionally.",
+          "type": ["object", "array", "string", "number", "boolean", "null"]
+        },
+        "expected": {
+          "description": "Value compared to the solution result.",
+          "type": ["object", "array", "string", "number", "boolean", "null"]
+        },
+        "is_hidden": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": false
+    }
+  }
 }

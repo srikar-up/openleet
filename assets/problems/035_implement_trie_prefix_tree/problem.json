@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+  "id": "035",
+  "slug": "implement_trie_prefix_tree",
+  "title": "Implement Trie (Prefix Tree)",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "A **trie** (pronounced as \"try\") or **prefix tree** is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. There are various applications of this data structure, such as autocomplete and spellchecker.\n\nImplement the Trie class:\n\n- `Trie()` Initializes the trie object.\n\n- `void insert(String word)` Inserts the string `word` into the trie.\n\n- `boolean search(String word)` Returns `true` if the string `word` is in the trie (i.e., was inserted before), and `false` otherwise.\n\n- `boolean startsWith(String prefix)` Returns `true` if there is a previously inserted string `word` that has the prefix `prefix`, and `false` otherwise.\n\n**Example 1:**\n\n```\nInput\n[\"Trie\", \"insert\", \"search\", \"search\", \"startsWith\", \"insert\", \"search\"]\n[[], [\"apple\"], [\"apple\"], [\"app\"], [\"app\"], [\"app\"], [\"app\"]]\nOutput\n[null, null, true, false, true, null, true]\n\nExplanation\nTrie trie = new Trie();\ntrie.insert(\"apple\");\ntrie.search(\"apple\");   // return True\ntrie.search(\"app\");     // return False\ntrie.startsWith(\"app\"); // return True\ntrie.insert(\"app\");\ntrie.search(\"app\");     // return True\n```\n\n**Constraints:**\n\n- `1 <= word.length, prefix.length <= 2000`\n\n- `word` and `prefix` consist only of lowercase English letters.\n\n- At most `3 * 10^4` calls **in total** will be made to `insert`, `search`, and `startsWith`.\n",
+  "topics": [
+    "hash-table",
+    "string",
+    "design",
+    "trie"
+  ],
+  "examples": [
+    {
+      "input": "[\"Trie\", \"insert\", \"search\", \"search\", \"startsWith\", \"insert\", \"search\"]\n[[], [\"apple\"], [\"apple\"], [\"app\"], [\"app\"], [\"app\"], [\"app\"]]",
+      "output": "[null, null, true, false, true, null, true]",
+      "explanation": "Explanation Trie trie = new Trie(); trie.insert(\"apple\"); trie.search(\"apple\");   // return True trie.search(\"app\");     // return False trie.startsWith(\"app\"); // return True trie.insert(\"app\"); trie.search(\"app\");     // return True"
+    }
+  ],
+  "constraints": [
+    "1 <= word.length, prefix.length <= 2000",
+    "word and prefix consist only of lowercase English letters.",
+    "At most 3 * 10^4 calls in total will be made to insert, search, and startsWith."
+  ],
+  "entrypoints": {
+    "python": "Trie",
+    "go": "Trie",
+    "java": "Trie",
+    "cpp": "Trie"
+  },
+  "driver": "operations",
+  "compare": "exact",
+  "signature": {
+    "class_name": "Trie",
+    "parameters": [],
+    "methods": [
+      {
+        "name": "insert",
+        "parameters": [
+          {
+            "name": "word",
+            "type": "string"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "search",
+        "parameters": [
+          {
+            "name": "word",
+            "type": "string"
+          }
+        ],
+        "returns": "bool"
+      },
+      {
+        "name": "startsWith",
+        "parameters": [
+          {
+            "name": "prefix",
+            "type": "string"
+          }
+        ],
+        "returns": "bool"
+      }
+    ]
+  },
+  "templates": {
+    "python": "class Trie:\n    def __init__(self):\n        self.data = {}\n\n    def insert(self, word: str):\n        return None\n\n    def search(self, word: str) -> bool:\n        return False\n\n    def startsWith(self, prefix: str) -> bool:\n        return False\n",
+    "go": "package main\n\ntype Trie struct {\n}\n\nfunc Constructor() Trie {\n\treturn Trie{}\n}\n\nfunc (this *Trie) insert(word string) {\n}\n\nfunc (this *Trie) search(word string) bool {\n\treturn false\n}\n\nfunc (this *Trie) startsWith(prefix string) bool {\n\treturn false\n}\n",
+    "java": "class Trie {\n    public Trie() {\n    }\n\n    public void insert(String word) {\n    }\n\n    public boolean search(String word) {\n        return false;\n    }\n\n    public boolean startsWith(String prefix) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Trie {\npublic:\n    Trie() {\n    }\n\n    void insert(string word) {\n    }\n\n    bool search(string word) {\n        return false;\n    }\n\n    bool startsWith(string prefix) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "operations": [
+          "Trie",
+          "insert",
+          "search",
+          "search",
+          "startsWith",
+          "insert",
+          "search"
+        ],
+        "arguments": [
+          [],
+          [
+            "apple"
+          ],
+          [
+            "apple"
+          ],
+          [
+            "app"
+          ],
+          [
+            "app"
+          ],
+          [
+            "app"
+          ],
+          [
+            "app"
+          ]
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        true,
+        false,
+        true,
+        null,
+        true
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "operations": [
+          "Trie",
+          "insert",
+          "search",
+          "startsWith"
+        ],
+        "arguments": [
+          [],
+          [
+            "apple"
+          ],
+          [
+            "app"
+          ],
+          [
+            "ap"
+          ]
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        false,
+        true
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "operations": [
+          "Trie",
+          "search",
+          "startsWith"
+        ],
+        "arguments": [
+          [],
+          [
+            "a"
+          ],
+          [
+            "a"
+          ]
+        ]
+      },
+      "expected": [
+        null,
+        false,
+        false
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "operations": [
+          "Trie",
+          "insert",
+          "insert",
+          "search"
+        ],
+        "arguments": [
+          [],
+          [
+            "ab"
+          ],
+          [
+            "abc"
+          ],
+          [
+            "abc"
+          ]
+        ]
+      },
+      "expected": [
+        null,
+        null,
+        null,
+        true
+      ],
+      "is_hidden": true
+    }
+  ]
+}

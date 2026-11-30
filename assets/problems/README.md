@@ -93,10 +93,20 @@ Minimal shape:
 | `topics` | yes | Used by the inspector and `/topic` filters. |
 | `companies` | no | Shown in the inspector; used by `/company`. |
 | `acceptance_rate` | no | Display percentage only. |
-| `templates` | yes | Starter buffer per language: `python`, `go`, and optional others. |
-| `test_cases` | yes | At least one fixture. |
+| `templates` | yes | Starter buffer per language: `python`, `go`, `java`, and `cpp`. |
+| `test_cases` | yes | At least one public fixture for legacy seeds; schema version 1 requires public and hidden fixtures. |
 | `scale_test_cases` | no | Optional fixture groups (small, medium, large) for algorithmic curve benchmarking. |
 | `description` | no | Markdown statement. `description.md` is preferred. |
+| `schema_version` | no | Omitted/0 for legacy seeds. `1` is the canonical generated format and enables strict validation. |
+| `collection` | v1 | `grind75` or `extra`. Grind75 sorts before extras, then by numeric ID. |
+| `source_url` | v1 | Canonical statement URL. |
+| `examples` | v1 | Structured `input`/`output`/optional `explanation` entries. |
+| `constraints` | v1 | Constraint lines from the statement. |
+| `entrypoints` | v1 | Language ID to callable, e.g. `Solution.twoSum`. |
+| `driver` | v1 | Closed driver: `function`, `operations`, `linked_list_cycle`, `tree_lca`, `graph_clone`, `tree_codec`, or `bad_version`. |
+| `compare` | v1 | Closed comparator: `exact`, `set`, `multiset`, `nested_set`, `account_set`, or `epsilon`. |
+| `signature` | v1 | Typed function/class signature metadata used to build harnesses. |
+| `epsilon` | v1 | Absolute tolerance when `compare` is `epsilon`. |
 
 `description.md` takes precedence over a `description` field in JSON. Keep the
 statement in Markdown so headings, code blocks, examples, and constraints render
@@ -168,19 +178,54 @@ Template keys must match the language IDs the editor uses:
 
 - `python`
 - `go`
+- `java`
+- `cpp`
 
-Other keys are accepted by the loader and appear in the language picker when the
-problem is opened.
+Schema version 1 problems must provide all four. The loader merges absent
+templates from the embedded defaults in memory, so an older install receives
+Java and C++ starters without its edited files being rewritten.
+
+## Hidden fixtures
+
+`is_hidden` fixtures are executed like every other fixture, but the workspace
+console and the Socratic coach redact their input, expected value, and actual
+value. Only the fixture ID and pass/fail state are shown. Never seed a hidden
+fixture with data that is already visible in the statement if the point is to
+test an unshown edge case.
+
+## Generated catalog
+
+The Grind75 catalog is generated offline from a checked-in manifest and cached
+source metadata; generation and CI never call the network:
+
+```bash
+python tools/problemgen/fetch_source.py        # one-time acquisition only
+python scripts/generate-problems.py            # writes assets/problems/<id>_<slug>/
+python scripts/generate-problems.py --check    # fail if generated files drift
+python scripts/validate-problems.py            # shape, content, IDs, templates
+python scripts/test_problemgen.py              # generator/validator unit tests
+python scripts/update-seed-manifest.py         # refresh canonical hashes
+```
+
+`tools/problemgen/manifest.json` is the authoritative ID/slug/driver/test
+mapping. `tools/problemgen/source/leetcode/` holds the cached statement JSON,
+`tools/problemgen/reference.py` holds trusted reference solutions used to derive
+and validate expected values, and `tools/problemgen/overrides/` holds manual
+driver metadata for LeetCode's custom judge problems. Reference solutions are
+never copied into the application or into the embedded assets.
 
 ## Adding a problem
 
-1. Copy `assets/problems/017_contains_duplicate` to a new
-   `<id>_<slug>` folder.
-2. Change the `id`, `slug`, `title`, `category`, difficulty, topics, templates,
-   and test fixtures.
-3. Rewrite `description.md`. Include examples and constraints.
-4. Build or run the app. The new folder is extracted automatically.
-5. If the app is already running against an older data directory, restart it so
-   the new folder is copied.
+1. Add the entry to `tools/problemgen/manifest.json`, including hidden fixture
+   inputs and manual driver overrides when needed.
+2. Add its trusted reference solution to `tools/problemgen/reference.py`.
+3. Run the generator, then the validator. Public expected values are checked
+   against the cached statement; hidden expected values are computed by the
+   reference solution.
+4. Refresh `assets/problems/.seed-manifest.json`. The app extracts the new
+   folder on the next launch and hash-gated upgrades refresh untouched seed
+   files while preserving user edits.
+5. Run the app to confirm the problem appears. If the app is already running
+   against an older data directory, restart it so the new folder is copied.
 
 For an editor schema, see `assets/problems/problem.schema.json`.

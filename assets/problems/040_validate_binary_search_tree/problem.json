@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/validate-binary-search-tree/",
+  "id": "040",
+  "slug": "validate_binary_search_tree",
+  "title": "Validate Binary Search Tree",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Given the `root` of a binary tree, determine if it is a valid binary search tree (BST).\n\nA **valid BST** is defined as follows:\n\n- The left subtree of a node contains only nodes with keys **strictly less than** the node's key.\n\n- The right subtree of a node contains only nodes with keys **strictly greater than** the node's key.\n\n- Both the left and right subtrees must also be binary search trees.\n\n**Example 1:**\n\n```\nInput: root = [2,1,3]\nOutput: true\n```\n\n**Example 2:**\n\n```\nInput: root = [5,1,4,null,null,3,6]\nOutput: false\nExplanation: The root node's value is 5 but its right child's value is 4.\n```\n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 10^4]`.\n\n- `-2^31 <= Node.val <= 2^31 - 1`\n",
+  "topics": [
+    "tree",
+    "depth-first-search",
+    "binary-search-tree",
+    "binary-tree"
+  ],
+  "examples": [
+    {
+      "input": "root = [2,1,3]",
+      "output": "true",
+      "explanation": ""
+    },
+    {
+      "input": "root = [5,1,4,null,null,3,6]",
+      "output": "false",
+      "explanation": "The root node's value is 5 but its right child's value is 4."
+    }
+  ],
+  "constraints": [
+    "The number of nodes in the tree is in the range [1, 10^4].",
+    "-2^31 <= Node.val <= 2^31 - 1"
+  ],
+  "entrypoints": {
+    "python": "Solution.isValidBST",
+    "go": "isValidBST",
+    "java": "Solution.isValidBST",
+    "cpp": "Solution::isValidBST"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "isValidBST",
+    "parameters": [
+      {
+        "name": "root",
+        "type": "treenode"
+      }
+    ],
+    "returns": "bool"
+  },
+  "templates": {
+    "python": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\nclass Solution:\n    def isValidBST(self, root: \"TreeNode\") -> bool:\n        return False\n",
+    "go": "package main\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc isValidBST(root *TreeNode) bool {\n\treturn false\n}\n",
+    "java": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode() {}\n    TreeNode(int val) { this.val = val; }\n    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }\n}\n\nclass Solution {\n    public boolean isValidBST(TreeNode root) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    bool isValidBST(TreeNode* root) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "root": [
+          2,
+          1,
+          3
+        ]
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "root": [
+          5,
+          1,
+          4,
+          null,
+          null,
+          3,
+          6
+        ]
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "root": [
+          5,
+          4,
+          6,
+          null,
+          null,
+          3,
+          7
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "root": [
+          1,
+          1
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "root": [
+          2147483647
+        ]
+      },
+      "expected": true,
+      "is_hidden": true
+    }
+  ]
+}

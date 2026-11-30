@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/longest-palindrome/",
+  "id": "038",
+  "slug": "longest_palindrome",
+  "title": "Longest Palindrome",
+  "category": "dsa",
+  "difficulty": "Easy",
+  "description": "Given a string `s` which consists of lowercase or uppercase letters, return the length of the **longest palindrome** that can be built with those letters.\n\nLetters are **case sensitive**, for example, `\"Aa\"` is not considered a palindrome.\n\n**Example 1:**\n\n```\nInput: s = \"abccccdd\"\nOutput: 7\nExplanation: One longest palindrome that can be built is \"dccaccd\", whose length is 7.\n```\n\n**Example 2:**\n\n```\nInput: s = \"a\"\nOutput: 1\nExplanation: The longest palindrome that can be built is \"a\", whose length is 1.\n```\n\n**Constraints:**\n\n- `1 <= s.length <= 2000`\n\n- `s` consists of lowercase **and/or** uppercase English letters only.\n",
+  "topics": [
+    "hash-table",
+    "string",
+    "greedy"
+  ],
+  "examples": [
+    {
+      "input": "s = \"abccccdd\"",
+      "output": "7",
+      "explanation": "One longest palindrome that can be built is \"dccaccd\", whose length is 7."
+    },
+    {
+      "input": "s = \"a\"",
+      "output": "1",
+      "explanation": "The longest palindrome that can be built is \"a\", whose length is 1."
+    }
+  ],
+  "constraints": [
+    "1 <= s.length <= 2000",
+    "s consists of lowercase and/or uppercase English letters only."
+  ],
+  "entrypoints": {
+    "python": "Solution.longestPalindrome",
+    "go": "longestPalindrome",
+    "java": "Solution.longestPalindrome",
+    "cpp": "Solution::longestPalindrome"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "longestPalindrome",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "string"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def longestPalindrome(self, s: str) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc longestPalindrome(s string) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int longestPalindrome(String s) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestPalindrome(string s) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "s": "abccccdd"
+      },
+      "expected": 7,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "s": "a"
+      },
+      "expected": 1,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "s": "aaabbb"
+      },
+      "expected": 5,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "s": "bb"
+      },
+      "expected": 2,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "s": "ababab"
+      },
+      "expected": 5,
+      "is_hidden": true
+    }
+  ]
+}

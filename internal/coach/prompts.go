@@ -41,6 +41,10 @@ func BuildUserPrompt(req CoachRequest) string {
 		}
 		for _, tr := range req.TestResults.Results {
 			if !tr.Passed {
+				if tr.IsHidden {
+					fmt.Fprintf(&b, "- Test Case %s: hidden fixture failed (input, expected, and actual values are redacted)\n", tr.TestCaseID)
+					continue
+				}
 				fmt.Fprintf(&b, "- Test Case %s: Expected %v, got %v\n", tr.TestCaseID, tr.Expected, tr.Actual)
 			}
 		}

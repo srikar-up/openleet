@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/first-bad-version/",
+  "id": "028",
+  "slug": "first_bad_version",
+  "title": "First Bad Version",
+  "category": "dsa",
+  "difficulty": "Easy",
+  "description": "You are a product manager and currently leading a team to develop a new product. Unfortunately, the latest version of your product fails the quality check. Since each version is developed based on the previous version, all the versions after a bad version are also bad.\n\nSuppose you have `n` versions `[1, 2, ..., n]` and you want to find out the first bad one, which causes all the following ones to be bad.\n\nYou are given an API `bool isBadVersion(version)` which returns whether `version` is bad. Implement a function to find the first bad version. You should minimize the number of calls to the API.\n\n**Example 1:**\n\n```\nInput: n = 5, bad = 4\nOutput: 4\nExplanation:\ncall isBadVersion(3) -> false\ncall isBadVersion(5) -> true\ncall isBadVersion(4) -> true\nThen 4 is the first bad version.\n```\n\n**Example 2:**\n\n```\nInput: n = 1, bad = 1\nOutput: 1\n```\n\n**Constraints:**\n\n- `1 <= bad <= n <= 2^31 - 1`\n",
+  "topics": [
+    "binary-search",
+    "interactive"
+  ],
+  "examples": [
+    {
+      "input": "n = 5, bad = 4",
+      "output": "4",
+      "explanation": "call isBadVersion(3) -> false call isBadVersion(5) -> true call isBadVersion(4) -> true Then 4 is the first bad version."
+    },
+    {
+      "input": "n = 1, bad = 1",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "1 <= bad <= n <= 2^31 - 1"
+  ],
+  "entrypoints": {
+    "python": "Solution.firstBadVersion",
+    "go": "firstBadVersion",
+    "java": "Solution.firstBadVersion",
+    "cpp": "Solution::firstBadVersion"
+  },
+  "driver": "bad_version",
+  "compare": "exact",
+  "signature": {
+    "function": "firstBadVersion",
+    "parameters": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def firstBadVersion(self, n: int) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc firstBadVersion(n int) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int firstBadVersion(int n) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int firstBadVersion(int n) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "n": 5,
+        "bad": 4
+      },
+      "expected": 4,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "n": 1,
+        "bad": 1
+      },
+      "expected": 1,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "n": 10,
+        "bad": 10
+      },
+      "expected": 10,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "n": 7,
+        "bad": 1
+      },
+      "expected": 1,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "n": 100,
+        "bad": 37
+      },
+      "expected": 37,
+      "is_hidden": true
+    }
+  ]
+}

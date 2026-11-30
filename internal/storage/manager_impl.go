@@ -87,39 +87,65 @@ func validLocalID(localID string) bool {
 // RootDir exposes the data root for the app's identity and scoped factories.
 func (m *diskManager) RootDir() string { return m.dataDir }
 
-// LoadProblem loads a single problem by ID or directory slug.
+// LoadProblem loads a single problem by exact ID, slug, or folder name. IDs may
+// be padded or unpadded ("001" or "1"), but arbitrary prefixes are rejected.
 func (m *diskManager) LoadProblem(problemID string) (*model.Problem, error) {
-	entries, err := os.ReadDir(m.problemsDir)
+	query := strings.TrimSpace(problemID)
+	if query == "" {
+		return nil, fmt.Errorf("problem id is required")
+	}
+
+	problems, err := m.listProblems()
 	if err != nil {
-		return nil, fmt.Errorf("failed to read problems directory: %w", err)
+		return nil, err
 	}
 
-	var matchedDir string
-	for _, entry := range entries {
-		if !entry.IsDir() {
-			continue
-		}
-		name := entry.Name()
-		if name == problemID || strings.HasPrefix(name, problemID+"_") || strings.HasPrefix(name, problemID) {
-			matchedDir = name
-			break
+	var matches []*model.Problem
+	for _, p := range problems {
+		if problemIDMatches(query, p) {
+			matches = append(matches, p)
 		}
 	}
-
-	if matchedDir == "" {
-		return nil, fmt.Errorf("problem %s not found", problemID)
+	switch len(matches) {
+	case 0:
+		return nil, fmt.Errorf("problem %s not found", query)
+	case 1:
+		return matches[0], nil
+	default:
+		return nil, fmt.Errorf("problem %s is ambiguous (%d matches)", query, len(matches))
 	}
+}
 
-	problemDir := filepath.Join(m.problemsDir, matchedDir)
+// problemIDMatches accepts the exact display ID (padded or unpadded), the exact
+// slug, or the exact folder name `<id>_<slug>`. It never accepts a prefix.
+func problemIDMatches(query string, p *model.Problem) bool {
+	if p == nil {
+		return false
+	}
+	if query == p.Slug || query == p.ID {
+		return true
+	}
+	if query == p.ID+"_"+p.Slug {
+		return true
+	}
+	queryNumber, queryOK := model.ProblemIDNumber(query)
+	problemNumber, problemOK := model.ProblemIDNumber(p.ID)
+	return queryOK && problemOK && queryNumber == problemNumber
+}
+
+// readProblemDir loads one folder, merges absent embedded defaults in memory,
+// normalizes legacy fields, and validates the result.
+func (m *diskManager) readProblemDir(dirName string) (*model.Problem, error) {
+	problemDir := filepath.Join(m.problemsDir, dirName)
 	metaPath := filepath.Join(problemDir, "problem.json")
 	data, err := os.ReadFile(metaPath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read problem metadata at %s: %w", metaPath, err)
+		return nil, fmt.Errorf("read problem metadata at %s: %w", metaPath, err)
 	}
 
 	var p model.Problem
 	if err := json.Unmarshal(data, &p); err != nil {
-		return nil, fmt.Errorf("failed to parse problem json for %s: %w", matchedDir, err)
+		return nil, fmt.Errorf("parse problem json for %s: %w", dirName, err)
 	}
 
 	descPath := filepath.Join(problemDir, "description.md")
@@ -127,32 +153,46 @@ func (m *diskManager) LoadProblem(problemID string) (*model.Problem, error) {
 		p.Description = string(descData)
 	}
 
+	mergeEmbeddedDefaults(&p, dirName)
+	if err := p.Validate(); err != nil {
+		return nil, fmt.Errorf("invalid problem %s: %w", dirName, err)
+	}
 	return &p, nil
 }
 
-// ListProblems returns all available problems, sorted by ID.
+// ListProblems returns all available problems in one directory scan. A
+// malformed problem folder is an error: it is never silently skipped.
 func (m *diskManager) ListProblems() ([]*model.Problem, error) {
+	return m.listProblems()
+}
+
+func (m *diskManager) listProblems() ([]*model.Problem, error) {
 	entries, err := os.ReadDir(m.problemsDir)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read problems directory: %w", err)
+		return nil, fmt.Errorf("read problems directory: %w", err)
 	}
 
-	var problems []*model.Problem
+	problems := make([]*model.Problem, 0, len(entries))
+	seenIDs := make(map[string]string, len(entries))
 	for _, entry := range entries {
 		if !entry.IsDir() {
 			continue
 		}
-		p, err := m.LoadProblem(entry.Name())
+		dirName := entry.Name()
+		p, err := m.readProblemDir(dirName)
 		if err != nil {
-			continue
+			return nil, err
 		}
+		if previous, exists := seenIDs[p.ID]; exists {
+			return nil, fmt.Errorf("duplicate problem id %s in %s and %s", p.ID, previous, dirName)
+		}
+		seenIDs[p.ID] = dirName
 		problems = append(problems, p)
 	}
 
-	sort.Slice(problems, func(i, j int) bool {
-		return problems[i].ID < problems[j].ID
+	sort.SliceStable(problems, func(i, j int) bool {
+		return model.LessProblem(problems[i], problems[j])
 	})
-
 	return problems, nil
 }
 

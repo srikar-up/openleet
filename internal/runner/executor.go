@@ -212,6 +212,15 @@ func (e *Executor) Execute(ctx context.Context, problem *model.Problem, language
 		return result
 	}
 
+	hiddenSet := make(map[string]bool)
+	if problem != nil {
+		for _, tc := range problem.TestCases {
+			if tc.IsHidden {
+				hiddenSet[tc.ID] = true
+			}
+		}
+	}
+
 	for _, hc := range harnessCases {
 		tr := model.TestResult{
 			TestCaseID: hc.TestCaseID,
@@ -220,6 +229,7 @@ func (e *Executor) Execute(ctx context.Context, problem *model.Problem, language
 			Expected:   hc.Expected,
 			Error:      remapError(hc.Error),
 			Duration:   time.Duration(hc.DurationMs * float64(time.Millisecond)),
+			IsHidden:   hc.IsHidden || hiddenSet[hc.TestCaseID],
 		}
 		result.Results = append(result.Results, tr)
 		if hc.Passed {

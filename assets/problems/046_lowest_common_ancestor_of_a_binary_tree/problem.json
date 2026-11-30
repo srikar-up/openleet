@@ -1,0 +1,191 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+  "id": "046",
+  "slug": "lowest_common_ancestor_of_a_binary_tree",
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Given a binary tree, find the lowest common ancestor (LCA) of two given nodes in the tree.\n\nAccording to the definition of LCA on Wikipedia: “The lowest common ancestor is defined between two nodes `p` and `q` as the lowest node in `T` that has both `p` and `q` as descendants (where we allow **a node to be a descendant of itself**).”\n\n**Example 1:**\n\n```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1\nOutput: 3\nExplanation: The LCA of nodes 5 and 1 is 3.\n```\n\n**Example 2:**\n\n```\nInput: root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4\nOutput: 5\nExplanation: The LCA of nodes 5 and 4 is 5, since a node can be a descendant of itself according to the LCA definition.\n```\n\n**Example 3:**\n\n```\nInput: root = [1,2], p = 1, q = 2\nOutput: 1\n```\n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 10^5]`.\n\n- `-10^9 <= Node.val <= 10^9`\n\n- All `Node.val` are **unique**.\n\n- `p != q`\n\n- `p` and `q` will exist in the tree.\n",
+  "topics": [
+    "tree",
+    "depth-first-search",
+    "binary-tree",
+    "binary-lifting",
+    "lowest-common-ancestor"
+  ],
+  "examples": [
+    {
+      "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
+      "output": "3",
+      "explanation": "The LCA of nodes 5 and 1 is 3."
+    },
+    {
+      "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4",
+      "output": "5",
+      "explanation": "The LCA of nodes 5 and 4 is 5, since a node can be a descendant of itself according to the LCA definition."
+    },
+    {
+      "input": "root = [1,2], p = 1, q = 2",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "The number of nodes in the tree is in the range [2, 10^5].",
+    "-10^9 <= Node.val <= 10^9",
+    "All Node.val are unique.",
+    "p != q",
+    "p and q will exist in the tree."
+  ],
+  "entrypoints": {
+    "python": "Solution.lowestCommonAncestor",
+    "go": "lowestCommonAncestor",
+    "java": "Solution.lowestCommonAncestor",
+    "cpp": "Solution::lowestCommonAncestor"
+  },
+  "driver": "tree_lca",
+  "compare": "exact",
+  "signature": {
+    "function": "lowestCommonAncestor",
+    "parameters": [
+      {
+        "name": "root",
+        "type": "treenode"
+      },
+      {
+        "name": "p",
+        "type": "int"
+      },
+      {
+        "name": "q",
+        "type": "int"
+      }
+    ],
+    "returns": "treenode"
+  },
+  "templates": {
+    "python": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\nclass Solution:\n    def lowestCommonAncestor(self, root: \"TreeNode\", p: int, q: int) -> \"TreeNode\":\n        return None\n",
+    "go": "package main\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc lowestCommonAncestor(root *TreeNode, p int, q int) *TreeNode {\n\treturn nil\n}\n",
+    "java": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode() {}\n    TreeNode(int val) { this.val = val; }\n    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }\n}\n\nclass Solution {\n    public TreeNode lowestCommonAncestor(TreeNode root, int p, int q) {\n        return null;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, int p, int q) {\n        return nullptr;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "root": [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8,
+          null,
+          null,
+          7,
+          4
+        ],
+        "p": 5,
+        "q": 1
+      },
+      "expected": 3,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "root": [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8,
+          null,
+          null,
+          7,
+          4
+        ],
+        "p": 5,
+        "q": 4
+      },
+      "expected": 5,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "root": [
+          1,
+          2
+        ],
+        "p": 1,
+        "q": 2
+      },
+      "expected": 1,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "root": [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8,
+          null,
+          null,
+          7,
+          4
+        ],
+        "p": 4,
+        "q": 7
+      },
+      "expected": 2,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ],
+        "p": 2,
+        "q": 3
+      },
+      "expected": 1,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "root": [
+          3,
+          5,
+          1,
+          6,
+          2,
+          0,
+          8,
+          null,
+          null,
+          7,
+          4
+        ],
+        "p": 6,
+        "q": 8
+      },
+      "expected": 3,
+      "is_hidden": true
+    }
+  ]
+}

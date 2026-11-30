@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/balanced-binary-tree/",
+  "id": "026",
+  "slug": "balanced_binary_tree",
+  "title": "Balanced Binary Tree",
+  "category": "dsa",
+  "difficulty": "Easy",
+  "description": "Given a binary tree, determine if it is **height-balanced**.\n\n**Example 1:**\n\n```\nInput: root = [3,9,20,null,null,15,7]\nOutput: true\n```\n\n**Example 2:**\n\n```\nInput: root = [1,2,2,3,3,null,null,4,4]\nOutput: false\n```\n\n**Example 3:**\n\n```\nInput: root = []\nOutput: true\n```\n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 5000]`.\n\n- `-10^4 <= Node.val <= 10^4`\n",
+  "topics": [
+    "tree",
+    "depth-first-search",
+    "binary-tree"
+  ],
+  "examples": [
+    {
+      "input": "root = [3,9,20,null,null,15,7]",
+      "output": "true",
+      "explanation": ""
+    },
+    {
+      "input": "root = [1,2,2,3,3,null,null,4,4]",
+      "output": "false",
+      "explanation": ""
+    },
+    {
+      "input": "root = []",
+      "output": "true",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "The number of nodes in the tree is in the range [0, 5000].",
+    "-10^4 <= Node.val <= 10^4"
+  ],
+  "entrypoints": {
+    "python": "Solution.isBalanced",
+    "go": "isBalanced",
+    "java": "Solution.isBalanced",
+    "cpp": "Solution::isBalanced"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "isBalanced",
+    "parameters": [
+      {
+        "name": "root",
+        "type": "treenode"
+      }
+    ],
+    "returns": "bool"
+  },
+  "templates": {
+    "python": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\nclass Solution:\n    def isBalanced(self, root: \"TreeNode\") -> bool:\n        return False\n",
+    "go": "package main\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc isBalanced(root *TreeNode) bool {\n\treturn false\n}\n",
+    "java": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode() {}\n    TreeNode(int val) { this.val = val; }\n    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }\n}\n\nclass Solution {\n    public boolean isBalanced(TreeNode root) {\n        return false;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    bool isBalanced(TreeNode* root) {\n        return false;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "root": [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "root": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          null,
+          null,
+          4,
+          4
+        ]
+      },
+      "expected": false,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "root": []
+      },
+      "expected": true,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": true,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "root": [
+          1,
+          2,
+          2,
+          3,
+          null,
+          null,
+          3,
+          4,
+          4
+        ]
+      },
+      "expected": false,
+      "is_hidden": true
+    }
+  ]
+}

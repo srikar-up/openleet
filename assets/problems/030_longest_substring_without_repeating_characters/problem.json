@@ -1,0 +1,111 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "id": "030",
+  "slug": "longest_substring_without_repeating_characters",
+  "title": "Longest Substring Without Repeating Characters",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Given a string `s`, find the length of the **longest** **substring** without duplicate characters.\n\n**Example 1:**\n\n```\nInput: s = \"abcabcbb\"\nOutput: 3\nExplanation: The answer is \"abc\", with the length of 3. Note that \"bca\" and \"cab\" are also correct answers.\n```\n\n**Example 2:**\n\n```\nInput: s = \"bbbbb\"\nOutput: 1\nExplanation: The answer is \"b\", with the length of 1.\n```\n\n**Example 3:**\n\n```\nInput: s = \"pwwkew\"\nOutput: 3\nExplanation: The answer is \"wke\", with the length of 3.\nNotice that the answer must be a substring, \"pwke\" is a subsequence and not a substring.\n```\n\n**Constraints:**\n\n- `0 <= s.length <= 10^5`\n\n- `s` consists of English letters, digits, symbols and spaces.\n",
+  "topics": [
+    "hash-table",
+    "string",
+    "sliding-window"
+  ],
+  "examples": [
+    {
+      "input": "s = \"abcabcbb\"",
+      "output": "3",
+      "explanation": "The answer is \"abc\", with the length of 3. Note that \"bca\" and \"cab\" are also correct answers."
+    },
+    {
+      "input": "s = \"bbbbb\"",
+      "output": "1",
+      "explanation": "The answer is \"b\", with the length of 1."
+    },
+    {
+      "input": "s = \"pwwkew\"",
+      "output": "3",
+      "explanation": "The answer is \"wke\", with the length of 3. Notice that the answer must be a substring, \"pwke\" is a subsequence and not a substring."
+    }
+  ],
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of English letters, digits, symbols and spaces."
+  ],
+  "entrypoints": {
+    "python": "Solution.lengthOfLongestSubstring",
+    "go": "lengthOfLongestSubstring",
+    "java": "Solution.lengthOfLongestSubstring",
+    "cpp": "Solution::lengthOfLongestSubstring"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "lengthOfLongestSubstring",
+    "parameters": [
+      {
+        "name": "s",
+        "type": "string"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        return 0\n",
+    "go": "package main\n\nfunc lengthOfLongestSubstring(s string) int {\n\treturn 0\n}\n",
+    "java": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nclass Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "s": "abcabcbb"
+      },
+      "expected": 3,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "s": "bbbbb"
+      },
+      "expected": 1,
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "s": "pwwkew"
+      },
+      "expected": 3,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "s": "dvdf"
+      },
+      "expected": 3,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "s": "abba"
+      },
+      "expected": 2,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "s": " "
+      },
+      "expected": 1,
+      "is_hidden": true
+    }
+  ]
+}

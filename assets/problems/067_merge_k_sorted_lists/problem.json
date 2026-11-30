@@ -1,0 +1,174 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+  "id": "067",
+  "slug": "merge_k_sorted_lists",
+  "title": "Merge k Sorted Lists",
+  "category": "link_list",
+  "difficulty": "Hard",
+  "description": "You are given an array of `k` linked-lists `lists`, each linked-list is sorted in ascending order.\n\nMerge all the linked-lists into one sorted linked-list and return it.\n\n**Example 1:**\n\n```\nInput: lists = [[1,4,5],[1,3,4],[2,6]]\nOutput: [1,1,2,3,4,4,5,6]\nExplanation: The linked-lists are:\n[\n  1->4->5,\n  1->3->4,\n  2->6\n]\nmerging them into one sorted linked list:\n1->1->2->3->4->4->5->6\n```\n\n**Example 2:**\n\n```\nInput: lists = []\nOutput: []\n```\n\n**Example 3:**\n\n```\nInput: lists = [[]]\nOutput: []\n```\n\n**Constraints:**\n\n- `k == lists.length`\n\n- `0 <= k <= 10^4`\n\n- `0 <= lists[i].length <= 500`\n\n- `-10^4 <= lists[i][j] <= 10^4`\n\n- `lists[i]` is sorted in **ascending order**.\n\n- The sum of `lists[i].length` will not exceed `10^4`.\n",
+  "topics": [
+    "linked-list",
+    "divide-and-conquer",
+    "heap-priority-queue",
+    "merge-sort",
+    "tournament-sort"
+  ],
+  "examples": [
+    {
+      "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+      "output": "[1,1,2,3,4,4,5,6]",
+      "explanation": "The linked-lists are: [   1->4->5,   1->3->4,   2->6 ] merging them into one sorted linked list: 1->1->2->3->4->4->5->6"
+    },
+    {
+      "input": "lists = []",
+      "output": "[]",
+      "explanation": ""
+    },
+    {
+      "input": "lists = [[]]",
+      "output": "[]",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "k == lists.length",
+    "0 <= k <= 10^4",
+    "0 <= lists[i].length <= 500",
+    "-10^4 <= lists[i][j] <= 10^4",
+    "lists[i] is sorted in ascending order.",
+    "The sum of lists[i].length will not exceed 10^4."
+  ],
+  "entrypoints": {
+    "python": "Solution.mergeKLists",
+    "go": "mergeKLists",
+    "java": "Solution.mergeKLists",
+    "cpp": "Solution::mergeKLists"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "mergeKLists",
+    "parameters": [
+      {
+        "name": "lists",
+        "type": "listnode[]"
+      }
+    ],
+    "returns": "listnode"
+  },
+  "templates": {
+    "python": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n\nclass Solution:\n    def mergeKLists(self, lists: list[\"ListNode\"]) -> \"ListNode\":\n        return None\n",
+    "go": "package main\n\ntype ListNode struct {\n\tVal  int\n\tNext *ListNode\n}\n\nfunc mergeKLists(lists []*ListNode) *ListNode {\n\treturn nil\n}\n",
+    "java": "class ListNode {\n    int val;\n    ListNode next;\n    ListNode() {}\n    ListNode(int val) { this.val = val; }\n    ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n}\n\nclass Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        return null;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct ListNode {\n    int val;\n    ListNode *next;\n    ListNode() : val(0), next(nullptr) {}\n    ListNode(int x) : val(x), next(nullptr) {}\n    ListNode(int x, ListNode *next) : val(x), next(next) {}\n};\n\nclass Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*> lists) {\n        return nullptr;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "lists": [
+          [
+            1,
+            4,
+            5
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "expected": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "lists": []
+      },
+      "expected": [],
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "lists": [
+          []
+        ]
+      },
+      "expected": [],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "lists": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "expected": [
+        0,
+        1
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "lists": [
+          [
+            -2,
+            -1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "expected": [
+        -2,
+        -1,
+        0,
+        2
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "lists": [
+          [],
+          [
+            1
+          ]
+        ]
+      },
+      "expected": [
+        1
+      ],
+      "is_hidden": true
+    }
+  ]
+}

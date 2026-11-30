@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "id": "032",
+  "slug": "binary_tree_level_order_traversal",
+  "title": "Binary Tree Level Order Traversal",
+  "category": "dsa",
+  "difficulty": "Medium",
+  "description": "Given the `root` of a binary tree, return the level order traversal of its nodes' values. (i.e., from left to right, level by level).\n\n**Example 1:**\n\n```\nInput: root = [3,9,20,null,null,15,7]\nOutput: [[3],[9,20],[15,7]]\n```\n\n**Example 2:**\n\n```\nInput: root = [1]\nOutput: [[1]]\n```\n\n**Example 3:**\n\n```\nInput: root = []\nOutput: []\n```\n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 2000]`.\n\n- `-1000 <= Node.val <= 1000`\n",
+  "topics": [
+    "tree",
+    "breadth-first-search",
+    "binary-tree"
+  ],
+  "examples": [
+    {
+      "input": "root = [3,9,20,null,null,15,7]",
+      "output": "[[3],[9,20],[15,7]]",
+      "explanation": ""
+    },
+    {
+      "input": "root = [1]",
+      "output": "[[1]]",
+      "explanation": ""
+    },
+    {
+      "input": "root = []",
+      "output": "[]",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "The number of nodes in the tree is in the range [0, 2000].",
+    "-1000 <= Node.val <= 1000"
+  ],
+  "entrypoints": {
+    "python": "Solution.levelOrder",
+    "go": "levelOrder",
+    "java": "Solution.levelOrder",
+    "cpp": "Solution::levelOrder"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "levelOrder",
+    "parameters": [
+      {
+        "name": "root",
+        "type": "treenode"
+      }
+    ],
+    "returns": "int[][]"
+  },
+  "templates": {
+    "python": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\nclass Solution:\n    def levelOrder(self, root: \"TreeNode\") -> list[list[int]]:\n        return []\n",
+    "go": "package main\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc levelOrder(root *TreeNode) [][]int {\n\treturn nil\n}\n",
+    "java": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode() {}\n    TreeNode(int val) { this.val = val; }\n    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }\n}\n\nclass Solution {\n    public int[][] levelOrder(TreeNode root) {\n        return new int[][]{};\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        return {};\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "root": [
+          3,
+          9,
+          20,
+          null,
+          null,
+          15,
+          7
+        ]
+      },
+      "expected": [
+        [
+          3
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          15,
+          7
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": [
+        [
+          1
+        ]
+      ],
+      "is_hidden": false
+    },
+    {
+      "id": "tc3",
+      "input": {
+        "root": []
+      },
+      "expected": [],
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          null,
+          null,
+          5
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "root": [
+          1,
+          2
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "root": [
+          1,
+          null,
+          2,
+          3
+        ]
+      },
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "is_hidden": true
+    }
+  ]
+}

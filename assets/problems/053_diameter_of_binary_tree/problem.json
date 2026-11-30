@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "collection": "grind75",
+  "source_url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "id": "053",
+  "slug": "diameter_of_binary_tree",
+  "title": "Diameter of Binary Tree",
+  "category": "dsa",
+  "difficulty": "Easy",
+  "description": "Given the `root` of a binary tree, return the length of the **diameter** of the tree.\n\nThe **diameter** of a binary tree is the **length** of the longest path between any two nodes in a tree. This path may or may not pass through the `root`.\n\nThe **length** of a path between two nodes is represented by the number of edges between them.\n\n**Example 1:**\n\n```\nInput: root = [1,2,3,4,5]\nOutput: 3\nExplanation: 3 is the length of the path [4,2,1,3] or [5,2,1,3].\n```\n\n**Example 2:**\n\n```\nInput: root = [1,2]\nOutput: 1\n```\n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 10^4]`.\n\n- `-100 <= Node.val <= 100`\n",
+  "topics": [
+    "tree",
+    "depth-first-search",
+    "binary-tree",
+    "dp-on-trees"
+  ],
+  "examples": [
+    {
+      "input": "root = [1,2,3,4,5]",
+      "output": "3",
+      "explanation": "3 is the length of the path [4,2,1,3] or [5,2,1,3]."
+    },
+    {
+      "input": "root = [1,2]",
+      "output": "1",
+      "explanation": ""
+    }
+  ],
+  "constraints": [
+    "The number of nodes in the tree is in the range [1, 10^4].",
+    "-100 <= Node.val <= 100"
+  ],
+  "entrypoints": {
+    "python": "Solution.diameterOfBinaryTree",
+    "go": "diameterOfBinaryTree",
+    "java": "Solution.diameterOfBinaryTree",
+    "cpp": "Solution::diameterOfBinaryTree"
+  },
+  "driver": "function",
+  "compare": "exact",
+  "signature": {
+    "function": "diameterOfBinaryTree",
+    "parameters": [
+      {
+        "name": "root",
+        "type": "treenode"
+      }
+    ],
+    "returns": "int"
+  },
+  "templates": {
+    "python": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: \"TreeNode\") -> int:\n        return 0\n",
+    "go": "package main\n\ntype TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}\n\nfunc diameterOfBinaryTree(root *TreeNode) int {\n\treturn 0\n}\n",
+    "java": "class TreeNode {\n    int val;\n    TreeNode left;\n    TreeNode right;\n    TreeNode() {}\n    TreeNode(int val) { this.val = val; }\n    TreeNode(int val, TreeNode left, TreeNode right) { this.val = val; this.left = left; this.right = right; }\n}\n\nclass Solution {\n    public int diameterOfBinaryTree(TreeNode root) {\n        return 0;\n    }\n}\n",
+    "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nstruct TreeNode {\n    int val;\n    TreeNode *left;\n    TreeNode *right;\n    TreeNode() : val(0), left(nullptr), right(nullptr) {}\n    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n};\n\nclass Solution {\npublic:\n    int diameterOfBinaryTree(TreeNode* root) {\n        return 0;\n    }\n};\n"
+  },
+  "test_cases": [
+    {
+      "id": "tc1",
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": 3,
+      "is_hidden": false
+    },
+    {
+      "id": "tc2",
+      "input": {
+        "root": [
+          1,
+          2
+        ]
+      },
+      "expected": 1,
+      "is_hidden": false
+    },
+    {
+      "id": "hidden1",
+      "input": {
+        "root": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "expected": 4,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden2",
+      "input": {
+        "root": [
+          1
+        ]
+      },
+      "expected": 0,
+      "is_hidden": true
+    },
+    {
+      "id": "hidden3",
+      "input": {
+        "root": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": 2,
+      "is_hidden": true
+    }
+  ]
+}

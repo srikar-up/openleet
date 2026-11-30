@@ -22,9 +22,11 @@
                            "input":  {
                                          "numCourses":  2,
                                          "prerequisites":  [
-                                                               1,
-                                                               0
-                                                           ]
+                                                        [
+                                                            1,
+                                                            0
+                                                        ]
+                                                    ]
                                      },
                            "id":  "tc1",
                            "is_hidden":  false,

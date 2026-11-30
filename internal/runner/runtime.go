@@ -19,6 +19,7 @@ type HarnessTestCase struct {
 	Expected   interface{} `json:"expected"`
 	Error      string      `json:"error,omitempty"`
 	DurationMs float64     `json:"duration_ms"`
+	IsHidden   bool        `json:"is_hidden"`
 }
 
 // ExecutionOutcome categorizes the result of a sandboxed run.

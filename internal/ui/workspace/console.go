@@ -612,6 +612,19 @@ func (m ConsoleModel) renderTestResults() string {
 		if tr.Passed {
 			continue
 		}
+		if tr.IsHidden {
+			if m.showDetails {
+				lines = append(lines, muted.Render("  ▾ [hidden test fixture: input, expected, and got values are redacted]"))
+				if tr.Error != "" {
+					for _, errLine := range strings.Split(strings.TrimRight(tr.Error, "\n"), "\n") {
+						lines = append(lines, muted.Render("    "+uikit.Truncate(errLine, maxInt(width-4, 1), "")))
+					}
+				}
+			} else {
+				lines = append(lines, muted.Render("  ▸ hidden test fixture (values redacted)"))
+			}
+			continue
+		}
 		if m.showDetails {
 			input := m.testInput(tr.TestCaseID)
 			lines = append(lines,
@@ -669,6 +682,13 @@ func (m ConsoleModel) renderHint() string {
 	for _, tr := range res.Results {
 		if tr.Passed {
 			continue
+		}
+		if tr.IsHidden {
+			lines = append(lines,
+				failure.Render(fmt.Sprintf("Failing case: %s (hidden fixture)", tr.TestCaseID)),
+				muted.Render("input, expected, and actual values are redacted"),
+			)
+			break
 		}
 		lines = append(lines,
 			failure.Render(fmt.Sprintf("Failing case: %s", tr.TestCaseID)),
