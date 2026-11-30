@@ -58,12 +58,13 @@ case "${1:-}" in
     ;;
 esac
 
-case "$(uname -s)" in
-  Linux)
+os_type="${OPENLEET_OS:-$(uname -s)}"
+case "$os_type" in
+  Linux | linux)
     os_name="linux"
     os_title="Linux"
     ;;
-  Darwin)
+  Darwin | macos | Darwin*)
     os_name="macos"
     os_title="Darwin"
     ;;
@@ -72,7 +73,8 @@ case "$(uname -s)" in
     ;;
 esac
 
-case "$(uname -m)" in
+raw_arch="${OPENLEET_ARCH:-$(uname -m)}"
+case "$raw_arch" in
   x86_64 | amd64)
     arch="x86_64"
     ;;
@@ -80,7 +82,7 @@ case "$(uname -m)" in
     arch="arm64"
     ;;
   *)
-    die "unsupported architecture: $(uname -m)"
+    die "unsupported architecture: $raw_arch"
     ;;
 esac
 
@@ -126,7 +128,7 @@ download() {
 
 field() {
   printf '%s\n' "$1" |
-    sed -n "s/^[[:space:]]*\"$2\": \"\\(.*\\)\",$/\\1/p" |
+    sed -n "s/^[[:space:]]*\"$2\": \"\\([^\"]*\\)\".*$/\\1/p" |
     head -n 1
 }
 
@@ -142,8 +144,18 @@ sha256_file() {
   fi
 }
 
+tmp=""
+cleanup() {
+  local rc=$?
+  trap - EXIT
+  [ -z "$tmp" ] || rm -rf "$tmp"
+  exit "$rc"
+}
+trap cleanup EXIT
+trap 'trap - EXIT INT TERM; [ -z "$tmp" ] || rm -rf "$tmp"; exit 130' INT
+trap 'trap - EXIT INT TERM; [ -z "$tmp" ] || rm -rf "$tmp"; exit 143' TERM
+
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/openleet.XXXXXX")" || die "could not create a temporary directory"
-trap 'rm -rf "$tmp"' EXIT INT TERM
 
 feed="$tmp/version.json"
 say "Reading $FEED_URL"
@@ -152,17 +164,28 @@ download "$FEED_URL" "$feed" || die "could not download $FEED_URL"
 tr -d '\r' < "$feed" > "$feed.lf"
 mv "$feed.lf" "$feed"
 
-tag="$(sed -n 's/^[[:space:]]*"tag": "\(.*\)",$/\1/p' "$feed" | head -n 1)"
+tag="$(sed -n 's/^[[:space:]]*"tag": "\([^"]*\)".*$/\1/p' "$feed" | head -n 1)"
 os_block="$(sed -n "/^    \"${os_name}\": {/,/^    },/p" "$feed")"
 block="$(printf '%s\n' "$os_block" | sed -n "/^      \"${arch}\": {/,/^      },/p")"
-[ -n "$block" ] || die "version.json has no entry for $os_name/$arch"
 
 url="$(field "$block" "url")"
 api_url="$(field "$block" "apiUrl")"
-feed_sha="$(field "$block" "sha256")"
-checksums_url="$(sed -n 's/^[[:space:]]*"checksumsUrl": "\(.*\)",$/\1/p' "$feed" | head -n 1)"
+checksums_url="$(sed -n 's/^[[:space:]]*"checksumsUrl": "\([^"]*\)".*$/\1/p' "$feed" | head -n 1)"
 
-[ -n "$url" ] || die "version.json has no download URL for $asset_name"
+if [ -z "$block" ] || [ -z "$url" ]; then
+  available="$(sed -n 's/^[[:space:]]*"name": "\(openleet_[^"]*\)".*$/\1/p' "$feed" | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
+  [ -n "$available" ] || available="(none)"
+  die "no asset found for $os_name/$arch ($asset_name). Available assets: $available"
+fi
+
+[ -n "$checksums_url" ] || die "version.json is missing checksumsUrl; checksums are mandatory"
+
+say "Downloading checksums.txt"
+download "$checksums_url" "$tmp/checksums.txt" || die "could not download checksums.txt from $checksums_url"
+[ -s "$tmp/checksums.txt" ] || die "downloaded checksums.txt is empty"
+
+expected="$(awk -v a="$asset_name" '$2 == a || $2 == "*"a || $NF == a || $NF == "*"a {print $1; exit}' "$tmp/checksums.txt")"
+[ -n "$expected" ] || die "checksums.txt has no entry for $asset_name"
 
 archive="$tmp/$asset_name"
 say "Downloading $asset_name"
@@ -174,23 +197,13 @@ if ! download "$url" "$archive"; then
   download "$api_url" "$archive" "application/octet-stream" || die "download failed: $api_url"
 fi
 
-expected=""
-if [ -n "$checksums_url" ] && download "$checksums_url" "$tmp/checksums.txt"; then
-  expected="$(grep -F "  $asset_name" "$tmp/checksums.txt" | awk '{print $1}' | head -n 1 || true)"
-fi
-if [ -z "$expected" ]; then
-  expected="$feed_sha"
-fi
+[ -s "$archive" ] || die "downloaded archive is empty: $asset_name"
 
-if [ -n "$expected" ]; then
-  actual="$(sha256_file "$archive")"
-  if [ "$actual" != "$expected" ]; then
-    die "SHA-256 mismatch for $asset_name (expected $expected, got $actual)"
-  fi
-  say "SHA-256 verified"
-else
-  warn "no SHA-256 available for $asset_name; skipping verification"
+actual="$(sha256_file "$archive")"
+if [ "$actual" != "$expected" ]; then
+  die "SHA-256 mismatch for $asset_name (expected $expected, got $actual)"
 fi
+say "SHA-256 verified"
 
 tar -xzf "$archive" -C "$tmp" openleet || die "could not extract $asset_name"
 chmod +x "$tmp/openleet" 2>/dev/null || true

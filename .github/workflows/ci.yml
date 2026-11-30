@@ -26,11 +26,17 @@ jobs:
       - name: Check screenshot format
         run: test -z "$(find readme/screenshots -name '*.png')"
 
+      - name: Test version feed logic
+        run: python3 scripts/test-version-feed.py
+
       - name: Validate version feed
         run: python3 scripts/validate-version-json.py
 
       - name: Check installer syntax
         run: bash -n install.sh
+
+      - name: Test Unix installer
+        run: python3 scripts/test-installers.py
 
       - name: Check formatting
         run: test -z "$(gofmt -l .)"
@@ -43,3 +49,13 @@ jobs:
 
       - name: Test
         run: go test ./... -count=1
+
+  windows-installer:
+    name: Test Windows installer
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Test Windows installer
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-install.ps1

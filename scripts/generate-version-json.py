@@ -31,7 +31,26 @@ ASSET_RE = re.compile(r"^openleet_(Windows|Linux|Darwin)_(x86_64|arm64)\.(zip|ta
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
-def request(url: str, token: str | None, accept: str, attempts: int = 4) -> urllib.request.addinfourl:
+def get_api_root(override: str | None = None) -> str:
+    if override:
+        return override.rstrip("/")
+    return (
+        os.environ.get("OPENLEET_GITHUB_API_URL")
+        or os.environ.get("GITHUB_API_URL")
+        or API_ROOT
+    ).rstrip("/")
+
+
+def request(
+    url: str,
+    token: str | None,
+    accept: str,
+    attempts: int | None = None,
+) -> urllib.request.addinfourl:
+    if attempts is None:
+        env_attempts = os.environ.get("OPENLEET_HTTP_ATTEMPTS")
+        attempts = int(env_attempts) if env_attempts else 4
+
     headers = {
         "User-Agent": "openleet-version-feed",
         "Accept": accept,
@@ -48,28 +67,43 @@ def request(url: str, token: str | None, accept: str, attempts: int = 4) -> urll
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             if attempt == attempts:
                 raise
-        time.sleep(1.5 * attempt)
+        time.sleep(0.05 if os.environ.get("OPENLEET_TESTING") else 1.5 * attempt)
 
     raise SystemExit(f"request failed: {url}")
 
 
-def get_json(url: str, token: str | None) -> dict:
-    with request(url, token, "application/vnd.github+json") as response:
+def get_json(url: str, token: str | None, attempts: int | None = None) -> dict | list:
+    with request(url, token, "application/vnd.github+json", attempts=attempts) as response:
         return json.load(response)
 
 
-def download_asset(asset: dict, token: str | None) -> bytes:
-    with request(asset["url"], token, "application/octet-stream") as response:
+def download_asset(asset: dict, token: str | None, attempts: int | None = None) -> bytes:
+    with request(asset["url"], token, "application/octet-stream", attempts=attempts) as response:
         return response.read()
 
 
-def resolve_release(repo: str, tag: str | None, token: str | None) -> dict:
+def resolve_release(
+    repo: str,
+    tag: str | None,
+    token: str | None,
+    api_root: str | None = None,
+) -> dict:
+    base = get_api_root(api_root)
     if tag:
         encoded = urllib.parse.quote(tag, safe="")
-        return get_json(f"{API_ROOT}/repos/{repo}/releases/tags/{encoded}", token)
+        release = get_json(f"{base}/repos/{repo}/releases/tags/{encoded}", token)
+        if not isinstance(release, dict):
+            raise SystemExit(f"unexpected release response: {release}")
+        return release
 
-    releases = get_json(f"{API_ROOT}/repos/{repo}/releases?per_page=30", token)
-    published = [release for release in releases if not release.get("draft")]
+    releases = get_json(f"{base}/repos/{repo}/releases?per_page=30", token)
+    if not isinstance(releases, list):
+        raise SystemExit(f"unexpected releases response from GitHub API: {releases}")
+
+    published = [
+        release for release in releases
+        if isinstance(release, dict) and not release.get("draft")
+    ]
     if not published:
         raise SystemExit("no published release found")
 
@@ -113,7 +147,11 @@ def human_size(size: int) -> str:
 
 
 def build_downloads(release: dict, checksums: dict[str, str]) -> dict:
-    assets = {asset["name"]: asset for asset in release.get("assets", [])}
+    assets = {
+        asset["name"]: asset
+        for asset in release.get("assets", [])
+        if isinstance(asset, dict) and "name" in asset
+    }
     found: dict[str, dict[str, dict]] = {os_name: {} for os_name in OS_ORDER}
 
     for name, asset in assets.items():
@@ -200,6 +238,11 @@ def build_feed(repo: str, ref: str, release: dict, checksums: dict[str, str]) ->
     downloads = build_downloads(release, checksums)
     raw_base = f"https://raw.githubusercontent.com/{repo}/{ref}"
 
+    checksums_url = next(
+        (asset["browser_download_url"] for asset in release.get("assets", []) if asset.get("name") == "checksums.txt"),
+        f"https://github.com/{repo}/releases/download/{tag}/checksums.txt",
+    )
+
     return {
         "schemaVersion": 1,
         "name": "OpenLeet",
@@ -213,12 +256,8 @@ def build_feed(repo: str, ref: str, release: dict, checksums: dict[str, str]) ->
             "prerelease": bool(release.get("prerelease")),
             "draft": bool(release.get("draft")),
             "publishedAt": release.get("published_at"),
-            "releaseUrl": release.get("html_url"),
-            "checksumsUrl": next(
-                asset["browser_download_url"]
-                for asset in release["assets"]
-                if asset["name"] == "checksums.txt"
-            ),
+            "releaseUrl": release.get("html_url") or f"https://github.com/{repo}/releases/tag/{tag}",
+            "checksumsUrl": checksums_url,
         },
         "downloads": downloads,
         "install": build_install(downloads, repo, ref),
@@ -236,27 +275,68 @@ def build_feed(repo: str, ref: str, release: dict, checksums: dict[str, str]) ->
     }
 
 
-def main() -> int:
+def generate(
+    repo: str | None = None,
+    ref: str = DEFAULT_REF,
+    tag: str | None = None,
+    output: str | Path | None = None,
+    token: str | None = None,
+    api_root: str | None = None,
+) -> dict:
+    if repo is None:
+        repo = os.environ.get("OPENLEET_REPO") or os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPO
+    if token is None:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if api_root is None:
+        api_root = get_api_root()
+
+    release = resolve_release(repo, tag, token, api_root=api_root)
+    assets = {
+        asset["name"]: asset
+        for asset in release.get("assets", [])
+        if isinstance(asset, dict) and "name" in asset
+    }
+    checksums = read_checksums(assets, token)
+    feed = build_feed(repo, ref, release, checksums)
+
+    if output is not None:
+        output_path = Path(output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(feed, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        print(f"wrote {output_path} for {feed['latest']['tag']} ({len(checksums)} checksums)")
+
+    return feed
+
+
+def main(argv: list[str] | None = None) -> int:
+    default_api_root = (
+        os.environ.get("OPENLEET_GITHUB_API_URL")
+        or os.environ.get("GITHUB_API_URL")
+        or API_ROOT
+    )
+    default_output = os.environ.get("OPENLEET_VERSION_JSON") or os.environ.get("VERSION_JSON_PATH") or "version.json"
+    default_repo = os.environ.get("OPENLEET_REPO") or os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPO
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub repository (owner/name)")
+    parser.add_argument("--repo", default=default_repo, help="GitHub repository (owner/name)")
     parser.add_argument("--ref", default=DEFAULT_REF, help="branch used in raw/documentation links")
     parser.add_argument("--tag", help="release tag to encode (default: latest published release)")
-    parser.add_argument("--output", default="version.json", help="output path")
-    args = parser.parse_args()
+    parser.add_argument("--output", default=default_output, help="output path")
+    parser.add_argument("--api-root", default=default_api_root, help="GitHub API base URL (default: https://api.github.com)")
+    args = parser.parse_args(argv)
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    release = resolve_release(args.repo, args.tag, token)
-    assets = {asset["name"]: asset for asset in release.get("assets", [])}
-    checksums = read_checksums(assets, token)
-    feed = build_feed(args.repo, args.ref, release, checksums)
-
-    output = Path(args.output)
-    output.write_text(
-        json.dumps(feed, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
+    generate(
+        repo=args.repo,
+        ref=args.ref,
+        tag=args.tag,
+        output=args.output,
+        token=token,
+        api_root=args.api_root,
     )
-    print(f"wrote {output} for {feed['latest']['tag']} ({len(checksums)} checksums)")
     return 0
 
 
