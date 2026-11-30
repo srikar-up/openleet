@@ -4,11 +4,13 @@ import "time"
 
 // Runtime describes a discovered language toolchain on the host.
 type Runtime struct {
-	Language   string `json:"language"`
-	Available  bool   `json:"available"`
-	ExecPath   string `json:"exec_path"`
-	Version    string `json:"version"`
-	RawVersion string `json:"raw_version"`
+	Language     string   `json:"language"`
+	Available    bool     `json:"available"`
+	ExecPath     string   `json:"exec_path"`
+	LauncherPath string   `json:"launcher_path,omitempty"`
+	Version      string   `json:"version"`
+	RawVersion   string   `json:"raw_version"`
+	Missing      []string `json:"missing,omitempty"`
 }
 
 // HarnessTestCase is a single result row emitted by the harness.

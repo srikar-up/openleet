@@ -151,7 +151,7 @@ func NewAppModel(cfg *config.Config, storageMgr storage.Manager) AppModel {
 	if cfg != nil {
 		settings.EnsureDefaults(cfg)
 	}
-	detector := runner.NewDetector()
+	detector := detectorFromConfig(cfg)
 	exec := runner.NewExecutor(detector, time.Duration(cfg.ExecutionTimeout)*time.Second)
 
 	localProvider, cloudProvider := buildCoachProviders(cfg)
@@ -297,20 +297,36 @@ func (m *AppModel) applyRuntimeSettings() {
 	}
 
 	if m.executor != nil {
-		detector := runner.NewDetector()
-		if path := settings.Value(m.config, settings.Field{ID: "runner.python_path", Default: "python"}); path != "" {
-			detector.SetExecutable("python", path)
-		}
-		if path := settings.Value(m.config, settings.Field{ID: "runner.go_path", Default: "go"}); path != "" {
-			detector.SetExecutable("go", path)
-		}
-		m.executor.SetDetector(detector)
+		m.executor.SetDetector(detectorFromConfig(m.config))
 		timeout := m.config.ExecutionTimeout
 		if timeout <= 0 {
 			timeout = 5
 		}
 		m.executor.SetTimeout(time.Duration(timeout) * time.Second)
 	}
+}
+
+// detectorFromConfig builds the host detector from configured toolchain paths.
+// Only customized values become authoritative overrides; stored schema defaults
+// ("python", "go", "javac", "java", "g++") leave normal discovery intact.
+func detectorFromConfig(cfg *config.Config) *runner.Detector {
+	detector := runner.NewDetector()
+	if cfg == nil || cfg.Settings == nil {
+		return detector
+	}
+	apply := func(key, defaultValue string, set func(string)) {
+		value := strings.TrimSpace(cfg.Settings[key])
+		if value == "" || value == defaultValue {
+			return
+		}
+		set(value)
+	}
+	apply("runner.python_path", "python", func(path string) { detector.SetExecutable("python", path) })
+	apply("runner.go_path", "go", func(path string) { detector.SetExecutable("go", path) })
+	apply("runner.javac_path", "javac", func(path string) { detector.SetExecutable("java", path) })
+	apply("runner.java_path", "java", func(path string) { detector.SetLauncherExecutable("java", path) })
+	apply("runner.cpp_path", "g++", func(path string) { detector.SetExecutable("cpp", path) })
+	return detector
 }
 
 // requestQuit honours the general.confirm_quit preference. The first quit
