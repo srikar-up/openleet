@@ -11,6 +11,7 @@ import (
 
 	"openleet/internal/config"
 	"openleet/internal/model"
+	"openleet/internal/termimg"
 	"openleet/internal/ui/theme"
 	"openleet/internal/ui/uikit"
 )
@@ -33,6 +34,11 @@ type Model struct {
 	workingDir    string
 	statusMessage string
 	pal           theme.Palette
+
+	logoBlock       termimg.Block
+	logoBlockSet    bool
+	logoError       string
+	imageSuppressed bool
 }
 
 // New constructs an initialized Home model.
@@ -83,6 +89,108 @@ func computeCardWidth(termWidth int) int {
 		w = 34
 	}
 	return w
+}
+
+// LogoBox returns the maximum cell rectangle the Home image may occupy.
+func (m Model) LogoBox() (int, int) {
+	cols := m.width * 35 / 100
+	if cols < 20 {
+		cols = 20
+	}
+	if cols > 48 {
+		cols = 48
+	}
+	if m.width > 4 && cols > m.width-4 {
+		cols = m.width - 4
+	}
+	if cols < 8 {
+		cols = 8
+	}
+	rows := 8
+	if m.height > 0 && rows > m.height/3 {
+		rows = m.height / 3
+	}
+	if rows < 3 {
+		rows = 3
+	}
+	return cols, rows
+}
+
+// SetLogoBlock installs a rendered terminal image block.
+func (m *Model) SetLogoBlock(block termimg.Block) {
+	if block.Text == "" || block.Cols < 1 || block.Rows < 1 {
+		m.logoBlock = termimg.Block{}
+		m.logoBlockSet = false
+		return
+	}
+	m.logoBlock = block
+	m.logoBlockSet = true
+	m.logoError = ""
+}
+
+// SetLogoUnavailable records an image failure and keeps the wordmark.
+func (m *Model) SetLogoUnavailable(err error) {
+	m.logoBlock = termimg.Block{}
+	m.logoBlockSet = false
+	if err != nil {
+		m.logoError = err.Error()
+	}
+}
+
+// SetImageSuppressed hides native/block content while a modal or toast owns
+// the frame. The rendered block is retained for fast resumption.
+func (m *Model) SetImageSuppressed(suppressed bool) { m.imageSuppressed = suppressed }
+
+// ImageSuppressed reports whether block content is currently hidden.
+func (m Model) ImageSuppressed() bool { return m.imageSuppressed }
+
+// LogoError returns the last image failure, if any.
+func (m Model) LogoError() string { return m.logoError }
+
+func (m Model) logoText() string {
+	if m.logoBlockSet && !m.imageSuppressed && strings.TrimSpace(m.logoBlock.Text) != "" {
+		return m.logoBlock.Text
+	}
+	return RenderLogo(m.pal.Text, m.pal.Accent, m.pal.Background, m.width)
+}
+
+type homeLayout struct {
+	stack   string
+	logoH   int
+	cardTop int
+	cardH   int
+	stackH  int
+}
+
+// centerLayout builds the centered Home stack once. View and mouse hit testing
+// consume the same logo/card geometry, so the card target cannot drift.
+func (m Model) centerLayout() homeLayout {
+	cardW := computeCardWidth(m.width)
+	cardInnerW := cardW - 4
+	if cardInnerW < 20 {
+		cardInnerW = 20
+	}
+	logo := m.logoText()
+	pillsLine := m.metaLine(cardInnerW)
+	promptLine := m.input.View()
+	innerCardContent := lipgloss.JoinVertical(lipgloss.Left, promptLine, "", pillsLine)
+	cardStyle := lipgloss.NewStyle().
+		Width(cardW).
+		Background(m.pal.Surface).
+		Border(lipgloss.NormalBorder(), false, false, false, true).
+		BorderForeground(m.pal.Accent).
+		Padding(1, 2)
+	inputCard := cardStyle.Render(innerCardContent)
+
+	parts := []string{logo, "", inputCard}
+	if stats := m.miniStatsLine(cardW); stats != "" {
+		parts = append(parts, "", lipgloss.PlaceHorizontal(cardW, lipgloss.Center, stats))
+	}
+	stack := lipgloss.JoinVertical(lipgloss.Center, parts...)
+	logoH := lipgloss.Height(logo)
+	cardTop := logoH + 1
+	cardH := lipgloss.Height(inputCard)
+	return homeLayout{stack: stack, logoH: logoH, cardTop: cardTop, cardH: cardH, stackH: lipgloss.Height(stack)}
 }
 
 // metaLine renders the session metadata shown under the prompt.
@@ -275,7 +383,10 @@ func (m Model) Update(msg tea.Msg) (Model, tea.Cmd) {
 				return m, nil
 			}
 
-			availableBodyHeight := m.height - 1
+			availableBodyHeight := m.height
+			if availableBodyHeight < 5 {
+				availableBodyHeight = 5
+			}
 			if m.isPaletteOpen {
 				panel := m.searchPanel()
 				panelH := lipgloss.Height(panel)
@@ -317,15 +428,13 @@ func (m Model) Update(msg tea.Msg) (Model, tea.Cmd) {
 				return m, nil
 			}
 
-			logoH := 7
-			cardH := 5
-			totalStackH := logoH + 1 + cardH
-			startY := (availableBodyHeight - totalStackH) / 2
+			layout := m.centerLayout()
+			startY := (availableBodyHeight - layout.stackH) / 2
 			if startY < 0 {
 				startY = 0
 			}
-			cardStartY := startY + logoH + 1
-			cardEndY := cardStartY + cardH
+			cardStartY := startY + layout.cardTop
+			cardEndY := cardStartY + layout.cardH - 1
 			if msg.Y >= cardStartY && msg.Y <= cardEndY {
 				m.input.Focus()
 				val := strings.TrimSpace(m.input.Value())
@@ -418,52 +527,13 @@ func (m Model) View() string {
 		return "Initializing OpenLeet..."
 	}
 
-	cardW := computeCardWidth(m.width)
-	cardInnerW := cardW - 4
-	if cardInnerW < 20 {
-		cardInnerW = 20
-	}
-
-	// 1. Logo
-	logo := RenderLogo(m.pal.Text, m.pal.Accent, m.pal.Background, m.width)
-
-	// 2. Metadata Pills Row (OpenCode clean text style, zero emoji line-wrapping)
-	pillsLine := m.metaLine(cardInnerW)
-
-	// 3. Input card content
-	promptLine := m.input.View()
-
-	innerCardContent := lipgloss.JoinVertical(
-		lipgloss.Left,
-		promptLine,
-		"",
-		pillsLine,
-	)
-
-	// Left vertical accent bar, tinted by the active theme.
-	cardStyle := lipgloss.NewStyle().
-		Width(cardW).
-		Background(m.pal.Surface).
-		Border(lipgloss.NormalBorder(), false, false, false, true).
-		BorderForeground(m.pal.Accent).
-		Padding(1, 2)
-
-	inputCard := cardStyle.Render(innerCardContent)
-
 	// 4. Problem search panel (if open). The logo is intentionally hidden so the
 	// search panel becomes the hero surface.
 	var centerStack string
 	if m.isPaletteOpen {
 		centerStack = m.searchPanel()
 	} else {
-		parts := []string{logo, "", inputCard}
-		// The mini stats sit one blank row under the search box, centered on
-		// the box width rather than the terminal. They are omitted entirely
-		// when there is no streak and nothing solved.
-		if stats := m.miniStatsLine(cardW); stats != "" {
-			parts = append(parts, "", lipgloss.PlaceHorizontal(cardW, lipgloss.Center, stats))
-		}
-		centerStack = lipgloss.JoinVertical(lipgloss.Center, parts...)
+		centerStack = m.centerLayout().stack
 	}
 
 	// 6. Page assembly. The app chrome (breadcrumb bar, footer bar) lives at

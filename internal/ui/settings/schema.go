@@ -113,6 +113,12 @@ func Fields() []Field {
 		{ID: "appearance.icons", Section: SectionAppearance, Card: "Interface", Label: "Icons",
 			Help: "Auto detects Unicode support; On forces icons; Off keeps text labels only.", Kind: KindSelect, Default: "auto",
 			Options: []Option{{"auto", "Auto"}, {"on", "On"}, {"off", "Off"}}},
+		{ID: "appearance.images", Section: SectionAppearance, Card: "Interface", Label: "Home images",
+			Help: "Terminal graphics protocol for the Home logo. Auto detects; Off keeps the wordmark.", Kind: KindSelect, Default: "auto",
+			Options: []Option{
+				{"auto", "Auto"}, {"off", "Off"}, {"kitty", "Kitty"}, {"iterm2", "iTerm2"},
+				{"sixel", "Sixel"}, {"halfblock", "Half-block"}, {"ascii", "ASCII"},
+			}},
 
 		// EDITOR
 		{ID: "editor.tab_width", Section: SectionEditor, Card: "Typography", Label: "Tab width",

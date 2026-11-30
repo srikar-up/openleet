@@ -28,3 +28,17 @@ func TestResolveStartViewFlagWins(t *testing.T) {
 		t.Fatalf("explicit flag start view = %q, want roadmap", got)
 	}
 }
+
+func TestParseImagesFlag(t *testing.T) {
+	if mode, err := parseImagesFlag(""); err != nil || mode != "" {
+		t.Fatalf("empty images flag = %q, %v", mode, err)
+	}
+	for _, value := range []string{"auto", "off", "kitty", "iterm2", "sixel", "halfblock", "ascii"} {
+		if mode, err := parseImagesFlag(value); err != nil || string(mode) != value {
+			t.Fatalf("parseImagesFlag(%q) = %q, %v", value, mode, err)
+		}
+	}
+	if _, err := parseImagesFlag("telepathy"); err == nil {
+		t.Fatal("expected invalid image mode error")
+	}
+}

@@ -60,6 +60,25 @@ func TestToolchainDetectorUsesConfiguredPathsWithoutFallback(t *testing.T) {
 	}
 }
 
+func TestHomeImagesSettingOptions(t *testing.T) {
+	field, ok := fieldByID("appearance.images")
+	if !ok {
+		t.Fatal("appearance.images field missing")
+	}
+	if field.Default != "auto" || field.Card != "Interface" || field.Kind != KindSelect {
+		t.Fatalf("unexpected image field: %+v", field)
+	}
+	want := []string{"auto", "off", "kitty", "iterm2", "sixel", "halfblock", "ascii"}
+	if len(field.Options) != len(want) {
+		t.Fatalf("options = %#v", field.Options)
+	}
+	for index, value := range want {
+		if field.Options[index].Value != value {
+			t.Fatalf("option %d = %q, want %q", index, field.Options[index].Value, value)
+		}
+	}
+}
+
 func TestRunnerSectionRendersPartialJavaAndMissingCpp(t *testing.T) {
 	for _, size := range []struct{ width, height int }{{100, 30}, {120, 40}} {
 		m := testModel(t, size.width, size.height)

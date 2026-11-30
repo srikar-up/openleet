@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"image/color"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -17,6 +18,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
+	"openleet/assets"
 	"openleet/internal/coach"
 	"openleet/internal/config"
 	"openleet/internal/eventbus"
@@ -24,6 +26,7 @@ import (
 	"openleet/internal/network"
 	"openleet/internal/runner"
 	"openleet/internal/storage"
+	"openleet/internal/termimg"
 	"openleet/internal/ui/home"
 	"openleet/internal/ui/mapview"
 	"openleet/internal/ui/settings"
@@ -92,6 +95,17 @@ type AppModel struct {
 	updateVersion    string
 	toastHoverID     int
 	quitToastID      int
+
+	// Terminal logo image state. Source decode and block rendering happen only
+	// inside typed tea.Cmds; View never reads files or renders images.
+	brandSource    *termimg.Source
+	imageMode      termimg.Mode
+	imageOverride  termimg.Mode
+	imageRequestID uint64
+	imageKey       string
+	imageBlock     termimg.Block
+	imageCleanup   string
+	imageCache     *termimg.Cache
 
 	// Top-bar focus and hover state for the Settings button and account chip.
 	topBarFocus   topBarTarget
@@ -245,6 +259,8 @@ func NewAppModel(cfg *config.Config, storageMgr storage.Manager) AppModel {
 		streams:        newCoachStreams(),
 		coachMgr:       coachMgr,
 		openBrowser:    network.OpenBrowser,
+		imageMode:      imageModeFromConfig(cfg),
+		imageCache:     termimg.NewCache(16),
 	}.withModalPause()
 }
 
@@ -333,6 +349,12 @@ func (m *AppModel) applyRuntimeSettings() {
 	m.applyPaletteColors(paletteFromConfig(m.config))
 	m.workspace.SetEditorOptions(editorOptionsFromConfig(m.config))
 	m.applyCoachOptions()
+	if m.imageOverride == "" {
+		if mode := imageModeFromConfig(m.config); mode != m.imageMode {
+			m.imageMode = mode
+			m.imageKey = ""
+		}
+	}
 
 	if lang := settings.Value(m.config, settings.Field{ID: "editor.default_language", Default: "python"}); lang != "" {
 		m.config.DefaultLanguage = lang
@@ -506,6 +528,134 @@ func (m AppModel) settingsContentHeight() int {
 		height = 1
 	}
 	return height
+}
+
+// imageModeFromConfig resolves the persisted appearance.images preference.
+func imageModeFromConfig(cfg *config.Config) termimg.Mode {
+	mode, err := termimg.ParseMode(settings.Value(cfg, settings.Field{ID: "appearance.images", Default: "auto"}))
+	if err != nil {
+		return termimg.ModeAuto
+	}
+	return mode
+}
+
+// SetImagesMode applies a per-run CLI override without persisting it.
+func (m *AppModel) SetImagesMode(value string) error {
+	mode, err := termimg.ParseMode(value)
+	if err != nil {
+		return err
+	}
+	m.imageOverride = mode
+	m.imageMode = mode
+	m.imageKey = ""
+	return nil
+}
+
+func (m AppModel) imageCapabilities() termimg.Capabilities {
+	term := os.Getenv("TERM")
+	return termimg.Capabilities{
+		TERM:        term,
+		TermProgram: os.Getenv("TERM_PROGRAM"),
+		KittyWindow: os.Getenv("KITTY_WINDOW_ID"),
+		Tmux:        os.Getenv("TMUX") != "",
+		Unicode:     !strings.EqualFold(term, "dumb"),
+	}
+}
+
+func paletteBackgroundColor(pal theme.Palette) color.Color {
+	value := strings.TrimPrefix(strings.TrimSpace(pal.Background.Dark), "#")
+	if len(value) != 6 {
+		return color.RGBA{A: 255}
+	}
+	parsed, err := strconv.ParseUint(value, 16, 32)
+	if err != nil {
+		return color.RGBA{A: 255}
+	}
+	return color.RGBA{R: uint8(parsed >> 16), G: uint8(parsed >> 8), B: uint8(parsed), A: 255}
+}
+
+type brandSourceMsg struct {
+	Source *termimg.Source
+	Err    error
+}
+
+type brandRenderedMsg struct {
+	RequestID uint64
+	Key       string
+	Block     termimg.Block
+	Err       error
+}
+
+func (m AppModel) loadBrandSourceCmd() tea.Cmd {
+	return func() tea.Msg {
+		data, err := assets.BrandFS.ReadFile("brand/openleet.png")
+		if err != nil {
+			return brandSourceMsg{Err: err}
+		}
+		source, err := termimg.DecodeSource("brand.openleet", data)
+		return brandSourceMsg{Source: source, Err: err}
+	}
+}
+
+func (m *AppModel) requestHomeImageCmd() tea.Cmd {
+	if m == nil || m.brandSource == nil || m.currentView != ViewHome || m.homeView.ImageSuppressed() {
+		return nil
+	}
+	mode := m.imageMode
+	if mode == "" {
+		mode = imageModeFromConfig(m.config)
+	}
+	if mode == termimg.ModeOff {
+		m.homeView.SetLogoUnavailable(nil)
+		return nil
+	}
+	caps := m.imageCapabilities()
+	caps.Explicit = mode
+	resolved := termimg.DetectMode(caps)
+	cols, rows := m.homeView.LogoBox()
+	background := paletteBackgroundColor(m.palette)
+	key := fmt.Sprintf("%s|%d|%d|%d|%d|%v", resolved, cols, rows, m.width, m.height, background)
+	if key == m.imageKey {
+		return nil
+	}
+	m.imageKey = key
+	m.imageRequestID++
+	requestID := m.imageRequestID
+	source := m.brandSource
+	cache := m.imageCache
+	return func() tea.Msg {
+		if cache == nil {
+			cache = termimg.NewCache(4)
+		}
+		block, err := cache.Render(source, resolved, termimg.Options{
+			Cols: cols, Rows: rows, Background: background, Caps: caps,
+		})
+		return brandRenderedMsg{RequestID: requestID, Key: key, Block: block, Err: err}
+	}
+}
+
+// syncHomeImage suppresses native Home imagery under overlays, emits targeted
+// Kitty cleanup when needed, and requests a fresh render when uncovered.
+func (m *AppModel) syncHomeImage() tea.Cmd {
+	if m == nil {
+		return nil
+	}
+	covered := m.currentView != ViewHome || m.hasModal() ||
+		(m.notifier != nil && len(m.notifier.Visible()) > 0)
+	if covered {
+		if !m.homeView.ImageSuppressed() {
+			m.homeView.SetImageSuppressed(true)
+			if m.imageBlock.Native && m.imageBlock.Mode == termimg.ModeKitty && m.brandSource != nil {
+				m.imageCleanup = termimg.KittyCleanup(m.brandSource.ID)
+			}
+		}
+		return nil
+	}
+	if m.homeView.ImageSuppressed() {
+		m.homeView.SetImageSuppressed(false)
+		m.imageKey = ""
+	}
+	return m.requestHomeImageCmd()
 }
 
 // openSettings switches to Settings and remembers which screen should receive
@@ -1155,6 +1305,7 @@ func (m AppModel) Init() tea.Cmd {
 		m.loadProblemsCmd(),
 		m.homeView.Init(),
 		m.restoreSessionCmd(),
+		m.loadBrandSourceCmd(),
 	}
 	if m.identity != nil && m.identity.Err != nil {
 		cmds = append(cmds, m.notify(toast.Error, "Local identity unavailable",
@@ -1230,6 +1381,9 @@ func (m AppModel) Update(msg tea.Msg) (result tea.Model, cmd tea.Cmd) {
 	defer func() {
 		if app, ok := result.(AppModel); ok {
 			app.syncModalPause()
+			if imageCmd := app.syncHomeImage(); imageCmd != nil {
+				cmd = tea.Batch(cmd, imageCmd)
+			}
 			result = app
 		}
 	}()
@@ -1278,6 +1432,27 @@ func (m AppModel) Update(msg tea.Msg) (result tea.Model, cmd tea.Cmd) {
 		m.quick.palette.SetSize(msg.Width, msg.Height)
 		m.quick.dialog.SetSize(msg.Width, msg.Height)
 		return m, tea.Batch(homeCmd, mapCmd, wsCmd)
+
+	case brandSourceMsg:
+		if msg.Err != nil {
+			m.homeView.SetLogoUnavailable(msg.Err)
+			return m, m.notify(toast.Warning, "Logo image unavailable", msg.Err.Error(), toast.Options{})
+		}
+		m.brandSource = msg.Source
+		return m, m.requestHomeImageCmd()
+
+	case brandRenderedMsg:
+		if msg.RequestID != m.imageRequestID || msg.Key != m.imageKey {
+			return m, nil // stale resize/mode result
+		}
+		if msg.Err != nil {
+			m.homeView.SetLogoUnavailable(msg.Err)
+			return m, m.notify(toast.Warning, "Logo render unavailable", msg.Err.Error(), toast.Options{})
+		}
+		m.imageBlock = msg.Block
+		m.imageCleanup = ""
+		m.homeView.SetLogoBlock(msg.Block)
+		return m, nil
 
 	case UserStateLoadedMsg:
 		if msg.LocalID != "" && msg.LocalID != m.localID {
@@ -1340,8 +1515,9 @@ func (m AppModel) Update(msg tea.Msg) (result tea.Model, cmd tea.Cmd) {
 		}
 		m.currentView = returnView
 		m.settingsReturn = ViewHome
+		imageCmd := m.requestHomeImageCmd()
 		saved := m.notify(toast.Success, "Settings saved", "Preferences are up to date.", toast.Options{})
-		return m, tea.Batch(languageCmd, languageNotice, saved)
+		return m, tea.Batch(languageCmd, languageNotice, saved, imageCmd)
 
 	case settings.PreviewThemeMsg:
 		if pal, ok := theme.Get(msg.Name); ok {
@@ -1363,10 +1539,11 @@ func (m AppModel) Update(msg tea.Msg) (result tea.Model, cmd tea.Cmd) {
 		m.applyRuntimeSettings()
 		var cmd tea.Cmd
 		m.settingsView, cmd = m.settingsView.Update(msg)
+		imageCmd := m.requestHomeImageCmd()
 		if msg.Err != nil {
-			return m, tea.Batch(cmd, m.notify(toast.Error, "Settings not saved", msg.Err.Error(), toast.Options{}))
+			return m, tea.Batch(cmd, imageCmd, m.notify(toast.Error, "Settings not saved", msg.Err.Error(), toast.Options{}))
 		}
-		return m, tea.Batch(cmd, m.notify(toast.Success, "Settings saved", "Preferences are up to date.", toast.Options{}))
+		return m, tea.Batch(cmd, imageCmd, m.notify(toast.Success, "Settings saved", "Preferences are up to date.", toast.Options{}))
 
 	case settings.ProviderTestMsg:
 		var cmd tea.Cmd
@@ -2363,7 +2540,11 @@ func (m AppModel) View() string {
 		output = m.overlayAccountMenu(output)
 	}
 
-	return fitToGrid(output, canvas.Width, canvas.Height)
+	frame := fitToGrid(output, canvas.Width, canvas.Height)
+	if m.currentView == ViewHome && m.imageCleanup != "" {
+		frame += m.imageCleanup
+	}
+	return frame
 }
 
 // fitToGrid forces the frame onto the exact terminal grid: extra rows and cells

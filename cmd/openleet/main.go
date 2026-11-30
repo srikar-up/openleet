@@ -12,6 +12,7 @@ import (
 	"openleet/internal/config"
 	"openleet/internal/eventbus"
 	"openleet/internal/storage"
+	"openleet/internal/termimg"
 	"openleet/internal/ui"
 	"openleet/internal/ui/settings"
 	"openleet/internal/ui/theme"
@@ -29,13 +30,30 @@ func resolveStartView(flagValue string, cfg *config.Config) string {
 	))
 }
 
+// parseImagesFlag validates a --images override. An empty flag means no
+// per-run override; auto remains a valid explicit override.
+func parseImagesFlag(value string) (termimg.Mode, error) {
+	if strings.TrimSpace(value) == "" {
+		return "", nil
+	}
+	return termimg.ParseMode(value)
+}
+
 func main() {
 	view := flag.String("view", "", "initial screen: home, roadmap, solve, stats or settings (default: general.startup setting)")
 	settingsSection := flag.String("settings-section", "", "settings category to open: general, appearance, ai, data, ...")
 	themeName := flag.String("theme", "", "override the configured theme for this run")
+	imagesMode := flag.String("images", "", "Home logo images: auto, off, kitty, iterm2, sixel, halfblock or ascii")
 	listThemes := flag.Bool("list-themes", false, "print available themes and exit")
 	showVersion := flag.Bool("version", false, "print the version and exit")
 	flag.Parse()
+
+	if *imagesMode != "" {
+		if _, err := parseImagesFlag(*imagesMode); err != nil {
+			fmt.Fprintf(os.Stderr, "Unknown image mode %q. Available: auto, off, kitty, iterm2, sixel, halfblock, ascii\n", *imagesMode)
+			os.Exit(2)
+		}
+	}
 
 	if *showVersion {
 		fmt.Printf("OpenLeet %s\n", settings.BuildVersion)
@@ -94,6 +112,12 @@ func main() {
 	}
 
 	appModel := ui.NewAppModel(cfg, storageMgr)
+	if *imagesMode != "" {
+		if err := appModel.SetImagesMode(*imagesMode); err != nil {
+			fmt.Fprintf(os.Stderr, "Unknown image mode: %v\n", err)
+			os.Exit(2)
+		}
+	}
 
 	// The event bus is the runtime pump between background producers (provider
 	// tokens, geometry probes, logs) and the Elm loop. Producers never touch

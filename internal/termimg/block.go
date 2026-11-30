@@ -150,7 +150,7 @@ func nativeFrame(cols, rows int, sequence string) string {
 	}
 	last := blank
 	last += "\x1b7" // save cursor at the final reserved row
-	last += "\r"
+	last += "\x1b[1G"
 	if rows > 1 {
 		last += fmt.Sprintf("\x1b[%dA", rows-1)
 	}
