@@ -96,7 +96,7 @@ The terminal is a deterministic character grid, so the UI is built like one.
 6. Support per-problem custom input/expected output.
 7. Clean temporary files.
 
-Formatting is language-aware: Python and Go have dedicated formatters; other
+Formatting is language-aware: Python and Go have dedicated formatters; Java and C++ currently rely on the editor buffer and compiler diagnostics.
 languages report that formatting is unsupported.
 
 ## Coach
@@ -148,7 +148,7 @@ languages report that formatting is unsupported.
 ## Claims you can make
 
 - "Local-first" — true: progress and code are stored locally; accounts optional.
-- "Runs your toolchain" — true: Python and Go on the host.
+- "Runs your toolchain" - true: Python, Go, Java, and C++ on the host.
 - "Streaming AI hints" — true for the supported providers.
 - "Encrypted key vault" — true: AES-256-GCM, user-derived key, mode 0600.
 - "Twelve themes with a contrast audit" — true.
@@ -157,7 +157,7 @@ languages report that formatting is unsupported.
 ## Claims to avoid
 
 - "Sandboxed execution" — the runner uses the host toolchain, not a sandbox.
-- "Supports every language" — only Python and Go execute.
+- "Supports every language" - only Python, Go, Java, and C++ execute.
 - "Automatic background sync" — sync is manual.
 - "OAuth device-code login" — not implemented.
 - "Web dashboard" — there is no web app.

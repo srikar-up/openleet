@@ -38,6 +38,18 @@ jobs:
       - name: Test Unix installer
         run: python3 scripts/test-installers.py
 
+      - name: Check offline problem generation
+        run: python3 scripts/generate-problems.py --check
+
+      - name: Validate problem catalog
+        run: python3 scripts/validate-problems.py --no-compile
+
+      - name: Test problem generator
+        run: python3 scripts/test_problemgen.py
+
+      - name: Check seed manifest
+        run: python3 scripts/update-seed-manifest.py --check
+
       - name: Check formatting
         run: test -z "$(gofmt -l .)"
 

@@ -157,6 +157,37 @@ def validate_fixtures(problem: dict, folder: str) -> None:
     ok(f"{folder}: {len(public)} public + {len(hidden)} hidden fixtures validated")
 
 
+def grind_difficulty_errors(problems: dict[str, dict]) -> list[str]:
+    expected = {"Easy": 24, "Medium": 42, "Hard": 9}
+    counts = {"Easy": 0, "Medium": 0, "Hard": 0}
+    ids: dict[str, list[str]] = {"Easy": [], "Medium": [], "Hard": []}
+    for folder, problem in problems.items():
+        problem_id = str(problem.get("id", ""))
+        collection = problem.get("collection")
+        if not collection:
+            collection = "extra" if problem_id.lstrip("0") in {"7", "8", "10", "12"} else "grind75"
+        if collection != "grind75":
+            continue
+        difficulty = str(problem.get("difficulty", ""))
+        if difficulty not in counts:
+            continue
+        counts[difficulty] += 1
+        ids[difficulty].append(problem_id)
+    if counts == expected:
+        return []
+    messages = [
+        "Grind75 difficulty counts = %d Easy / %d Medium / %d Hard; want %d / %d / %d"
+        % (counts["Easy"], counts["Medium"], counts["Hard"], expected["Easy"], expected["Medium"], expected["Hard"])
+    ]
+    for difficulty in ("Easy", "Medium", "Hard"):
+        if counts[difficulty] != expected[difficulty]:
+            messages.append(
+                "  %s IDs (%d): %s"
+                % (difficulty, counts[difficulty], ", ".join(sorted(ids[difficulty])))
+            )
+    return messages
+
+
 def check_identity(problems: dict[str, dict]) -> list[str]:
     """Return duplicate-id/slug and folder mismatch diagnostics."""
     problems_found: list[str] = []
@@ -347,6 +378,8 @@ def main() -> int:
         fail(f"catalog: expected 75 Grind75 problems, found {grind_count}")
     if extra_count != 4:
         fail(f"catalog: expected 4 extras, found {extra_count}")
+    for message in grind_difficulty_errors(all_problems):
+        fail(message)
     for message in check_identity(all_problems):
         fail(message)
 
@@ -411,6 +444,7 @@ def main() -> int:
             print("  - " + message, file=sys.stderr)
         return 1
     print(f"catalog valid: {len(folders)} folders, {grind_count} Grind75, {extra_count} extras")
+    print("grind difficulty: 24 Easy / 42 Medium / 9 Hard")
     print(f"fixtures: {sum(len(p.get('test_cases', [])) for p in all_problems.values())} total")
     print(f"checks: {len(checks)}")
     return 0

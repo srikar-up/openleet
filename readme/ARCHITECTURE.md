@@ -197,6 +197,24 @@ Benefits:
 
 The AI integration picker is a modal layered above the Settings canvas. It uses the same exact-grid overlay helpers as the auth and confirmation dialogs.
 
+## Problem catalog
+
+The embedded catalog is deterministic and offline:
+
+- 79 folders: 75 Grind75 (24 Easy / 42 Medium / 9 Hard) and four extras.
+- `assets/problems/<id>_<slug>/problem.json` uses schema version 2 with typed
+  signatures, entrypoints, drivers, comparators, examples, constraints, public
+  tests, and hidden tests.
+- `tools/problemgen` holds the manifest, cached source metadata, and trusted
+  reference solutions. Generation and CI never call the network.
+- `scripts/generate-problems.py --check`, `validate-problems.py`,
+  `test_problemgen.py`, and `update-seed-manifest.py --check` gate catalog
+  drift, schema/content, duplicates, and seed hashes.
+- Storage extracts missing seed folders, hash-gates canonical upgrades, and
+  merges absent templates/metadata in memory so user edits survive.
+- Hidden fixtures execute but their input, expected, and actual values are
+  redacted from the workspace console and Coach prompts.
+
 ## Runner architecture
 
 ```text
@@ -218,12 +236,34 @@ exec.CommandContext with timeout
 ```
 
 - The runner does not bundle language runtimes.
-- Python discovery checks `python3` / `python` (and `py` on Windows).
-- Go is discovered through `go`.
-- Temporary directories are removed after execution.
+- Deterministic toolchain order: Python, Go, Java, C++.
+- Python checks `python3` / `python`; Go checks `go`.
+- Java requires both `javac` and `java`; a partial installation reports the exact missing component.
+- C++ checks `g++` / `clang++` and compiles with `-std=c++17`.
+- Configured paths are authoritative; an invalid explicit path never silently falls back.
+- Compilation and execution share one overall timeout and process-group cleanup.
+- Temporary directories are removed after success, compile failure, runtime failure, timeout, or cancellation.
+- Hidden fixtures execute but their input, expected, and actual values are redacted from the console and Coach prompts.
 - Formatting is language-specific:
   - Go: in-process `go/format`
   - Python: `ruff` or `black`, with a conservative fallback
+
+## Terminal image architecture
+
+`internal/termimg` owns PNG/JPEG/GIF decoding, mode detection, bounded render
+caching, and protocol output. App owns the embedded `termimg.Source` loaded from
+`assets.BrandFS`; Home owns only the current block and shared logo geometry.
+
+- Home requests renders through typed `tea.Cmd`s with a request ID, mode, and
+  cell geometry; stale results are discarded.
+- Native blocks reserve exact cells and use cursor save/relative-move/restore.
+- Modals, Settings modals, and visible toasts suppress native imagery and emit a
+  targeted Kitty image deletion.
+- Detection is conservative; tmux disables automatic native protocols.
+- Sixel auto-use requires positive cell metrics, which the app does not query
+  yet. Explicit Sixel falls back when metrics are unavailable.
+- Native protocols are unit/protocol-verified. Real-terminal manual receipts are
+  still required; VHS only proves layout, half-block, and ASCII output.
 
 ## Coach architecture
 

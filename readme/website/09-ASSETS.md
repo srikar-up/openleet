@@ -101,7 +101,7 @@ Use the screen name plus the concrete content. Keep it under ~140 characters.
 
 | File | Alt text |
 | :--- | :--- |
-| `home.webp` | `OpenLeet home screen with a centered wordmark, a problem search box, and a line reading 1d streak · 3/17 solved.` |
+| `home.webp` | `OpenLeet home screen with a centered wordmark, a problem search box, and a solved-count line. This capture predates the 79-problem catalog.` |
 | `home-light.webp` | `OpenLeet home screen in light mode on warm paper, with the same search box and progress line.` |
 | `roadmap.webp` | `OpenLeet roadmap with a topic rail, a winding grid of problem cards, and a problem inspector.` |
 | `roadmap-dracula.webp` | `OpenLeet roadmap in the Dracula palette.` |
@@ -126,7 +126,7 @@ Use the screen name plus the concrete content. Keep it under ~140 characters.
 | Page area | Asset | Notes |
 | :--- | :--- | :--- |
 | Hero | `readme/trailer.mp4` | Full width, native 16:9, controls; fall back to `roadmap.webp` |
-| Roadmap section | `roadmap.webp` | Full width, native 16:9, caption `Roadmap — DSA · 3/17 solved` |
+| Roadmap section | `roadmap.webp` | Full width, native 16:9, caption `Roadmap — DSA`; capture predates the 79-problem catalog |
 | Loop section | `solve.webp` | Right column on desktop, below on mobile |
 | Feature grid | `home.webp`, `stats.webp` | Optional; the grid works without images |
 | Screens band | home, roadmap, solve, stats | Horizontal scroll on mobile |
@@ -141,6 +141,8 @@ Use the screen name plus the concrete content. Keep it under ~140 characters.
 - On light pages, wrap dark screenshots in a 1px `border` with 4px inner padding.
 - No fake browser chrome, traffic lights, tilts, or perspective.
 - The WebP files are the source and the shipped format; keep the native dimensions.
+- The runtime Home logo is `assets/brand/openleet.png`; it lives outside the screenshot WebP tree and is embedded in the binary, not published as a screenshot asset.
+- Native terminal-image protocols need real-terminal manual receipts. VHS screenshots prove layout, half-block, and ASCII only.
 - If a platform needs PNG or JPEG, export a derivative without replacing the WebP source.
 - Set explicit `width`/`height` attributes to avoid layout shift.
 - Lazy-load everything below the hero.

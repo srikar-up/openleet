@@ -79,6 +79,33 @@ class CatalogCheckpointTests(unittest.TestCase):
                 self.assertTrue(problem["entrypoints"][language].strip())
 
 
+    def test_grind75_difficulty_counts(self) -> None:
+        problems = {}
+        for folder in (ROOT / "assets" / "problems").iterdir():
+            path = folder / "problem.json"
+            if folder.is_dir() and path.exists():
+                problems[folder.name] = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(validator.grind_difficulty_errors(problems), [])
+        grind_counts = {"Easy": 0, "Medium": 0, "Hard": 0}
+        for problem in problems.values():
+            problem_id = str(problem["id"])
+            collection = problem.get("collection") or ("extra" if problem_id.lstrip("0") in {"7", "8", "10", "12"} else "grind75")
+            if collection == "grind75":
+                grind_counts[problem["difficulty"]] += 1
+        self.assertEqual(grind_counts, {"Easy": 24, "Medium": 42, "Hard": 9})
+
+    def test_grind_difficulty_error_names_offending_ids(self) -> None:
+        problems = {}
+        for folder in (ROOT / "assets" / "problems").iterdir():
+            path = folder / "problem.json"
+            if folder.is_dir() and path.exists():
+                problems[folder.name] = json.loads(path.read_text(encoding="utf-8"))
+        problems["022_lowest_common_ancestor_of_a_binary_search_tree"]["difficulty"] = "Medium"
+        messages = "\n".join(validator.grind_difficulty_errors(problems))
+        self.assertIn("23 Easy / 43 Medium / 9 Hard", messages)
+        self.assertIn("022", messages)
+
+
 class ValidatorFailureTests(unittest.TestCase):
     def assert_fails(self, problem: dict, expected: str, folder: str = SAMPLE_FOLDER) -> None:
         validator.errors.clear()

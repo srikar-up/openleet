@@ -15,7 +15,7 @@ real runner, and a coach that asks better questions.
 ## Elevator pitch
 
 > OpenLeet turns your terminal into a DSA practice dojo. Open the roadmap, pick a
-> problem, run your Python or Go against real tests, and talk to a Socratic coach
+> problem, run your Python, Go, Java, or C++ against real tests, and talk to a Socratic coach
 > that hints instead of spoiling. Your progress stays on your machine unless you
 > choose to sync.
 
@@ -26,7 +26,7 @@ real runner, and a coach that asks better questions.
 | Interview candidates | Focused reps without tab sprawl | One screen from roadmap to tests |
 | Terminal power users | Tools that respect the keyboard | Every action has a shortcut |
 | CS students | A practice loop that teaches | Socratic hints, not answer dumps |
-| Backend / systems engineers | Their own toolchain | Runs Python and Go locally |
+| Backend / systems engineers | Their own toolchain | Runs Python, Go, Java, and C++ locally |
 | Privacy-minded users | Local-first by default | No account required; local vault |
 
 ### Jobs to be done
@@ -49,7 +49,7 @@ real runner, and a coach that asks better questions.
 
 1. **Actually local.** Progress, code buffers, layout, and settings live on disk.
    The app works offline with no account.
-2. **A real runner, not a sandbox demo.** It detects Python and Go on the host,
+2. **A real runner, not a sandbox demo.** It detects Python, Go, Java, and C++ on the host,
    injects a hidden harness, enforces a timeout, and cleans up the process tree.
 3. **Socratic by design.** The coach asks questions and points at the next idea.
    A "never send solution code" switch exists in Settings.
@@ -144,11 +144,11 @@ Rules:
 
 **Short (25 words):**
 > OpenLeet is a terminal-first DSA practice dojo with a Socratic AI coach, local
-> Python and Go execution, and a twelve-theme interface.
+> Python, Go, Java, and C++ execution, and a twelve-theme interface.
 
 **Medium (50 words):**
 > OpenLeet turns the terminal into a focused algorithm-practice workspace. Pick a
-> problem from a winding roadmap, write Python or Go in a three-pane editor, run
+> problem from a winding roadmap, write Python, Go, Java, or C++ in a three-pane editor, run
 > real tests against your own toolchain, and get Socratic hints from an AI coach
 > that asks instead of answering. Local-first and account-optional.
 
@@ -156,7 +156,7 @@ Rules:
 > OpenLeet is a terminal-first data-structures and algorithms practice dojo. It
 > keeps the problem statement, a syntax-highlighted editor, and the test console
 > on one surface, so the loop from reading to running never leaves the keyboard.
-> Solutions execute against the Python or Go toolchain already installed on your
+> Solutions execute against the Python, Go, Java, or C++ toolchain already installed on your
 > machine. When you get stuck, a Socratic coach streams questions and hints
 > instead of a full solution. Progress, notes, and layout stay local by default;
 > accounts and per-user cloud sync are optional. Twelve palettes, light and dark,

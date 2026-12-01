@@ -481,7 +481,10 @@ class TestVersionFeed(unittest.TestCase):
 
         self.assertIn("python3 scripts/test-version-feed.py", ci_yml)
         self.assertIn("python3 scripts/validate-version-json.py", ci_yml)
-        self.assertNotIn("generate-problems.py", ci_yml)
+        self.assertIn("python3 scripts/generate-problems.py --check", ci_yml)
+        self.assertIn("python3 scripts/validate-problems.py --no-compile", ci_yml)
+        self.assertIn("python3 scripts/test_problemgen.py", ci_yml)
+        self.assertIn("python3 scripts/update-seed-manifest.py --check", ci_yml)
         self.assertIn("contents: read", ci_yml)
 
     def test_validate_existing_version_json(self) -> None:

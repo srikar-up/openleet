@@ -29,8 +29,8 @@ design, content, and asset guidance for a public website.
 
 OpenLeet is a terminal-first data-structures and algorithms practice dojo with a
 Socratic AI coach. It runs in the terminal, keeps progress and code local by
-default, executes solutions against the host Python or Go toolchain, and guides
-the user with questions instead of dumping answers. It ships with 17 curated
+default, executes solutions against the host Python, Go, Java, or C++ toolchain, and guides
+the user with questions instead of dumping answers. It ships with 79 curated
 problems, a winding roadmap, a three-pane solve workspace, a streak/heatmap
 dashboard, 12 colour themes, optional encrypted AI providers, and optional
 Firebase account sync.
@@ -44,8 +44,8 @@ Firebase account sync.
 | Tagline | "A terminal-first DSA practice dojo with a Socratic AI coach." |
 | Platform | Windows, Linux, macOS (terminal) |
 | Built with | Go 1.27, Bubble Tea, Lip Gloss, Glamour |
-| Problem set | 17 curated problems across arrays, strings, DP, graphs, and CP |
-| Execution | Python and Go via the host toolchain |
+| Problem set | 79 curated problems: 75 Grind75 (24 Easy / 42 Medium / 9 Hard) plus four extras |
+| Execution | Python, Go, Java, and C++ via the host toolchain |
 | Accounts | Optional; the app is fully usable offline |
 | Themes | 12 palettes, 2 light + 10 dark |
 | Data | Local-first; encrypted provider keys; optional per-user sync |

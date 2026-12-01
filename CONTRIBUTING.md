@@ -14,7 +14,7 @@ Bubble Tea loop.
 ## Requirements
 
 - Go matching [`go.mod`](go.mod)
-- Optional: Python 3 and/or Go on the host for the runner
+- Optional: Python 3, Go, Java (`javac` + `java`), and C++ (`g++`/`clang++`) on the host for the runner
 - Optional: WSL, VHS, ttyd, ffmpeg, and Chrome for visual captures
 
 ## Build and test
@@ -25,6 +25,11 @@ cd openleet
 go build -o ./bin/openleet ./cmd/openleet
 go vet ./...
 go test ./... -count=1
+
+python3 scripts/generate-problems.py --check
+python3 scripts/validate-problems.py --no-compile
+python3 scripts/test_problemgen.py
+python3 scripts/update-seed-manifest.py --check
 ```
 
 On Windows:

@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- 79 offline problems: 75 Grind75 (24 Easy / 42 Medium / 9 Hard) plus four
+  extras, generated deterministically from a cached source catalog.
+- Typed multi-file host harnesses for Python, Go, Java, and C++. Java requires
+  both `javac` and `java`; C++ requires `g++` or `clang++`.
+- Settings → Toolchains diagnostics with compiler/launcher paths, versions, and
+  exact missing components.
+- Terminal-aware Home logo images: Kitty, iTerm2, Sixel, half-block, ASCII, and
+  `off`, plus `--images` and `appearance.images`.
+- Root modal ownership, Settings paging/cache, and hidden-fixture redaction.
+
+### Verification
+
+- Offline generator/validator/seed gates run in CI.
+- Native image protocols are unit/protocol-verified; real-terminal manual
+  receipts remain required. VHS proves layout, half-block, and ASCII only.
+
 ## 2026-11-08 — v0.5.0-beta
 
 The first public beta.

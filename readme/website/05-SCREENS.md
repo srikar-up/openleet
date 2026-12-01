@@ -56,10 +56,10 @@ breadcrumb text changes.
 │                                                              │
 │        ┌──────────────────────────────────────────────┐      │
 │        │ > Search problems, practice, or type / …     │      │
-│        │ Coach · Python · 17 Problems · Local          │      │
+│        │ Coach · Python · 79 Problems · Local          │      │
 │        └──────────────────────────────────────────────┘      │
 │                                                              │
-│                 1d streak · 3/17 solved                      │
+│                 1d streak · 3/79 solved                      │
 │                                                              │
 │ cwd                                      ctrl+p commands  F3 stats  ? help │
 └──────────────────────────────────────────────────────────────┘
@@ -73,9 +73,9 @@ breadcrumb text changes.
 3. **Search card** — one input line with a `>` prompt, then a context line:
    coach status, language, total problem count, and runner mode.
 4. **Mini stats** — one blank row under the box, centered on the card width:
-   `1d streak · 3/17 solved`. Numbers use `text`; labels and the `·` separator
+   `1d streak · 3/79 solved`. Numbers use `text`; labels and the `·` separator
    use `text_dim`. No icon. Hidden when the streak is 0 and nothing is solved;
-   shows only `3/17 solved` when the streak is 0; shortens to `1d · 3/17` if the
+   shows only `3/79 solved` when the streak is 0; shortens to `1d · 3/79` if the
    card is too narrow.
 5. **Footer** — cwd and three hints.
 
@@ -104,7 +104,7 @@ problem.
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ home›roadmap                                              Settings   Log in │
 │                                                                             │
-│  DSA       ┌ OPENLEET/DSA [██████████░░░░░░░░] 3/17 solved  .50% ┐          │
+│  DSA       ┌ OPENLEET/DSA [██████████░░░░░░░░] 3/79 solved  .50% ┐          │
 │  CP        │                                                     │          │
 │  DP        │   [1] two sum        [2] valid parens      [3] merge │  Problem │
 │  ARRAY     │        ✓                    ✓                       │  inspector│
@@ -203,7 +203,7 @@ unsupported language, provider stream open/streaming/error.
 │ openleet / stats                              Jan — Nov 2026  │
 │                                                              │
 │                     OPEN ██████                              │
-│                        3/17                                  │
+│                        3/79                                  │
 │                       SOLVED                                 │
 │                                                              │
 │   Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov                │
@@ -223,7 +223,7 @@ unsupported language, provider stream open/streaming/error.
 **Zones**
 
 1. **Header** — `openleet / stats` and the current month range.
-2. **Wordmark + solved counter** — large `3/17` over `SOLVED`.
+2. **Wordmark + solved counter** — large `3/79` over `SOLVED`.
 3. **Heatmap** — 12-month grid, Monday–Sunday rows, heat tokens from
    `heat_low` to `heat_high`, legend `less → more`.
 4. **Summary row** — best streak, active days, sessions.
@@ -348,6 +348,6 @@ span runs the action. Toasts never overlap the header or the footer hints.
 | < 100 × 30 | The app shows `Terminal too small` and the minimum size |
 
 The Home mini stats stay under the search box at every size; they shorten to
-`1d · 3/17` only if the card cannot fit the full line. The website can echo the
+`1d · 3/79` only if the card cannot fit the full line. The website can echo the
 breakpoints in copy: "Built for 100×30 and up."
 

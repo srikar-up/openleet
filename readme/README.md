@@ -8,6 +8,7 @@ This folder contains the long-form project documentation referenced by the root 
 | [AI Providers](AI_PROVIDERS.md) | Provider endpoints, selection behavior, key security, live endpoint examples, troubleshooting |
 | [Architecture](ARCHITECTURE.md) | Elm loop, event pipeline, exact-grid rendering, runner, coach, storage, and sync design |
 | [Screenshots](SCREENSHOTS.md) | Full visual gallery and capture commands |
+| [Terminal images](TERMINAL_IMAGES.md) | Home logo image modes, detection, placement, cleanup, and verification limits |
 | [Website pack](website/README.md) | Brand, sitemap, design system, all 12 themes, screen specs, keybindings, commands, copy, assets, technical story, launch checklist |
 
 ## Website reference pack
@@ -40,4 +41,6 @@ The `website/` folder is a self-contained handoff for building the public site:
 - **Implemented** means the feature is wired into the app and covered by code/tests.
 - **Optional** means it requires external configuration or credentials.
 - **Not implemented** means it is intentionally outside the current build.
-- Screenshots are generated from the current binary with VHS and are treated as visual receipts.
+- Screenshots are generated from the current binary with VHS and prove layout,
+  half-block, and ASCII output. Native Kitty/iTerm2/Sixel protocols need
+  separate real-terminal manual receipts; see [Terminal images](TERMINAL_IMAGES.md).

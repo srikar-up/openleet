@@ -7,9 +7,11 @@ OpenLeet is a terminal-first data-structures and algorithms practice environment
 | Capability | Status | Notes |
 | :--- | :--- | :--- |
 | Offline local practice | **Implemented** | No account or network required |
+| Problem catalog | **Implemented** | 79 problems: 75 Grind75 (24 Easy / 42 Medium / 9 Hard) plus four extras |
 | Roadmap and filters | **Implemented** | Keyboard, mouse, topic/company filters |
 | Solve workspace | **Implemented** | Statement, editor, console, coach |
-| Python / Go runner | **Implemented** | Uses the host toolchain |
+| Python / Go / Java / C++ runner | **Implemented** | Uses host toolchains only; Java needs `javac` + `java`, C++ needs `g++` or `clang++` |
+| Terminal Home images | **Implemented** | Kitty, iTerm2, Sixel, half-block, ASCII; conservative auto detection |
 | Custom test cases | **Implemented** | Per-problem input and expected output |
 | Socratic AI Coach | **Implemented** | Streaming, provider picker, local/cloud |
 | Google Gemini / NVIDIA NIM / Groq | **Implemented** | Native Gemini, OpenAI-compatible NVIDIA and Groq |
@@ -118,18 +120,20 @@ Coach slash commands:
 
 OpenLeet does not bundle language runtimes. It uses what is already installed.
 
-- Detects host `python` / `python3` and `go`
-- Injects a hidden test harness around the user buffer
-- Creates an isolated temporary working directory
-- Applies a configurable timeout (default 5 seconds)
-- Terminates the full process tree
+- Detects host `python3`/`python`, `go`, Java (`javac` + `java`), and C++ (`g++`/`clang++`)
+- Injects typed, multi-file harnesses around the user buffer
+- Compiles then runs where required (Go, Java, C++); Python runs directly
+- Creates an isolated temporary working directory with bounded output
+- Applies one configurable timeout across compile and run (default 5 seconds)
+- Terminates the full process tree and cleans temporary files
 - Maps Python traceback frames back to editor line numbers
 - Hides temporary sandbox paths from user-facing errors
+- Applies closed result comparators (`exact`, `set`, `multiset`, `nested_set`, `account_set`, `epsilon`)
 - Supports formatting:
   - Go: in-process `go/format`
   - Python: `ruff` or `black` when available, with a safe whitespace fallback
 
-> **Current runtime scope:** host execution currently supports **Python and Go**. The editor exposes additional language templates, but the runner will report a runtime-unavailable error for languages that do not yet have a harness.
+> **Runtime scope:** host execution supports **Python, Go, Java, and C++**. No compilers or interpreters are bundled. Java requires both `javac` and `java`; C++ requires `g++` or `clang++`. Settings → Toolchains shows detected paths, versions, and exact missing components. Hidden fixtures are executed but redacted from the console and Coach prompts.
 
 ## 5. Socratic AI Coach
 
@@ -346,7 +350,8 @@ agent activity ──┘
 
 ## Current limitations
 
-- Host execution supports Python and Go only.
+- Host execution supports Python, Go, Java, and C++. A host without the required toolchain reports precise missing components instead of failing silently.
+- Native terminal image protocols (Kitty, iTerm2, Sixel) are unit/protocol-tested only; visual confirmation requires a real terminal. VHS proves layout, half-block, and ASCII.
 - Keybinding edits are stored, but some global shortcuts remain fixed.
 - OAuth/device-code login is not implemented.
 - Account management (change password, linked providers, log out everywhere) is not implemented.

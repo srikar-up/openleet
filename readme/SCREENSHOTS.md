@@ -2,6 +2,10 @@
 
 OpenLeet's interface is captured headlessly with VHS so layout changes can be reviewed without a live terminal session.
 
+Native terminal-image protocols are outside VHS's guarantees. Screenshots prove
+layout, half-block, and ASCII output only. Kitty, iTerm2, and Sixel require
+real-terminal manual receipts; see [Terminal images](TERMINAL_IMAGES.md).
+
 Most captures use `COLORTERM=truecolor` and a 1920×1080 tape at 16px font size. Narrower captures use 1200×720 or 100×30 logical cells.
 
 Gallery images are WebP at quality 88. The capture scripts write PNG receipts; `scripts/convert-screenshots.py` converts them.

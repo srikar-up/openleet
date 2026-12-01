@@ -6,7 +6,7 @@
   "slug": "lowest_common_ancestor_of_a_binary_search_tree",
   "title": "Lowest Common Ancestor of a Binary Search Tree",
   "category": "dsa",
-  "difficulty": "Medium",
+  "difficulty": "Easy",
   "description": "Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.\n\nAccording to the definition of LCA on Wikipedia: “The lowest common ancestor is defined between two nodes `p` and `q` as the lowest node in `T` that has both `p` and `q` as descendants (where we allow **a node to be a descendant of itself**).”\n\n**Example 1:**\n\n```\nInput: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8\nOutput: 6\nExplanation: The LCA of nodes 2 and 8 is 6.\n```\n\n**Example 2:**\n\n```\nInput: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4\nOutput: 2\nExplanation: The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself according to the LCA definition.\n```\n\n**Example 3:**\n\n```\nInput: root = [2,1], p = 2, q = 1\nOutput: 2\n```\n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 10^5]`.\n\n- `-10^9 <= Node.val <= 10^9`\n\n- All `Node.val` are **unique**.\n\n- `p != q`\n\n- `p` and `q` will exist in the BST.\n",
   "topics": [
     "tree",

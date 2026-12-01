@@ -4,7 +4,7 @@
 
 **A terminal-first DSA practice dojo with a Socratic AI coach.**
 
-Local-first · Python + Go · 12 themes · Windows, Linux, macOS
+Local-first · Python + Go + Java + C++ · 12 themes · Windows, Linux, macOS
 
 [![Release](https://img.shields.io/badge/release-v0.5.0--beta-orange?style=flat-square)](https://github.com/srikar-up/openleet/releases/tag/v0.5.0-beta)
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
@@ -50,7 +50,7 @@ The Unix installer detects Linux/macOS and x86_64/arm64, verifies the release
 SHA-256, and installs to `~/.local/bin` (`/usr/local/bin` as root). Override the
 directory with `OPENLEET_INSTALL_DIR`.
 
-Prefer a direct archive? Extract it and run `openleet` (or `openleet.exe`). The app needs a terminal of at least **100×30**. Python 3 and Go are optional and detected at runtime.
+Prefer a direct archive? Extract it and run `openleet` (or `openleet.exe`). The app needs a terminal of at least **100×30**. Python, Go, Java (`javac` + `java`), and C++ (`g++` or `clang++`) are optional host toolchains detected at runtime; missing components are shown in Settings → Toolchains.
 
 Beta builds are unsigned. Windows amd64 and Linux amd64 are the smoke-tested targets.
 
@@ -60,7 +60,9 @@ Building a download page? Use [`version.json`](version.json) instead of scraping
 
 - **Roadmap** — a winding, filterable problem grid with solved markers and mouse hit-testing.
 - **Solve** — statement, editor, session rail, and console on one screen.
-- **Runner** — real Python and Go tests on your machine, with timeouts and traceback mapping.
+- **Runner** — real Python, Go, Java, and C++ tests on your machine, with timeouts, compile-then-run phases, and traceback mapping.
+- **Catalog** — 79 offline problems: 75 Grind75 (24 Easy / 42 Medium / 9 Hard) plus four extras.
+- **Terminal images** — optional Kitty, iTerm2, Sixel, half-block, and ASCII Home logo rendering. See [Terminal images](readme/TERMINAL_IMAGES.md).
 - **Coach** — Socratic hints through Ollama, Gemini, Anthropic, or any OpenAI-compatible provider.
 - **Stats** — streaks, a twelve-month heatmap, difficulty split, and topic counts.
 - **Themes** — twelve dark and light palettes with a contrast audit.
@@ -80,6 +82,11 @@ Go 1.27.3+ is required. Run the checks with:
 ```bash
 go vet ./...
 go test ./... -count=1
+
+python3 scripts/generate-problems.py --check
+python3 scripts/validate-problems.py --no-compile
+python3 scripts/test_problemgen.py
+python3 scripts/update-seed-manifest.py --check
 ```
 
 ## Screenshots
@@ -100,6 +107,7 @@ go test ./... -count=1
 | [Keys](readme/website/06-KEYBINDINGS.md) | Every shortcut by screen |
 | [Architecture](readme/ARCHITECTURE.md) | Elm loop, event pipeline, rendering |
 | [Screenshots](readme/SCREENSHOTS.md) | Every screen and theme |
+| [Terminal images](readme/TERMINAL_IMAGES.md) | Kitty, iTerm2, Sixel, half-block, ASCII, and `--images` |
 | [Version feed](readme/VERSION_FEED.md) | Machine-readable release JSON for websites |
 | [Website](readme/website/README.md) | Brand, copy, assets, launch checklist |
 | [Changelog](CHANGELOG.md) | Release history |

@@ -173,7 +173,7 @@ tooltips appear on hover/focus only.
 ### Tag (optional)
 
 A bordered, single-line chip for metadata such as `Python`, `Local`, or
-`17 problems`. It is not used in the app header.
+`79 problems`. It is not used in the app header.
 
 ```text
 height: 28px
@@ -187,7 +187,7 @@ hover/focus: border-color: border_focus
 pressed: border-color: accent
 ```
 
-Examples: `Python`, `Local`, `17 problems`.
+Examples: `Python`, `Local`, `79 problems`.
 
 ### Keycap
 
@@ -212,7 +212,7 @@ border-radius: 4px;
 ### Screenshot frame
 
 - 1px `border`, radius 8px, background `background`.
-- Optional caption below in `small` / `text_dim`: `Roadmap — DSA · 3/17 solved`.
+- Optional caption below in `small` / `text_dim`: `Roadmap — DSA` (existing WebP captures predate the 79-problem catalog).
 - No browser dots, no title bar, no tilt, no perspective.
 - Keep native aspect ratio (16:9 for 1920×1080 captures).
 - On dark pages, do not add a vignette. On light pages, use a 1px border and a
@@ -224,8 +224,8 @@ Three-line block: value in `h2`, label in `micro` uppercase `text_dim`, one-line
 note in `small`. Example:
 
 ```text
-3/17        SOLVED
-17          PROBLEMS
+3/79        SOLVED
+79          PROBLEMS
 2 days      BEST STREAK
 ```
 

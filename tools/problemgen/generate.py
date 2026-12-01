@@ -974,7 +974,7 @@ def build_problem(entry: dict, question: dict) -> tuple[dict, str]:
         "slug": entry["slug"],
         "title": question["title"],
         "category": entry.get("category") or category_for(question, "dsa"),
-        "difficulty": question["difficulty"],
+        "difficulty": entry.get("difficulty") or question["difficulty"],
         "description": description.strip() + "\n",
         "topics": [tag["slug"] for tag in question.get("topicTags") or []],
         "examples": examples,

@@ -36,7 +36,7 @@ Install            AI providers
 | # | Section | Purpose | Asset |
 | :-- | :--- | :--- | :--- |
 | 1 | Hero | Promise + install CTA | `home.webp` or `roadmap.webp` |
-| 2 | Proof strip | 4 facts: 17 problems · 12 themes · Python + Go · local-first | text only |
+| 2 | Proof strip | 4 facts: 79 problems · 12 themes · Python + Go + Java + C++ · local-first | text only |
 | 3 | Problem | "Browser tabs are not a dojo" | text |
 | 4 | The loop | 4 steps: Pick → Solve → Run → Ask | `solve.webp` |
 | 5 | Feature grid | 6 cards: roadmap, runner, coach, stats, themes, settings | `roadmap.webp`, `stats.webp` |
@@ -65,7 +65,7 @@ Install            AI providers
 │  │  roadmap.webp                                             │ │
 │  └──────────────────────────────────────────────────────────┘ │
 ├──────────────────────────────────────────────────────────────┤
-│  17 problems · 12 themes · Python + Go · 100% local           │
+│  79 problems · 12 themes · 4 host languages · 100% local              │
 ├──────────────────────────────────────────────────────────────┤
 │  The loop                                                     │
 │  01 Pick        02 Solve        03 Run          04 Ask         │
@@ -103,18 +103,18 @@ Optional later: `/changelog`, `/docs` (link to the repo readme), `/about`.
 - **Eyebrow:** `TERMINAL-FIRST DSA PRACTICE`
 - **H1:** `Practice algorithms where you already work.`
 - **Sub:** `OpenLeet puts the roadmap, your code, the real tests, and a Socratic
-  coach on one terminal surface. Python and Go run on your machine.`
+  coach on one terminal surface. Python, Go, Java, and C++ run on your machine.`
 - **Primary CTA:** `Install OpenLeet` → scrolls to `#install`.
 - **Secondary CTA:** `See the screens` → scrolls to `#screens`.
 - **Trust line:** `No account required · Works offline · Windows, Linux, macOS`
 - **Visual:** full-bleed `roadmap.webp` inside a 1px `border` frame, no fake
-  browser chrome, caption `Roadmap — DSA · 3/17 solved`.
+  browser chrome, caption `Roadmap — DSA` (the WebP capture predates the 79-problem catalog).
 
 ### Proof strip
 
 Four inline facts separated by `·`, no icons required:
 
-`17 curated problems` · `12 themes` · `Python + Go` · `Local-first`
+`79 curated problems` · `12 themes` · `Python + Go + Java + C++` · `Local-first`
 
 Set in 12–14px uppercase with 0.08em tracking, `text_dim`.
 
@@ -126,7 +126,7 @@ Four steps, numbered `01–04`. Each step gets one sentence and one icon at most
 | :-- | :--- | :--- |
 | 01 | Pick | A winding roadmap with topic and company filters. |
 | 02 | Solve | Statement, editor, and console in one view. |
-| 03 | Run | Real tests against your installed Python or Go. |
+| 03 | Run | Real tests against your installed Python, Go, Java, or C++. |
 | 04 | Ask | Socratic hints that ask the next question. |
 
 Pair with `solve.webp` on the right (desktop) or below (mobile).
@@ -137,7 +137,7 @@ Six cards, 3×2 on desktop, 1 column on mobile. Each card: small label, title,
 two-line body, optional `text_dim` footnote.
 
 1. **Roadmap** — A winding grid with solved markers and six-card windows.
-2. **Host runner** — Detects Python and Go, injects a harness, enforces a timeout.
+2. **Host runner** — Detects Python, Go, Java, and C++, injects a harness, enforces a timeout.
 3. **Socratic coach** — Streams questions and hints from local Ollama or a cloud
    provider. A "never send solution code" switch is built in.
 4. **Stats** — Streaks, a 12-month heatmap, difficulty split, and topic counts.
@@ -207,7 +207,7 @@ primary links. Keep it quieter than the hero.
 
 | Page | Title | Meta description |
 | :--- | :--- | :--- |
-| Landing | `OpenLeet — Terminal-first DSA practice with a Socratic AI coach` | `Practise algorithms in your terminal. Real Python and Go tests, Socratic AI hints, 12 themes, local-first progress. No browser, no account required.` |
+| Landing | `OpenLeet — Terminal-first DSA practice with a Socratic AI coach` | `Practise algorithms in your terminal. Real Python, Go, Java, and C++ tests, Socratic AI hints, 12 themes, local-first progress. No browser, no account required.` |
 | Features | `Features — OpenLeet` | `Roadmap, host runner, Socratic coach, stats, themes, and schema-driven settings. Everything the practice loop needs.` |
 | Screens | `Screens — OpenLeet` | `See every OpenLeet screen: home, roadmap, solve workspace, stats, settings, and quick actions.` |
 | Themes | `Themes — OpenLeet` | `Twelve terminal palettes, light and dark, with live preview and a contrast audit.` |

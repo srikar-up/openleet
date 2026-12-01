@@ -16,6 +16,10 @@ the acceptance block passes.
 - [ ] `install.sh` works through both `curl` and `wget` on Linux and macOS.
 - [ ] Download links read [`version.json`](../../version.json); no release tag is
       hardcoded in the page.
+- [ ] Installer checksums fail closed on a missing or mismatched SHA-256; the
+      release feed/version behavior is unchanged.
+- [ ] Native terminal-image protocols have real-terminal manual receipts. VHS
+      receipts cover layout, half-block, and ASCII only.
 - [ ] The footer includes the local-first sentence and a real contact link.
 - [ ] FAQ answers are consistent with the docs.
 
@@ -30,9 +34,9 @@ the acceptance block passes.
 - [ ] Hover and keyboard focus (F6, then Tab) show `Settings (F4)` / `Account`.
 - [ ] Clicking the Settings label opens Settings; clicking the account label
       opens the dropdown.
-- [ ] `2d streak · 2/17 solved` appears centered under the Home search box only.
+- [ ] `2d streak · 2/79 solved` appears centered under the Home search box only.
 - [ ] The stats line is hidden when streak is 0 and nothing is solved.
-- [ ] The in-box line reads `Coach · Python · 17 Problems · Local` with no
+- [ ] The in-box line reads `Coach · Python · 79 Problems · Local` with no
       duplicated solved count.
 - [ ] At 100/120/160 columns nothing overlaps or clips.
 - [ ] Five themes, light and dark, show readable labels and matching backgrounds.

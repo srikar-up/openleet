@@ -140,7 +140,10 @@
       "sha256": "b8a0ffcb2fd23570414a27a6876189ecc7dcf846f88ab187e7ddd28a421ccc09"
     },
     "assets/problems/022_lowest_common_ancestor_of_a_binary_search_tree/problem.json": {
-      "sha256": "ec688e44b3c0c69a5ea3ecd6c99f0f82bfb1b0cc549d7fa3eb34e05bb51e3525"
+      "previous": [
+        "ec688e44b3c0c69a5ea3ecd6c99f0f82bfb1b0cc549d7fa3eb34e05bb51e3525"
+      ],
+      "sha256": "16f21ab74468fc4277d60187b3e3851d005403b04d846b5fa9692bdaac9d5ae5"
     },
     "assets/problems/023_insert_interval/description.md": {
       "sha256": "19f88b38fc5e115dd47583996d6dd4346305ae425883bfe7624cb62844a9e715"

@@ -7,7 +7,7 @@ links marked `#` with real destinations.
 
 | Page | Title | Description |
 | :--- | :--- | :--- |
-| Home | `OpenLeet — Terminal-first DSA practice with a Socratic AI coach` | `Practise algorithms in your terminal. Real Python and Go tests, Socratic AI hints, 12 themes, local-first progress. No browser, no account required.` |
+| Home | `OpenLeet — Terminal-first DSA practice with a Socratic AI coach` | `Practise algorithms in your terminal. Real Python, Go, Java, and C++ tests, Socratic AI hints, 12 themes, local-first progress. No browser, no account required.` |
 | Features | `Features — OpenLeet` | `Roadmap, host runner, Socratic coach, stats, themes, and schema-driven settings. Everything the practice loop needs.` |
 | Screens | `Screens — OpenLeet` | `See every OpenLeet screen: home, roadmap, solve workspace, stats, settings, and quick actions.` |
 | Themes | `Themes — OpenLeet` | `Twelve terminal palettes, light and dark, with live preview and a contrast audit.` |
@@ -32,7 +32,7 @@ twitter:card   summary_large_image
 
 **Sub:**
 > OpenLeet puts the roadmap, your code, the real tests, and a Socratic coach on
-> one terminal surface. Python and Go run on your machine.
+> one terminal surface. Python, Go, Java, and C++ run on your machine.
 
 **Primary CTA:** `Install OpenLeet`
 **Secondary CTA:** `See the screens`
@@ -41,7 +41,7 @@ twitter:card   summary_large_image
 ### Hero variants
 
 1. **H1:** `Your terminal is the dojo.`
-   **Sub:** `Curated DSA problems, a real Python and Go runner, and a coach that
+   **Sub:** `Curated DSA problems, a real Python, Go, Java, and C++ runner, and a coach that
    asks the next question.`
 2. **H1:** `Real tests. Real hints. No browser.`
    **Sub:** `OpenLeet turns the terminal into a focused algorithm-practice
@@ -52,7 +52,7 @@ twitter:card   summary_large_image
 
 ## Proof strip
 
-`17 curated problems` · `12 themes` · `Python + Go` · `Local-first`
+`79 curated problems` · `12 themes` · `Python + Go + Java + C++` · `Local-first`
 
 ## Problem section
 
@@ -70,7 +70,7 @@ twitter:card   summary_large_image
 **Three bullets:**
 
 - `Local by default.` Progress, code buffers, and layout stay on your machine.
-- `A real runner.` Execute against the Python or Go installed on your host.
+- `A real runner.` Execute against the Python, Go, Java, or C++ installed on your host.
 - `A coach, not an answer machine.` Socratic hints that ask the next question.
 
 ## The loop
@@ -83,7 +83,7 @@ twitter:card   summary_large_image
 | :--- | :--- | :--- |
 | `01` | Pick | A winding roadmap with topic and company filters. |
 | `02` | Solve | Statement, editor, and console in one view. |
-| `03` | Run | Real tests against your installed Python or Go. |
+| `03` | Run | Real tests against your installed Python, Go, Java, or C++. |
 | `04` | Ask | Socratic hints that ask the next question. |
 
 ## Feature grid
@@ -96,7 +96,7 @@ twitter:card   summary_large_image
    filters. Mouse targets share the renderer geometry, so clicks never drift.
 
 2. **Host runner**
-   Detects Python and Go on your machine, injects a hidden harness, enforces a
+   Detects Python, Go, Java, and C++ on your machine, injects a hidden harness, enforces a
    timeout, cleans up the process tree, and maps failures back to editor lines.
 
 3. **Socratic coach**
@@ -178,7 +178,7 @@ with an unreadable label.`
 **Requirements:**
 
 - A terminal of at least **100×30** cells
-- Optional: Python 3 and/or Go installed for code execution
+- Optional: Python 3, Go, Java (`javac` + `java`), and C++ (`g++`/`clang++`) installed for code execution
 - Optional: Ollama or a cloud provider key for the coach
 
 ### Download
@@ -242,7 +242,7 @@ F2  solve     F3  stats     F4  themes     ctrl+p  commands
 > No. Accounts and per-user sync are optional. Everything works offline.
 
 **Which languages can I run?**
-> Python and Go, using the toolchains installed on your machine.
+> Python, Go, Java, and C++, using the toolchains installed on your machine.
 
 **Does it send my code to an AI?**
 > Only when you use the coach, and only to the provider you connect. Settings
@@ -253,7 +253,7 @@ F2  solve     F3  stats     F4  themes     ctrl+p  commands
 > console watcher on Windows.
 
 **How many problems are there?**
-> 17 curated problems across arrays, strings, linked lists, DP, graphs, binary
+> 79 curated problems across arrays, strings, linked lists, DP, graphs, binary
 > search, and competitive programming.
 
 **Can I add my own problems?**
@@ -282,10 +282,10 @@ No account required. Your progress stays on your machine.
 
 ## Alt text examples
 
-- `OpenLeet home screen with a centered wordmark, a problem search box, and a line reading 1d streak · 3/17 solved.`
+- `OpenLeet home screen with a centered wordmark, a problem search box, and a solved-count line.`
 - `OpenLeet roadmap: a topic rail on the left, a winding grid of problem cards in the center, and a problem inspector on the right.`
 - `OpenLeet solve workspace with the problem statement, a Python editor, a session rail, and a console showing Test Results, Socratic Coach, Hint, and Custom tabs.`
-- `OpenLeet stats dashboard with a 3/17 solved counter, a twelve-month activity heatmap, streak and active-day counts, and a difficulty split.`
+- `OpenLeet stats dashboard with a solved counter, a twelve-month activity heatmap, streak and active-day counts, and a difficulty split.`
 - `OpenLeet Settings on the Appearance section, showing a grid of twelve theme previews and save state.`
 
 ## Do not say
@@ -295,4 +295,4 @@ No account required. Your progress stays on your machine.
 - "LeetCode killer".
 - "Cloud IDE", "web dashboard", "browser-based runner".
 - "Automatic sync" (sync is manual).
-- "Supports every language" (Python and Go execute).
+- "Supports every language" (Python, Go, Java, and C++ execute).
