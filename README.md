@@ -6,7 +6,7 @@
 
 Local-first · Python + Go + Java + C++ · 12 themes · Windows, Linux, macOS
 
-[![Release](https://img.shields.io/badge/release-v0.5.0--beta-orange?style=flat-square)](https://github.com/srikar-up/openleet/releases/tag/v0.5.0-beta)
+[![Release](https://img.shields.io/badge/release-v0.6.0--beta-orange?style=flat-square)](https://github.com/srikar-up/openleet/releases/tag/v0.6.0-beta)
 [![Go](https://img.shields.io/badge/Go-1.27-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -20,17 +20,17 @@ https://github.com/user-attachments/assets/d18856ba-c95d-4c75-9b2b-194e7a69424c
 
 ## Download
 
-**Latest beta: [v0.5.0-beta](https://github.com/srikar-up/openleet/releases/tag/v0.5.0-beta)** · [all releases](https://github.com/srikar-up/openleet/releases)
+**Latest beta: [v0.6.0-beta](https://github.com/srikar-up/openleet/releases/tag/v0.6.0-beta)** · [all releases](https://github.com/srikar-up/openleet/releases)
 
 | Platform | Download |
 | :--- | :--- |
-| Windows x86_64 | [ZIP](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Windows_x86_64.zip) |
-| Windows arm64 | [ZIP](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Windows_arm64.zip) |
-| Linux x86_64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_x86_64.tar.gz) |
-| Linux arm64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_arm64.tar.gz) |
-| macOS x86_64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_x86_64.tar.gz) |
-| macOS arm64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_arm64.tar.gz) |
-| Checksums | [SHA-256](https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/checksums.txt) |
+| Windows x86_64 | [ZIP](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Windows_x86_64.zip) |
+| Windows arm64 | [ZIP](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Windows_arm64.zip) |
+| Linux x86_64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_x86_64.tar.gz) |
+| Linux arm64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_arm64.tar.gz) |
+| macOS x86_64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_x86_64.tar.gz) |
+| macOS arm64 | [tar.gz](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_arm64.tar.gz) |
+| Checksums | [SHA-256](https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/checksums.txt) |
 
 **Windows installer**
 
