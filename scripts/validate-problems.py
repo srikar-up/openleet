@@ -88,11 +88,15 @@ def load_json(path: Path) -> dict:
         return {}
 
 
+def canonical_bytes(path: Path, data: bytes) -> bytes:
+    if path.suffix.lower() in {".json", ".md", ".txt"}:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
+    digest.update(canonical_bytes(path, path.read_bytes()))
     return digest.hexdigest()
 
 

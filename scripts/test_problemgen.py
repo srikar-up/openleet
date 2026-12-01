@@ -28,6 +28,11 @@ assert SPEC and SPEC.loader
 validator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(validator)
 
+SEED_SPEC = importlib.util.spec_from_file_location("openleet_seed_manifest", ROOT / "scripts" / "update-seed-manifest.py")
+assert SEED_SPEC and SEED_SPEC.loader
+seed_manifest = importlib.util.module_from_spec(SEED_SPEC)
+SEED_SPEC.loader.exec_module(seed_manifest)
+
 REAL_MANIFEST = TOOLS / "manifest.json"
 SAMPLE_FOLDER = "018_valid_palindrome"
 SAMPLE_DESCRIPTION = "# Valid Palindrome\n"
@@ -104,6 +109,27 @@ class CatalogCheckpointTests(unittest.TestCase):
         messages = "\n".join(validator.grind_difficulty_errors(problems))
         self.assertIn("23 Easy / 43 Medium / 9 Hard", messages)
         self.assertIn("022", messages)
+
+
+class SeedHashTests(unittest.TestCase):
+    def test_text_line_endings_hash_identically(self) -> None:
+        lf = b'{"id":"001","title":"Two Sum"}\n'
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertEqual(
+            seed_manifest.seed_hash(Path("problem.json"), lf),
+            seed_manifest.seed_hash(Path("problem.json"), crlf),
+        )
+        self.assertEqual(
+            seed_manifest.seed_hash(Path("description.md"), lf),
+            seed_manifest.seed_hash(Path("description.md"), lf.replace(b"\n", b"\r")),
+        )
+
+    def test_binary_hash_is_raw(self) -> None:
+        raw = bytes([0, 13, 10, 255])
+        self.assertNotEqual(
+            seed_manifest.seed_hash(Path("logo.png"), raw),
+            seed_manifest.seed_hash(Path("logo.png"), raw.replace(b"\r\n", b"\n")),
+        )
 
 
 class ValidatorFailureTests(unittest.TestCase):

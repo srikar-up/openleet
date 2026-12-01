@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -222,25 +223,15 @@ func extractEmbeddedProblems(problemsDir string, manifest seedManifest) error {
 			return writeSeedFile(destPath, embedded)
 		}
 
-		existingHash := hashBytes(existing)
-		if existingHash == hashBytes(embedded) {
-			return nil
-		}
-
 		entry, known := manifest.Files[path]
 		if !known || entry.SHA256 == "" {
 			// A file without canonical metadata is user-owned.
 			return nil
 		}
-		if existingHash == entry.SHA256 {
+		if seedFileNeedsUpgrade(path, existing, embedded, entry) {
 			return writeSeedFile(destPath, embedded)
 		}
-		for _, previous := range entry.Previous {
-			if existingHash == previous {
-				return writeSeedFile(destPath, embedded)
-			}
-		}
-		// Modified by the user: preserve local edits.
+		// Modified by the user or already logically current: preserve local edits.
 		return nil
 	})
 }
@@ -277,6 +268,49 @@ func writeSeedFile(path string, data []byte) error {
 func hashBytes(data []byte) string {
 	sum := sha256.Sum256(data)
 	return hex.EncodeToString(sum[:])
+}
+
+func seedFileIsText(path string) bool {
+	switch strings.ToLower(filepath.Ext(path)) {
+	case ".json", ".md", ".txt":
+		return true
+	default:
+		return false
+	}
+}
+
+// canonicalSeedBytes normalizes line endings for text seed files. Binary assets
+// retain their exact bytes so the hash stays representation-sensitive.
+func canonicalSeedBytes(path string, data []byte) []byte {
+	if !seedFileIsText(path) {
+		return data
+	}
+	normalized := bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))
+	return bytes.ReplaceAll(normalized, []byte("\r"), []byte("\n"))
+}
+
+func canonicalSeedHash(path string, data []byte) string {
+	return hashBytes(canonicalSeedBytes(path, data))
+}
+
+// seedFileNeedsUpgrade decides whether an untouched canonical seed file should
+// be refreshed. Previous hashes may be raw Windows hashes from older manifests,
+// so both canonical and raw existing hashes are accepted.
+func seedFileNeedsUpgrade(path string, existing, embedded []byte, entry seedManifestFile) bool {
+	canonicalExisting := canonicalSeedHash(path, existing)
+	if canonicalExisting == canonicalSeedHash(path, embedded) {
+		return false
+	}
+	rawExisting := hashBytes(existing)
+	if canonicalExisting == entry.SHA256 || rawExisting == entry.SHA256 {
+		return false
+	}
+	for _, previous := range entry.Previous {
+		if canonicalExisting == previous || rawExisting == previous {
+			return true
+		}
+	}
+	return false
 }
 
 func loadSeedManifest() seedManifest {

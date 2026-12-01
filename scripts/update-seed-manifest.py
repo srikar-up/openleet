@@ -22,12 +22,21 @@ MANIFEST = PROBLEMS / ".seed-manifest.json"
 MANIFEST_REL = "problems/.seed-manifest.json"
 
 
-def sha256(path: Path) -> str:
+def canonical_bytes(path: Path, data: bytes) -> bytes:
+    """Normalize line endings for text seed files; keep binary bytes untouched."""
+    if path.suffix.lower() in {".json", ".md", ".txt"}:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
+
+
+def seed_hash(path: Path, data: bytes) -> str:
     digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(65536), b""):
-            digest.update(chunk)
+    digest.update(canonical_bytes(path, data))
     return digest.hexdigest()
+
+
+def sha256(path: Path) -> str:
+    return seed_hash(path, path.read_bytes())
 
 
 def main() -> int:
