@@ -4,79 +4,79 @@
   "repo": "srikar-up/openleet",
   "homepage": "https://github.com/srikar-up/openleet",
   "latest": {
-    "name": "OpenLeet v0.5.0-beta",
-    "tag": "v0.5.0-beta",
-    "version": "0.5.0-beta",
-    "channel": "beta",
-    "prerelease": true,
+    "name": "v0.6.0-beta",
+    "tag": "v0.6.0-beta",
+    "version": "0.6.0-beta",
+    "channel": "stable",
+    "prerelease": false,
     "draft": false,
-    "publishedAt": "2026-11-07T18:23:18Z",
-    "releaseUrl": "https://github.com/srikar-up/openleet/releases/tag/v0.5.0-beta",
-    "checksumsUrl": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/checksums.txt"
+    "publishedAt": "2026-12-01T06:14:52Z",
+    "releaseUrl": "https://github.com/srikar-up/openleet/releases/tag/v0.6.0-beta",
+    "checksumsUrl": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/checksums.txt"
   },
   "downloads": {
     "windows": {
       "x86_64": {
-        "url": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Windows_x86_64.zip",
-        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/721578755",
+        "url": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Windows_x86_64.zip",
+        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/816061946",
         "name": "openleet_Windows_x86_64.zip",
-        "size": 7106941,
-        "sizeHuman": "6.8 MB",
-        "sha256": "3a1da0b89f7aff68f91ae756919ad3dcad71861a00997ff14975f98a5ff0940f",
+        "size": 15036201,
+        "sizeHuman": "14.3 MB",
+        "sha256": "cee7a6d1ae36285f10d14997b157ebcbca34963bba32653d9f0f51ee87858fc6",
         "archive": "zip",
         "binary": "openleet.exe"
       },
       "arm64": {
-        "url": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Windows_arm64.zip",
-        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/721578662",
+        "url": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Windows_arm64.zip",
+        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/816061936",
         "name": "openleet_Windows_arm64.zip",
-        "size": 6401897,
-        "sizeHuman": "6.1 MB",
-        "sha256": "100ea5aca31ed046ec6f13885b9aa81775afb81b5f339d05ba04c38886ad6bce",
+        "size": 13980526,
+        "sizeHuman": "13.3 MB",
+        "sha256": "4ddc2d98c7e8efaa3d6d7342227eb7c72e52a908da8ba858fb7f4fde80832e9e",
         "archive": "zip",
         "binary": "openleet.exe"
       }
     },
     "linux": {
       "x86_64": {
-        "url": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_x86_64.tar.gz",
-        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/721579173",
+        "url": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_x86_64.tar.gz",
+        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/816061865",
         "name": "openleet_Linux_x86_64.tar.gz",
-        "size": 6967150,
-        "sizeHuman": "6.6 MB",
-        "sha256": "12ad37b477040db8d1f2c77ed5d960ce08adabb6afb1beaf027ff33d6aafdd5a",
+        "size": 14743654,
+        "sizeHuman": "14.1 MB",
+        "sha256": "7c8ffd862a0862a2e087e49b4628920cdf92c277dfa1ba0c28a34b09eb20771b",
         "archive": "tar.gz",
         "binary": "openleet"
       },
       "arm64": {
-        "url": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_arm64.tar.gz",
-        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/721579062",
+        "url": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_arm64.tar.gz",
+        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/816061866",
         "name": "openleet_Linux_arm64.tar.gz",
-        "size": 6330488,
-        "sizeHuman": "6.0 MB",
-        "sha256": "e8fd07087e91a9a58ec6ae60d3813179a8b757783cb000c25233cda6fee06bfe",
+        "size": 13826213,
+        "sizeHuman": "13.2 MB",
+        "sha256": "17a33da5d036ab584327b9f9c8de03aeb4e4338bbfdfc3aedf8ac5eb17a05d50",
         "archive": "tar.gz",
         "binary": "openleet"
       }
     },
     "macos": {
       "x86_64": {
-        "url": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_x86_64.tar.gz",
-        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/721578971",
+        "url": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_x86_64.tar.gz",
+        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/816061861",
         "name": "openleet_Darwin_x86_64.tar.gz",
-        "size": 7063516,
-        "sizeHuman": "6.7 MB",
-        "sha256": "c14e3eb6e8292447612cdc3ce6028aa2ea243ab084fd0b5d4d09637125c30b30",
+        "size": 14913205,
+        "sizeHuman": "14.2 MB",
+        "sha256": "ac917270d9b8d73debcc1d23ab2ff72d41c85e8e894ce993e000402e762773ad",
         "archive": "tar.gz",
         "binary": "openleet"
       },
       "arm64": {
-        "url": "https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_arm64.tar.gz",
-        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/721578860",
+        "url": "https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_arm64.tar.gz",
+        "apiUrl": "https://api.github.com/repos/srikar-up/openleet/releases/assets/816061863",
         "name": "openleet_Darwin_arm64.tar.gz",
-        "size": 6607740,
-        "sizeHuman": "6.3 MB",
-        "sha256": "133d2fff98149e151cc30a9e79ef7d3e27b0282b0434f9874d303b1a72497582",
+        "size": 14226503,
+        "sizeHuman": "13.6 MB",
+        "sha256": "4219d39225777d0248d363e167666fac9ea03bd7ef332b75ecc0d876c145ebc8",
         "archive": "tar.gz",
         "binary": "openleet"
       }
@@ -87,10 +87,10 @@
       "url": "https://raw.githubusercontent.com/srikar-up/openleet/main/install.ps1",
       "powershell": "irm https://raw.githubusercontent.com/srikar-up/openleet/main/install.ps1 | iex",
       "x86_64": {
-        "curl": "curl.exe -fsSL https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Windows_x86_64.zip -o openleet.zip && tar -xf openleet.zip"
+        "curl": "curl.exe -fsSL https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Windows_x86_64.zip -o openleet.zip && tar -xf openleet.zip"
       },
       "arm64": {
-        "curl": "curl.exe -fsSL https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Windows_arm64.zip -o openleet.zip && tar -xf openleet.zip"
+        "curl": "curl.exe -fsSL https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Windows_arm64.zip -o openleet.zip && tar -xf openleet.zip"
       }
     },
     "linux": {
@@ -100,12 +100,12 @@
         "wget": "wget -qO- https://raw.githubusercontent.com/srikar-up/openleet/main/install.sh | bash"
       },
       "x86_64": {
-        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_x86_64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
-        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_x86_64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
+        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_x86_64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
+        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_x86_64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
       },
       "arm64": {
-        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_arm64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
-        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Linux_arm64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
+        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_arm64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
+        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Linux_arm64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
       }
     },
     "macos": {
@@ -115,12 +115,12 @@
         "wget": "wget -qO- https://raw.githubusercontent.com/srikar-up/openleet/main/install.sh | bash"
       },
       "x86_64": {
-        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_x86_64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
-        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_x86_64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
+        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_x86_64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
+        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_x86_64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
       },
       "arm64": {
-        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_arm64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
-        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.5.0-beta/openleet_Darwin_arm64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
+        "curl": "curl -fsSL https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_arm64.tar.gz -o openleet.tar.gz && tar -xzf openleet.tar.gz",
+        "wget": "wget -q https://github.com/srikar-up/openleet/releases/download/v0.6.0-beta/openleet_Darwin_arm64.tar.gz -O openleet.tar.gz && tar -xzf openleet.tar.gz"
       }
     }
   },
